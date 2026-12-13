@@ -1,0 +1,32 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: cb-common-demo
+
+# cb-common-starter 配置（全部有默认值，这里显式写出便于对照）
+cb:
+  common:
+    log:
+      enabled: true
+      trace:
+        enabled: true
+        header-name: X-Trace-Id
+        mdc-key: traceId
+        span-id-key: spanId
+        response-header: true
+        use-project-trace-id: false
+        max-length: 256
+      http:
+        enabled: true
+        slow-threshold-ms: 1000
+      service:
+        enabled: true
+        log-args: true
+        log-result: true
+        slow-threshold-ms: 1000
+      websocket:
+        enabled: true
+        log-payload: true
+        max-payload-length: 4096

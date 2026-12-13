@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>4.1.3</version>
+        <relativePath/>
+    </parent>
+
+    <groupId>com.cb</groupId>
+    <artifactId>cb-common-demo-parent</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
+    <packaging>pom</packaging>
+    <name>cb-common-demo-parent</name>
+    <description>cb-common-starter 可运行 Demo：traceId + HTTP/Service/WebSocket 日志切面</description>
+
+    <modules>
+        <module>cb-common-dependencies</module>
+        <module>cb-common-core</module>
+        <module>cb-common-starter</module>
+        <module>cb-common-sample</module>
+    </modules>
+
+    <properties>
+        <java.version>21</java.version>
+        <maven.compiler.release>21</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <cb-common.version>1.0.0-SNAPSHOT</cb-common.version>
+        <!-- Nexus 发布地址：替换为团队真实地址；也可用 -Dcb.nexus.releases.url=... 临时覆盖 -->
+        <cb.nexus.releases.url>http://nexus.local/repository/maven-releases/</cb.nexus.releases.url>
+        <cb.nexus.snapshots.url>http://nexus.local/repository/maven-snapshots/</cb.nexus.snapshots.url>
+    </properties>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>com.cb</groupId>
+                <artifactId>cb-common-dependencies</artifactId>
+                <version>${cb-common.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <!-- 发布到 Nexus：repository/snapshotRepository 的 id 必须与 settings-nexus.xml 的 <server><id> 一致 -->
+    <distributionManagement>
+        <repository>
+            <id>nexus-releases</id>
+            <name>CB Common Releases</name>
+            <url>${cb.nexus.releases.url}</url>
+        </repository>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>CB Common Snapshots</name>
+            <url>${cb.nexus.snapshots.url}</url>
+        </snapshotRepository>
+    </distributionManagement>
+
+    <build>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-compiler-plugin</artifactId>
+                    <configuration>
+                        <parameters>true</parameters>
+                    </configuration>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+    </build>
+</project>

@@ -1,0 +1,28 @@
+# ===== Maven =====
+target/
+!.mvn/wrapper/maven-wrapper.jar
+.flattened-pom.xml
+dependency-reduced-pom.xml
+
+# ===== IDE：IntelliJ IDEA / Eclipse / VS Code =====
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.project
+.classpath
+
+# ===== 日志与运行产物 =====
+*.log
+logs/
+run.out.log
+run.err.log
+
+# ===== 系统文件 =====
+.DS_Store
+Thumbs.db
+
+# ===== Spring Initializr =====
+HELP.md
