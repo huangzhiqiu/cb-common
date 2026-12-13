@@ -1,11 +1,11 @@
 # cb-common-demo 引用方 Demo（独立 Java Project · Project 2）
 
-> 这是**独立的应用工程**，与同级的 `../cb-common-starter`（发布工程，父坐标 cb-common-starter-parent）没有任何 reactor 聚合或源码依赖关系。
+> 这是**独立的应用工程**，与同级的 `../cb-common`（发布工程，父坐标 cb-common-starter-parent）没有任何 reactor 聚合或源码依赖关系。
 > 它只通过 Maven 坐标 `com.cb:cb-common-starter` 从**本地仓库或 Nexus** 引用公共包，用于证明：公共包 `install/deploy` 之后，外部项目无需拷贝源码即可直接引用并自动装配。
 
 ## 1. 与发布工程的区别
 
-| 维度 | `cb-common-starter`（Project 1 工程根，父坐标 cb-common-starter-parent，主制品 `cb-common-starter`） | `cb-common-demo`（Project 2） |
+| 维度 | `cb-common`（Project 1 工程根目录，父坐标 cb-common-starter-parent，主制品 `cb-common-starter`） | `cb-common-demo`（Project 2） |
 |---|---|---|
 | 角色 | 库 / 发布方（父聚合 + BOM/core/starter 三模块） | 应用 / 引用方 |
 | 父 POM | `cb-common-starter-parent`（聚合 BOM/core/starter） | `spring-boot-starter-parent`（独立，不继承 cb-common-starter-parent） |
@@ -16,10 +16,10 @@
 
 ## 2. 前置条件
 
-必须先在 `../cb-common-starter` 安装制品到本地仓库（或已从 Nexus 拉取）：
+必须先在 `../cb-common` 安装制品到本地仓库（或已从 Nexus 拉取）：
 
 ```powershell
-cd ../cb-common-starter
+cd ../cb-common
 mvn -s settings.xml clean install
 ```
 

@@ -1,15 +1,15 @@
-# cb-common-starter 公共基础包（发布工程 · Project 1）
+# cb-common 公共基础包（发布工程 · Project 1，主制品 cb-common-starter）
 
-> 本工程**磁盘根目录名为 `cb-common-starter`（= Git 仓库名），父聚合 POM 坐标为 `com.cb:cb-common-starter-parent`**，是独立的库 / 发布工程，只负责构建并发布主制品 `com.cb:cb-common-starter` 及配套 BOM / core 到本地仓库 / Nexus，**不含可运行的业务 Demo**。
+> 本工程**磁盘根目录名为 `cb-common`（= Git 仓库名，与 GitHub 仓库 `cb-common` 对齐），父聚合 POM 坐标为 `com.cb:cb-common-starter-parent`**，是独立的库 / 发布工程，只负责构建并发布主制品 `com.cb:cb-common-starter` 及配套 BOM / core 到本地仓库 / Nexus，**不含可运行的业务 Demo**。
 > 引用方 Demo 是同级的另一个完全独立 Java Project：`../cb-common-demo`（只通过 Maven 坐标依赖 starter，不依赖本工程源码）。
 >
-> **命名约定（重要）**：工程根目录（= Git 仓库名）叫 `cb-common-starter`，父聚合 POM 坐标叫 `cb-common-starter-parent`（packaging=pom）；其下**主制品子模块目录与坐标均为 `cb-common-starter`**（`com.cb:cb-common-starter` 保持不变，业务项目只直接依赖这一个坐标）。外层 `cb-common-starter/` 是工程，内层 `cb-common-starter/` 是制品模块。
+> **命名约定（重要）**：工程根目录（= Git 仓库名）叫 `cb-common`，父聚合 POM 坐标叫 `cb-common-starter-parent`（packaging=pom）；其下**主制品子模块目录与坐标均为 `cb-common-starter`**（`com.cb:cb-common-starter` 保持不变，业务项目只直接依赖这一个坐标）。外层 `cb-common/` 是工程 / 聚合器，内层 `cb-common-starter/` 是制品模块；**目录名与 Maven 坐标是两套独立命名**，外层目录更名不影响坐标、demo 依赖与 Nexus 制品。
 
 ## 1. 模块与坐标
 
 | 模块（目录） | groupId:artifactId | packaging | 发布 | 作用 |
 |---|---|---|---|---|
-| 父工程（根目录 cb-common-starter/） | `com.cb:cb-common-starter-parent` | pom | 是 | 统一 Spring Boot 4.1.3 / JDK 21、插件、`distributionManagement`，聚合下面 3 个模块 |
+| 父工程（根目录 cb-common/） | `com.cb:cb-common-starter-parent` | pom | 是 | 统一 Spring Boot 4.1.3 / JDK 21、插件、`distributionManagement`，聚合下面 3 个模块 |
 | `cb-common-dependencies/` | `com.cb:cb-common-dependencies` | pom | 是 | 独立 BOM，import `spring-boot-dependencies`，统一管理 `com.cb` 内部版本 |
 | `cb-common-core/` | `com.cb:cb-common-core` | jar | 是 | 纯 Java：traceId 上下文、生成器、MDC 快照回滚（slf4j 为 optional） |
 | `cb-common-starter/` | `com.cb:cb-common-starter` | jar | 是（主制品） | 自动装配：TraceId 过滤器、HTTP 访问日志、Controller/Service 切面、WebSocket 装饰器 |
@@ -19,7 +19,7 @@
 ## 2. 包结构（按能力归拢到 `com.cb.common.log.*`）
 
 ```text
-cb-common-starter/
+cb-common/
 ├── pom.xml                          # 父 POM：com.cb:cb-common-starter-parent（packaging=pom，聚合 3 模块）
 ├── settings.xml / settings-nexus.xml
 ├── cb-common-dependencies/          # BOM（独立不继承父 POM，避免循环）
@@ -54,8 +54,8 @@ cb-common-starter/
 ## 4. 构建并安装到本地仓库
 
 ```powershell
-# 在 cb-common-starter 根目录执行（Reactor 一次构建 parent + BOM + core + starter）
-cd cb-common-starter
+# 在 cb-common 根目录执行（Reactor 一次构建 parent + BOM + core + starter）
+cd cb-common
 mvn -s settings.xml clean install
 ```
 
