@@ -1,6 +1,6 @@
 # cb-common-starter 代码审查与优化建议
 
-> 审查对象：`cb-common-two-projects/cb-common-starter`（`com.cb:cb-common-starter:1.0.0-SNAPSHOT`，JDK 21 + Spring Boot 4.1.3）
+> 审查对象：`cb-common-two-projects/cb-common`（外层发布工程目录；主制品坐标仍为 `com.cb:cb-common-starter:1.0.0-SNAPSHOT`，JDK 21 + Spring Boot 4.1.3）
 > 审查日期：2026-12-13　审查方式：全量源码 / POM / 测试 / 依赖树静态审查 + 已通过的构建与端到端验证
 > 结论：**架构方向正确、核心 traceId 链路可用、自动装配骨架规范**；但存在 **4 个 P0（线上排障 / 安全）** 与一批 P1（健壮性、测试覆盖、发布工程化）缺口，建议按本报告分阶段收敛。
 
