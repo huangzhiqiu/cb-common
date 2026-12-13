@@ -1,0 +1,342 @@
+server:
+  port: 49999
+  servlet:
+    context-path: /guardian-example
+
+spring:
+  # Redis 相关配置
+  redis:
+    host: 127.0.0.1
+    port: 6379
+    database: 0
+  #    password:
+
+  # RabbitMQ 配置
+  #  rabbitmq:
+  #    host: 127.0.0.1
+  #    port: 5672
+  #    username: guest
+  #    password: guest
+
+  # Kafka 配置
+#  kafka:
+#    bootstrap-servers: 127.0.0.1:9092
+#    producer:
+#      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+#      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+#      properties:
+#        interceptor.classes: com.sun.guardian.trace.kafka.interceptor.TraceKafkaProducerInterceptor
+#    consumer:
+#      group-id: guardian-example
+#      auto-offset-reset: latest
+#      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+#      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+
+# RocketMQ 配置
+#rocketmq:
+#  name-server: 127.0.0.1:9876
+#  producer:
+#    group: guardian-example-producer
+
+guardian:
+  # 请求体缓存过滤器排序（全局共享，防重 / 幂等模块共用，默认 -100000）
+  # 值越小越先执行，确保在所有其他 Filter 之前
+  repeatable-filter-order: -100000
+
+  # ==================== 防重复提交配置 ====================
+  # 也可使用 @RepeatSubmit 注解，YAML 优先级高于注解
+  repeat-submit:
+    # 存储方式：redis（默认）/ local
+    storage: redis
+    # Key 加密策略：none（默认）/ md5
+    key-encrypt: md5
+    # 响应模式：exception（默认，抛异常）/ json（直接返回 JSON）
+    response-mode: json
+    # 是否打印拦截日志（默认 false）/ true
+    log-enabled: true
+
+    # YAML 批量 URL 防重规则
+    urls:
+      - pattern: /guardian-example/repeat-submit/yml/**
+        interval: 10
+        key-scope: user
+
+      # SpEL - 仅 params
+      - pattern: /guardian-example/repeat-submit/yml/spel-params
+        interval: 10
+        key-scope: user
+        sp-el: "#orderId"
+
+      # SpEL - 仅 body
+      - pattern: /guardian-example/repeat-submit/yml/spel-body
+        interval: 10
+        key-scope: user
+        sp-el: "#orderId"
+
+      # SpEL - params + body 混合
+      - pattern: /guardian-example/repeat-submit/yml/spel-mix
+        interval: 10
+        key-scope: user
+        sp-el: "#userId + ':' + #body.orderId"
+
+    # 排除规则（白名单，优先级最高，命中直接放行）
+    exclude-urls:
+      - /guardian-example/repeat-submit/yml/whitelist
+
+  # ==================== 接口限流配置 ====================
+  # 也可使用 @RateLimit 注解，YAML 优先级高于注解
+  # 限流总量公式：maxCount = qps × window（秒）
+  rate-limit:
+    # 总开关（默认 true），设为 false 可完全关闭限流功能
+    enabled: true
+    # 存储方式：redis（默认）/ local
+    storage: redis
+    # 响应模式：exception（默认，抛异常）/ json（直接返回 JSON）
+    response-mode: json
+    # 是否打印拦截日志（默认 false）/ true
+    log-enabled: true
+
+    # YAML 批量 URL 限流规则
+    urls:
+      # 滑动窗口 — 模拟搜索接口 — 全局限流：2 QPS × 1s = 每秒最多 2 次
+      - pattern: /guardian-example/rate-limit/yml/search
+        qps: 2
+        window: 1
+        window-unit: seconds
+        rate-limit-scope: global
+
+      # 滑动窗口 — 模拟短信接口 — IP 限流：1 QPS × 1s = 同一 IP 每秒最多 1 次
+      - pattern: /guardian-example/rate-limit/yml/sms
+        qps: 1
+        window: 1
+        window-unit: seconds
+        rate-limit-scope: ip
+        message: "短信发送过于频繁"
+
+      # 令牌桶 — 模拟秒杀接口 — 全局限流：每秒补充 2 个令牌，桶容量 5（允许突发 5 次）
+      - pattern: /guardian-example/rate-limit/yml/seckill
+        qps: 2
+        capacity: 5
+        algorithm: token_bucket
+        rate-limit-scope: global
+        message: "抢购太火爆，请稍后重试"
+
+      # SpEL - 仅 params
+      - pattern: /guardian-example/rate-limit/yml/spel-params
+        qps: 5
+        rate-limit-scope: global
+        sp-el: "#keyword"
+
+      # SpEL - 仅 body
+      - pattern: /guardian-example/rate-limit/yml/spel-body
+        qps: 5
+        rate-limit-scope: global
+        sp-el: "#orderId"
+
+      # SpEL - params + body 混合
+      - pattern: /guardian-example/rate-limit/yml/spel-mix
+        qps: 5
+        rate-limit-scope: global
+        sp-el: "#userId + ':' + #body.orderId"
+
+    # 排除规则（白名单，优先级最高，命中直接放行）
+    exclude-urls:
+      - /guardian-example/rate-limit/yml/whitelist
+
+  # ==================== 请求参数自动trim配置 ====================
+  auto-trim:
+    # 总开关（默认 true）
+    enabled: true
+    # Filter 排序（值越小越先执行，默认 -10000）
+    filter-order: -10000
+    # 排除字段列表（表单参数 + JSON body 字段统一生效，这些字段不会被 trim）
+    exclude-fields:
+      - password
+      - signature
+    # 字符替换规则（先替换后 trim，from 支持转义：\\r \\n \\t \\uXXXX）
+    character-replacements:
+      - from: "\\r"
+        to: ""
+      - from: "\\u200B"
+        to: ""
+      - from: "\\uFEFF"
+        to: ""
+
+  # ==================== 慢接口检测配置 ====================
+  slow-api:
+    # 总开关（默认 true）
+    enabled: true
+    # 慢接口阈值（毫秒，默认 3000）
+    threshold: 3000
+    # 拦截器排序（值越小越先执行，默认 -1000）
+    interceptor-order: -1000
+    # 排除规则（白名单，命中直接跳过检测）
+    exclude-urls:
+      - /guardian-example/slow-api/health
+
+  # ==================== IP 黑白名单配置 ====================
+  ip-filter:
+    # 总开关（默认 false，需显式开启）
+    enabled: true
+    # 响应模式：exception（默认，抛异常）/ json（直接返回 JSON）
+    response-mode: json
+    # 是否打印拦截日志（默认 false）
+    log-enabled: true
+    # 拒绝提示信息（支持 i18n Key）
+    message: guardian.ip-filter.rejected
+    # Filter 排序（值越小越先执行，默认 -20000）
+    filter-order: -20000
+    # 全局 IP 黑名单（精确 / 通配符 / CIDR）
+    black-list:
+      - 192.168.100.100
+      - 10.0.0.0/8
+    # URL 绑定白名单（仅白名单 IP 可访问指定接口，IPv6 环回地址自动转为 127.0.0.1）
+    urls:
+      - pattern: /guardian-example/ip-filter/admin/**
+        white-list:
+          - 127.0.0.1
+
+  # ==================== 防重放攻击配置 ====================
+  anti-replay:
+    # 总开关（默认 true）
+    enabled: true
+    # 存储方式：redis（默认）/ local
+    storage: redis
+    # timestamp 有效窗口（秒，默认 60）
+    max-age: 60
+    # nonce 存活时间（秒，默认 86400 = 24h，必须 >= max-age）
+    nonce-ttl: 86400
+    # 响应模式：exception（默认，抛异常）/ json（直接返回 JSON）
+    response-mode: json
+    # 是否打印拦截日志
+    log-enabled: true
+    # Filter 排序（默认 -14000）
+    filter-order: -14000
+    # 需要防重放保护的 URL 规则
+    urls:
+      - pattern: /guardian-example/anti-replay/protected/**
+    # 排除规则（白名单，优先级最高，命中直接放行）
+    exclude-urls:
+      - /guardian-example/anti-replay/open/**
+
+  # ==================== 请求链路 TraceId 配置 ====================
+  trace:
+    # 总开关（默认 true）
+    enabled: true
+    # Filter 排序（值越小越先执行，默认 -30000，最先执行以覆盖全链路）
+    filter-order: -30000
+    # TraceId 请求头/响应头名称（默认 X-Trace-Id）
+    header-name: X-Trace-Id
+
+  # ==================== 接口幂等配置 ====================
+  idempotent:
+    # 总开关（默认 true）
+    enabled: true
+    # 存储方式：redis（默认）/ local
+    storage: redis
+    # Token 有效期（默认 300）
+    timeout: 10
+    # Token 有效期单位（默认秒）
+    time-unit: seconds
+    # 响应模式：exception（默认，抛异常）/ json（直接返回 JSON）
+    response-mode: json
+    # 是否打印拦截日志（默认 false）/ true
+    log-enabled: true
+    # 是否注册内置 Token 获取接口（默认 true）
+    token-endpoint: true
+    # 是否启用结果缓存（默认 false，启用后重复请求返回首次结果而非拒绝）
+    result-cache: true
+    # 缺少 Token 时的拒绝提示（支持 i18n Key）
+    missing-token-message: guardian.idempotent.missing-token
+    result-advice-order: 200
+
+  # ==================== 接口开关配置 ====================
+  api-switch:
+    enabled: true                        # 总开关（默认 true）
+    response-mode: json                  # exception / json
+    message: "接口暂时关闭，请稍后再试"    # 提示信息（支持 i18n Key）
+    log-enabled: true                    # 是否打印拦截日志
+    interceptor-order: 500               # 拦截器排序
+    disabled-urls: # 启动时默认关闭的接口
+      - /api-switch/disabled
+
+  # ==================== 参数签名配置 ====================
+  sign:
+    enabled: true                        # 总开关（默认 true）
+    response-mode: json                  # exception / json
+    log-enabled: true                    # 是否打印拦截日志
+    interceptor-order: 4000               # 拦截器排序
+    secret-key: abcdefghijklmnopqrstuvwxyz
+    result-sign: true                    # 结果签名开关（默认 false）
+    # YAML 批量 URL 签名规则
+    urls:
+      - pattern: /guardian-example/sign/yml/**
+        algorithm: sha256
+        sign-verify-message: "YAML 配置的签名验证失败"
+    result-advice-order: 100
+
+  # ==================== 请求解密配置 ====================
+  decrypt:
+    enabled: true
+    filter-order: -50
+    log-enabled: true
+    # RSA 私钥（Base64格式，用于解密前端传来的 AES 密钥）
+    key:
+      private-key: "A+dz7LZ+vPSZHShdp9oHxItAw4r9eziS6TKywTNBwiw="
+    data:
+      param-alias: encryptParams
+      body-alias: encryptBody
+      data-key-header: X-Encrypt-Key
+      key-mode: DYNAMIC
+    urls:
+      - pattern: /guardian-example/encrypt/decrypt/**
+        key-algorithm: sm2
+        data-algorithm: sm4
+      - pattern: /guardian-example/encrypt/both/**
+        key-algorithm: sm2
+        data-algorithm: sm4
+      - pattern: /guardian-example/encrypt/large
+        key-algorithm: sm2
+        data-algorithm: sm4
+      - pattern: /guardian-example/encrypt/special-chars
+        key-algorithm: sm2
+        data-algorithm: sm4
+    exclude-urls:
+      - /guardian-example/encrypt/normal
+
+  # ==================== 响应加密配置 ====================
+  encrypt:
+    enabled: true
+    result-advice-order: 300
+    log-enabled: true
+    # RSA 公钥（Base64格式，用于加密返回给前端的 AES 密钥）
+    key:
+      public-key: "BNk/59FNs2GWOKjSfz4doh5gesBo4buUwH9QHDoqjD9oin0E4CoGWc80FTw1yETHTybHhJj5XLbIV+kSQZBmcWg="
+    data:
+      body-alias: encryptBody
+      data-key-header: X-Encrypt-Key
+      key-mode: DYNAMIC
+    urls:
+      - pattern: /guardian-example/encrypt/encrypt/**
+        key-algorithm: sm2
+        data-algorithm: sm4
+      - pattern: /guardian-example/encrypt/both/**
+        key-algorithm: sm2
+        data-algorithm: sm4
+      - pattern: /guardian-example/encrypt/large
+        key-algorithm: sm2
+        data-algorithm: sm4
+      - pattern: /guardian-example/encrypt/special-chars
+        key-algorithm: sm2
+        data-algorithm: sm4
+    exclude-urls:
+      - /guardian-example/encrypt/normal
+
+
+# Actuator 监控端点的配置项
+management:
+  endpoints:
+    web:
+      base-path: /actuator
+      exposure:
+        include: '*'

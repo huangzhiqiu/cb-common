@@ -1,0 +1,36 @@
+# ===== Maven / Java 构建产物 =====
+target/
+!.mvn/wrapper/maven-wrapper.jar
+*.original
+.flattened-pom.xml
+dependency-reduced-pom.xml
+build/
+out/
+
+# ===== 日志与运行产物 =====
+*.log
+logs/
+
+# ===== IDE / 编辑器 =====
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.project
+.classpath
+.factorypath
+nbproject/private/
+
+# ===== 操作系统 / 临时文件 =====
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
+*~
+
+# ===== 本地 Nexus 凭据 =====
+# 当前 settings-nexus.xml 仅含 REPLACE_WITH_* 占位符，作为模板提交；
+# 若在其中填入真实账号密码，请取消下一行注释，避免凭据被提交：
+# cb-common-starter/settings-nexus.xml

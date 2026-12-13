@@ -1,0 +1,118 @@
+# log-tracing 组件配置示例
+# 复制此文件为 application.yml 并根据需要修改
+
+mr-box:
+  tracing:
+    # ========== 基础配置 ==========
+    # 组件总开关，默认开启
+    enabled: true
+
+    # ========== 追踪ID键名配置 ==========
+    # 用于避免与其他追踪组件（Sleuth、SkyWalking、OpenTelemetry）冲突
+    key-names:
+      # MDC中的trace id键名
+      # 默认：traceId
+      # 注意：修改后需要同步修改日志配置中的 MDC 键名
+      mdc-trace-id: traceId
+
+      # HTTP请求头、响应头中的trace id键名
+      # 默认：X-TraceId
+      http-header-trace-id: X-TraceId
+
+      # MQ消息header中的trace id键名
+      # 默认：mdc-trace-id
+      mq-header-trace-id: mdc-trace-id
+
+    # ========== Web拦截器配置 ==========
+    web-interceptor:
+      # 是否接受请求头中的traceId
+      # true: 从请求头中读取traceId（适用于内部微服务）
+      # false: 忽略请求头中的traceId，总是生成新的（适用于API Gateway）
+      accept-header-trace-id: true
+
+      # traceId最大长度限制（字符数）
+      # 超过此长度的traceId将被截断并记录警告
+      # 设置为0或负数表示不限制长度
+      max-trace-id-length: 256
+
+      # 是否启用traceId格式验证
+      # true: 只接受符合格式规范的traceId（字母、数字、中划线、下划线、点号）
+      # false: 不验证格式
+      # 建议：面向客户端的服务且accept-header-trace-id=true时，推荐启用
+      validate-trace-id-format: false
+
+    # ========== RabbitMQ配置 ==========
+    rabbitmq:
+      # 是否启用RabbitMQ的链路追踪增强
+      enabled: true
+
+      # 禁用的增强器名称列表，可选值：MDC, SkyWalking
+      # 不区分大小写
+      disable-processors: []
+      # 示例：只禁用SkyWalking增强器
+      # disable-processors:
+      #   - SkyWalking
+
+    # ========== @Async线程池配置 ==========
+    async-executor:
+      # 是否启用@Async默认线程池配置
+      # 注意：开启后会替换系统默认的taskExecutor
+      enabled: false
+
+      # 线程池核心线程数量
+      # 默认：服务器核心数减1，最小为1
+      # core-pool-size: 4
+
+      # 线程池最大线程数
+      # 默认：corePoolSize的2倍
+      # max-pool-size: 8
+
+      # 队列容量
+      queue-capacity: 500
+
+      # 线程名称前缀
+      thread-name-prefix: "TracingTaskExecutor-"
+
+      # 线程池保持活动秒数
+      keep-alive-seconds: 60
+
+      # 拒绝策略
+      # 可选值：ABORT, CALLER_RUNS, DISCARD, DISCARD_OLDEST
+      rejected-execution-handler: CALLER_RUNS
+
+      # 是否等待任务完成再关闭线程池
+      wait-for-tasks-to-complete-on-shutdown: true
+
+      # 关闭线程池最大等待秒数
+      await-termination-seconds: 30
+
+# ========== 配置场景示例 ==========
+
+# 场景1：API Gateway（最上游服务）
+# mr-box:
+#   tracing:
+#     web-interceptor:
+#       accept-header-trace-id: false  # 不接受客户端traceId
+#       validate-trace-id-format: false
+
+# 场景2：内部微服务（高安全要求）
+# mr-box:
+#   tracing:
+#     web-interceptor:
+#       accept-header-trace-id: true
+#       max-trace-id-length: 256
+#       validate-trace-id-format: true  # 启用格式验证
+
+# 场景3：与Sleuth共存
+# mr-box:
+#   tracing:
+#     key-names:
+#       http-header-trace-id: X-Custom-TraceId  # 避免与Sleuth的X-B3-TraceId冲突
+
+# 场景4：企业内部标准
+# mr-box:
+#   tracing:
+#     key-names:
+#       mdc-trace-id: trace_id
+#       http-header-trace-id: X-Request-Id
+#       mq-header-trace-id: x-trace-id

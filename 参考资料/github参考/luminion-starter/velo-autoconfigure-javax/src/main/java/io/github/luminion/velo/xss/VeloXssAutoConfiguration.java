@@ -1,0 +1,77 @@
+package io.github.luminion.velo.xss;
+
+import io.github.luminion.velo.VeloProperties;
+import io.github.luminion.velo.xss.cleaner.JsoupXssCleaner;
+import io.github.luminion.velo.xss.cleaner.SpringHtmlEscapeXssCleaner;
+import io.github.luminion.velo.xss.converter.XssStringConverter;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.boot.autoconfigure.AutoConfiguration;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingClass;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnWebApplication;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Conditional;
+import org.springframework.context.annotation.Configuration;
+
+/**
+ * XSS 自动配置。
+ *
+ * <p>XSS 与 Web 总开关解耦：清洗器可以供 Jackson 等非 Web 适配器使用，Web
+ * 字符串转换器由 {@code velo.xss.web-enabled} 单独控制。</p>
+ */
+@AutoConfiguration
+public class VeloXssAutoConfiguration {
+
+    private static final Logger log = LoggerFactory.getLogger(VeloXssAutoConfiguration.class);
+
+    @Configuration(proxyBeanMethods = false)
+    @ConditionalOnClass(name = "org.jsoup.Jsoup")
+    @Conditional(XssStrategyEnabledCondition.class)
+    static class JsoupXssConfiguration {
+
+        /** 注册基于 jsoup 的 XSS 清洗器。 */
+        @Bean
+        @ConditionalOnMissingBean
+        public XssCleaner xssCleaner(VeloProperties properties) {
+            return new JsoupXssCleaner(properties.getXss().getStrategy());
+        }
+    }
+
+    @Configuration(proxyBeanMethods = false)
+    @ConditionalOnMissingClass("org.jsoup.Jsoup")
+    @Conditional(XssStrategyEnabledCondition.class)
+    static class SpringXssConfiguration {
+
+        /** 在缺少 jsoup 时，根据当前策略提示清洗能力限制。 */
+        SpringXssConfiguration(VeloProperties properties) {
+            XssStrategy strategy = properties.getXss().getStrategy();
+            if (strategy != XssStrategy.NONE && strategy != XssStrategy.ESCAPE) {
+                log.warn("[Velo Starter] XSS protection is enabled with strategy {}, but jsoup is not present. " +
+                        "No XssCleaner will be registered. Add org.jsoup:jsoup or use strategy=ESCAPE.", strategy);
+            }
+        }
+
+        /** 注册 Spring HTML 转义清洗器。 */
+        @Bean
+        @ConditionalOnMissingBean
+        @ConditionalOnProperty(prefix = "velo.xss", name = "strategy", havingValue = "ESCAPE")
+        public XssCleaner xssCleaner() {
+            return new SpringHtmlEscapeXssCleaner();
+        }
+    }
+
+    /** 在 Web 环境中注册字符串参数转换器。 */
+    @Bean
+    @ConditionalOnMissingBean
+    @ConditionalOnBean(XssCleaner.class)
+    @ConditionalOnWebApplication
+    @ConditionalOnProperty(prefix = "velo.xss", name = "web-enabled", havingValue = "true",
+            matchIfMissing = true)
+    public XssStringConverter xssStringConverter(XssCleaner xssCleaner) {
+        return new XssStringConverter(xssCleaner);
+    }
+}

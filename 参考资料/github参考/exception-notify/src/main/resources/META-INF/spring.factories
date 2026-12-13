@@ -1,0 +1,5 @@
+org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
+com.nolimit35.springkit.config.ExceptionNotifyAutoConfiguration
+
+org.springframework.context.ApplicationListener=\
+com.nolimit35.springkit.config.EnvironmentPostProcessor 

@@ -1,0 +1,59 @@
+/*
+ * Licensed to the Apache Software Foundation (ASF) under one or more
+ * contributor license agreements.  See the NOTICE file distributed with
+ * this work for additional information regarding copyright ownership.
+ * The ASF licenses this file to You under the Apache License, Version 2.0
+ * (the "License"); you may not use this file except in compliance with
+ * the License.  You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+syntax = "proto3";
+package protocol;
+
+import "file.proto";
+
+option go_package = "protocol";
+option java_multiple_files = true;
+option java_package = "com.redick.example.protocol";
+
+message User {
+  reserved 6 to 7;
+  reserved "userId2";
+  int32 userId = 1;
+  string username = 2;
+  oneof msg {
+    string error = 3;
+    int32 code = 4;
+  }
+  string name = 8;
+
+  UserType userType = 9;
+  repeated int32 roles = 10;
+
+  protocol.File file = 11;
+  map<string, string> hobbys = 12;
+}
+
+enum UserType {
+  UNKNOW = 0;
+  ADMIN = 1;
+  BUSINESS_USER = 2;
+};
+
+service UserService {
+  rpc getUser (User) returns (User) {}
+  rpc getUsers (User) returns (stream User) {}
+  rpc saveUsers (stream User) returns (User) {}
+}
+
+service FileService {
+  rpc getFile(User) returns(File) {}
+}

@@ -1,0 +1,20 @@
+### IntelliJ ###
+*.iml
+.idea/
+
+### Maven ###
+target/
+/.mvn/wrapper/*.jar
+
+*.log
+
+### Eclipse ### 
+.settings/
+.classpath
+.project
+.factorypath
+
+### various ###
+jmh-result.json
+dependency-reduced-pom.xml
+pom.xml.versionsBackup

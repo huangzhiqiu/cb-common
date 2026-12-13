@@ -1,0 +1,164 @@
+// ========== GRADLE PLUGINS / REPOSITORIES SETUP
+buildscript {
+    repositories {
+        mavenCentral()
+    }
+    dependencies {
+    }
+}
+
+allprojects {
+    apply plugin: 'idea'
+    apply plugin: 'java'
+    apply plugin: 'java-library'
+    apply plugin: 'project-report'
+
+    task sourcesJar(type: Jar, dependsOn: classes) {
+        classifier = 'sources'
+        from sourceSets.main.allSource
+    }
+
+    task javadocJar(type: Jar, dependsOn: classes) {
+        classifier = 'javadoc'
+        from javadoc
+    }
+
+    javadoc {
+        failOnError = false
+    }
+
+    tasks.withType(Javadoc) {
+        options.addStringOption('Xdoclint:none', '-quiet')
+    }
+
+    artifacts {
+        archives sourcesJar, javadocJar
+    }
+
+    repositories {
+        mavenCentral()
+    }
+
+    idea {
+        module {
+            downloadSources = true
+        }
+    }
+
+    test {
+        // Minimize console spam while running tests without swallowing critical debugging info.
+        testLogging {
+            exceptionFormat "FULL"
+            events "skipped", "failed"
+            displayGranularity = 0
+            showExceptions true
+            showCauses true
+            showStackTraces true
+        }
+
+        ignoreFailures = false
+    }
+
+    // http://www.gradle.org/docs/current/userguide/java_plugin.html
+    sourceCompatibility = JavaVersion.VERSION_1_7
+    targetCompatibility = JavaVersion.VERSION_1_7
+}
+
+// Disable jar, sourcesJar, and javadoc tasks for the root project - we only want them to run for submodules
+jar.enabled = false
+sourcesJar.enabled = false
+javadocJar.enabled = false
+
+// ========== PROPERTIES FOR GRADLE BUILD - DEPENDENCY VERSIONS / ETC
+ext {
+    slf4jVersion = '1.7.35'
+    servletApiVersion = '3.0.1'
+    zipkin2Version = '2.23.16'
+    zipkin2ReporterVersion = '2.16.3'
+    spring4Version = '4.3.7.RELEASE'
+    spring5Version = '5.1.9.RELEASE'
+    springboot1Version = '1.5.2.RELEASE'
+    springboot2Version = '2.6.2'
+    apacheHttpClientVersion = '4.4.1'
+    apacheCommonsCodecVersion = '1.15'
+    jersey2Version = '2.23.2'
+
+    lightstepTracerVersion = '0.15.4'
+    lightstepHttpVersion = '0.16.2'
+    grpcNettyVersion = '1.14.0'
+    nettyTcnativeBoringVersion = '2.0.12.Final'
+
+    nikeInternalUtilVersion = '0.9.0.1'
+
+    jetbrainsAnnotationsVersion = '16.0.3'
+
+    junitVersion = '4.11'
+    mockitoVersion = '3.4.4'
+    logbackVersion = '1.2.3'
+    jacksonVersion = '2.4.2'
+    assertJVersion = '3.22.0'
+    assertJForJava7Version = '2.9.1'
+    junitDataproviderVersion = '1.10.1'
+    restAssuredVersion = '3.0.1'
+    apacheCommonsIoVersion = '2.5'
+    apacheCommonsLangVersion = '2.6'
+    jaxbApiVersion = '2.4.0-b180830.0359'
+
+    jettyVersion = '9.3.21.v20170918'
+
+    // JACOCO PROPERTIES
+    jacocoToolVersion = '0.8.4'
+    // Anything in this jacocoExclusions list will be excluded from coverage reports. The format is paths to class
+    //      files, with wildcards allowed. e.g.: jacocoExclusions = [ "com/nike/Foo.class", "**/Bar*.*" ]
+    jacocoExclusions = []
+    jacocoCoverageThresholdSetup = {
+        configure(subprojects.findAll { isSubprojectIncludedInJacocoReports(it) }) {
+            // We have to split out the wingtips-zipkin and wingtips-lightstep coverage numbers because (1) they don't
+            //      contain much code, and (2) they use some features like try-with-resources that generate many many
+            //      branches in the bytecode that are realistically impossible to get coverage for. The combination of
+            //      those issues mean we get artificially low coverage numbers even though it's clean correct code,
+            //      so we just have to visually verify it.
+            boolean isModuleWithLowerCodeCovReqs = (it.name.contains("wingtips-zipkin") ||
+                                                    it.name.contains("wingtips-lightstep"))
+            float minInstructionCodeCov = (isModuleWithLowerCodeCovReqs) ? 0.9 : 0.95
+            float minBranchCodeCov = (isModuleWithLowerCodeCovReqs) ? 0.8 : 0.95
+
+            // Configure the minimum code coverage rules.
+            jacocoTestCoverageVerification { JacocoCoverageVerification v ->
+                violationRules {
+                    rule { JacocoViolationRule r ->
+                        enabled = true
+                        limit {
+                            minimum = minInstructionCodeCov
+                            counter = "INSTRUCTION"
+                        }
+                    }
+
+                    rule { JacocoViolationRule r ->
+                        enabled = true
+                        limit {
+                            minimum = minBranchCodeCov
+                            counter = "BRANCH"
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    // Configure which subprojects we're doing jacoco for.
+    isSubprojectIncludedInJacocoReports = { Project subProj ->
+        // For this repo we'll include everything that's not a sample or testonly module.
+        return !subProj.name.startsWith("sample") && !subProj.getName().startsWith("testonly")
+    }
+}
+
+// ========== COMBO TEST REPORT - View the combined/merged report at: [project_root]/build/reports/tests/index.html
+apply from: file(rootProject.projectDir.getAbsolutePath() + '/gradle/junitComboTestReport.gradle')
+
+// ========== JACOCO SETUP - View the combined/merged report at: [project_root]/build/reports/jacoco/jacocoRootReport/html/index.html.
+//                           Individual reports for each submodule can be found at: [project_root]/[submodule]/build/reports/jacoco/test/html/index.html
+apply from: file(rootProject.projectDir.getAbsolutePath() + '/gradle/jacoco.gradle')
+
+// ========== MAVEN CENTRAL PUBLISHING
+apply from: file(rootProject.projectDir.getAbsolutePath() + '/gradle/publishing.gradle')

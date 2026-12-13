@@ -1,0 +1,22 @@
+evaluationDependsOn(':')
+
+ext {
+    oldServletApiTargetVersion = '2.3'
+    oldMortbayJettyVersion = '6.1.7'
+}
+
+dependencies {
+    testImplementation(
+            project(":wingtips-servlet-api"),
+            "junit:junit-dep:$junitVersion",
+            "org.mockito:mockito-core:$mockitoVersion",
+            "ch.qos.logback:logback-classic:$logbackVersion",
+            "org.assertj:assertj-core:$assertJForJava7Version",
+            "com.tngtech.java:junit-dataprovider:$junitDataproviderVersion",
+            "io.rest-assured:rest-assured:$restAssuredVersion",
+            "javax.servlet:servlet-api:$oldServletApiTargetVersion",
+            "org.mortbay.jetty:jetty:$oldMortbayJettyVersion",
+            // The jaxb-api is needed for building on the java 11 JDK as these classes were moved out of the Java SE libs.
+            "javax.xml.bind:jaxb-api:$jaxbApiVersion",
+    )
+}

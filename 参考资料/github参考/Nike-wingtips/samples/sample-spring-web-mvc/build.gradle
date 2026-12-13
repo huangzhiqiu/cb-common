@@ -1,0 +1,39 @@
+evaluationDependsOn(':')
+
+sourceCompatibility = JavaVersion.VERSION_1_8
+targetCompatibility = JavaVersion.VERSION_1_8
+
+ext {
+    jacksonVersion = '2.9.1'
+}
+
+dependencies {
+    implementation(
+            project(":wingtips-servlet-api"),
+            project(":wingtips-java8"),
+            project(":wingtips-spring"),
+            "ch.qos.logback:logback-classic:$logbackVersion",
+            "org.springframework:spring-web:$spring4Version",
+            "org.springframework:spring-webmvc:$spring4Version",
+            "com.fasterxml.jackson.core:jackson-core:$jacksonVersion",
+            "com.fasterxml.jackson.core:jackson-databind:$jacksonVersion",
+            "org.eclipse.jetty:jetty-webapp:$jettyVersion"
+    )
+    testImplementation(
+            "junit:junit:$junitVersion",
+            "org.mockito:mockito-core:$mockitoVersion",
+            "ch.qos.logback:logback-classic:$logbackVersion",
+            "org.assertj:assertj-core:$assertJVersion",
+            "com.tngtech.java:junit-dataprovider:$junitDataproviderVersion",
+            "io.rest-assured:rest-assured:$restAssuredVersion",
+            // The jaxb-api is needed for building on the java 11 JDK as these classes were moved out of the Java SE libs.
+            "javax.xml.bind:jaxb-api:$jaxbApiVersion",
+    )
+}
+
+apply plugin: "application"
+mainClassName = "com.nike.wingtips.springsample.Main"
+
+run {
+    systemProperties = System.getProperties()
+}

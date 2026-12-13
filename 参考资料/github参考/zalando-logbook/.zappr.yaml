@@ -1,0 +1,8 @@
+approvals:
+  pattern: "^(:\\+1:|👍|\\+1|:thumbsup:|[Ll][Gg][Tt][Mm])$"
+  from:
+    orgs:
+      - zalando
+    collaborators: true
+X-Zalando-Team: zcpe
+X-Zalando-Type: code

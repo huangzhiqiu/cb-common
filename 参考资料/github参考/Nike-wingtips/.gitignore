@@ -1,0 +1,22 @@
+### Gradle stuff
+.gradle
+build/
+gradle-app.setting
+bin/
+
+### IntelliJ stuff
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+classes/
+.idea_modules/
+
+### Eclipse
+.classpath
+.project
+.settings
+
+# Mac stuff
+.DS_Store

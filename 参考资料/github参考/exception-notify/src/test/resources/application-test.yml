@@ -1,0 +1,77 @@
+exception:
+  notify:
+    enabled: true                                # 是否启用异常通知功能
+    package-filter:
+      enabled: true                              # 是否启用包名过滤功能
+      include-packages:                          # 需要解析的包名列表，启用后只会分析这些包名下的异常堆栈
+        - com.nolimit35
+    dingtalk:
+      webhook: https://oapi.dingtalk.com/robot/send?access_token=xxx  # 钉钉机器人 Webhook 地址
+      at:
+        enabled: true                                                 # 是否启用@功能
+        userIdMappingGitEmail:                                        # 钉钉 用户id 与 git 提交邮箱的映射关系
+          xxx: ['xxx@xx.com','xxxx@xx.com']
+    feishu:
+      webhook: https://open.feishu.cn/open-apis/bot/v2/hook/xxxxx     # 飞书机器人 Webhook 地址
+      at:
+        enabled: true                                                 # 是否启用@功能
+        openIdMappingGitEmail:                                        # 飞书 openid 与 git 提交邮箱的映射关系
+          ou_xxxxxxxx: ['xxx@xx.com','xxxx@xx.com']
+    wechatwork:
+      webhook: https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=xxxxxxx  # 企业微信机器人 Webhook 地址
+      at:
+        enabled: true                                                    # 是否启用@功能
+        userIdMappingGitEmail:                                           # 企微 用户id 与 git 提交邮箱的映射关系
+          # 企微用户 id 带有 @ 符号时,需要手动特殊处理成 [@]
+          'xxx[@]xx.com': ['xxx@xx.com','xxxx@xx.com']
+
+    # GitHub 配置 (与 Gitee 配置互斥，只能选择其中一种)
+    github:
+      token: ghp_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                # GitHub 访问令牌
+      repo-owner: your-github-username                               # GitHub 仓库所有者
+      repo-name: your-repo-name                                      # GitHub 仓库名称
+      branch: master                                                 # GitHub 仓库分支
+    # Gitee 配置 (与 GitHub 配置互斥，只能选择其中一种)
+    gitee:
+      token: xxxxxxxxxxxxxxxxxxxxxxx                                 # Gitee 访问令牌
+      repo-owner: your-gitee-username                                # Gitee 仓库所有者
+      repo-name: your-repo-name                                      # Gitee 仓库名称
+      branch: master                                                 # Gitee 仓库分支
+    tencentcls:
+      region: ap-guangzhou                                           # 腾讯云日志服务(CLS)的地域
+      topic-id: xxx-xxx-xxx                                          # 腾讯云日志服务(CLS)的主题ID
+    trace:
+      enabled: true                                                  # 是否启用链路追踪
+      header-name: X-Trace-Id                                        # 链路追踪 ID 的请求头名称
+    # AI 智能建议配置
+    ai:
+      enabled: false                                                 # 是否启用 AI 建议功能（默认关闭）
+      provider: openai                                               # AI 服务提供商
+      api-key: sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxx                       # OpenAI API Key
+      api-url: https://api.openai.com/v1/chat/completions            # OpenAI API 地址
+      model: gpt-3.5-turbo                                           # 使用的模型
+      max-tokens: 500                                                # AI 响应的最大 token 数
+      temperature: 0.7                                               # 响应的随机性（0.0-2.0）
+      timeout: 30                                                    # 请求超时时间（秒）
+      include-code-context: true                                     # 是否包含代码上下文
+      code-context-lines: 5                                          # 代码上下文的行数
+    notification:
+      title-template: "【${appName}】异常告警"                         # 告警标题模板
+      include-stacktrace: true                                       # 是否包含完整堆栈信息
+      max-stacktrace-lines: 10                                       # 堆栈信息最大行数
+    environment:
+      report-from: test,prod                                         # 需要上报异常的环境列表，多个环境用逗号分隔
+
+# Spring 配置
+spring:
+  # 应用名称，用于告警标题
+  application:
+    name: YourApplicationName
+  # 当前环境配置，会自动用于确定异常通知的当前环境
+  profiles:
+    active: test                                                      # 当前激活的环境配置
+
+logging:
+  level:
+    root: INFO
+    com.nolimit35: DEBUG

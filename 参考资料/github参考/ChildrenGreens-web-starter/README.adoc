@@ -1,0 +1,189 @@
+image:https://dl.circleci.com/status-badge/img/circleci/Uy51fPbZSgy15X8yEZTik4/WtHt6BhaiLdPH4fq36v9da/tree/main.svg?style=shield["CircleCI", link="https://dl.circleci.com/status-badge/redirect/circleci/Uy51fPbZSgy15X8yEZTik4/WtHt6BhaiLdPH4fq36v9da/tree/main"]
+image:https://codecov.io/github/ChildrenGreens/web-spring-boot-starter/graph/badge.svg?token=9B1XADZPJ3["codecov",link="https://codecov.io/github/ChildrenGreens/web-spring-boot-starter"]
+image:https://img.shields.io/maven-central/v/com.childrengreens/web-spring-boot.svg["Maven Central",link="https://central.sonatype.com/artifact/com.childrengreens/web-spring-boot"]
+image:https://img.shields.io/hexpm/l/plug.svg["Apache 2",link="http://www.apache.org/licenses/LICENSE-2.0"]
+image:https://app.codacy.com/project/badge/Grade/eaa364096fcc43c59566fd3c514f2d35["Codacy code quality", link="https://app.codacy.com/gh/ChildrenGreens/web-spring-boot-starter/dashboard?utm_source=gh&utm_medium=referral&utm_content=&utm_campaign=Badge_grade"]
+
+= web-spring-boot-starter
+
+The `web-spring-boot-starter` project delivers an opinionated web layer for Spring Boot 3.5.x applications. It groups reusable
+context components, auto-configuration, and a consumable starter so teams can enable unified API behaviour with one dependency.
+
+== Modules
+
+- *web-spring-boot-context* — shared building blocks such as the `ApiResponse` model (now carrying `traceId`), global exception
+  handling, trace propagation helpers, and request logging filters.
+- *web-spring-boot-autoconfigure* — conditional beans, configuration properties, and metadata that wire the context components
+  into a servlet web application.
+- *web-spring-boot-starter* — starter POM that exposes the auto-configuration alongside Spring Web dependencies for consumers.
+
+== Features
+
+- Consistent JSON envelope through `ApiResponse<T>` exposing `code`, `message`, `data`, and the active `traceId`.
+- `GlobalExceptionHandler` returning structured errors for validation, business, and generic failures.
+- Optional response wrapping via `ResponseBodyAdvice`, toggled with `web.starter.response.enabled`.
+- Trace propagation filter that reads or generates `X-Trace-Id`, stores it in MDC, and surfaces it in every response body.
+- Request logging filter with configurable header dumps and payload truncation.
+- Internationalised message lookup based on `Accept-Language`, plus a `MessageResolver` helper.
+- Sensible Jackson defaults (ISO-8601 dates, optional long-to-string serialisation) and configurable CORS policy.
+- Optional `@LoginRequired` annotation with a pluggable `LoginRequirementEvaluator` to integrate project-specific authentication.
+
+== Quick Start
+
+Add the starter to your Spring Boot application:
+
+[source,xml]
+----
+<dependency>
+  <groupId>com.childrengreens</groupId>
+  <artifactId>web-spring-boot-starter</artifactId>
+  <version>0.0.2</version>
+</dependency>
+----
+
+With the starter on the classpath your existing controllers can continue returning domain objects or DTOs. The
+`ResponseWrappingAdvice` supplied by the context module will automatically wrap non `ApiResponse` payloads when
+`web.starter.response.enabled=true`, attach the current `traceId`, and keep `ResponseEntity`/`String` responses untouched.
+
+== Sample Response
+
+A minimal controller can stay focused on domain data:
+
+[source,java]
+----
+@RestController
+class StatusController {
+
+    @GetMapping("/status")
+    StatusPayload status() {
+        return new StatusPayload("UP");
+    }
+
+    record StatusPayload(String state) { }
+}
+----
+
+When response wrapping is enabled the HTTP payload becomes:
+
+[source,json]
+----
+{
+  "code": "0",
+  "message": "OK",
+  "data": {
+    "state": "UP"
+  },
+  "traceId": "a8ad0b6ee5c84fab"
+}
+----
+
+If the controller throws an exception handled by `GlobalExceptionHandler`, the structure remains identical:
+
+[source,json]
+----
+{
+  "code": "BUSINESS_ERROR",
+  "message": "Login required",
+  "data": null,
+  "traceId": "a8ad0b6ee5c84fab"
+}
+----
+
+== Configuration Hints
+
+The starter provides rich metadata so IDEs offer auto-completion for all `web.starter.*` properties. A full reference is
+available in link:docs/web-starter-properties.adoc[Web Starter Properties Guide]. Common tweaks:
+
+[source,properties]
+----
+web.starter.trace.enabled=true
+web.starter.trace.header-name=X-Trace-Id
+web.starter.response.enabled=true
+web.starter.response.wrap-on-null-body=false
+web.starter.logging.include-headers=true
+web.starter.logging.max-payload-size=16KB
+web.starter.jackson.write-long-as-string=true
+web.starter.cors.allowed-origins=https://example.com
+----
+
+== Authentication Integration
+
+Annotate handlers with `@LoginRequired` and supply a `LoginRequirementEvaluator` bean that performs project-specific checks.
+
+[source,java]
+----
+@LoginRequired(scope = "admin")
+@GetMapping("/admin/metrics")
+String adminOnlyEndpoint() {
+    return "top-secret";
+}
+
+@Bean
+LoginRequirementEvaluator loginRequirementEvaluator(UserSessionService sessions) {
+    return (request, handler, scope) -> {
+        if (!sessions.isAuthenticated(scope)) {
+            throw new UnauthorizedException("Not logged in");
+        }
+    };
+}
+----
+
+The interceptor is only registered when `web.starter.auth.enabled=true` and an evaluator bean is present.
+
+== Internationalisation
+
+Enable i18n support by configuring message bundles:
+
+[source,properties]
+----
+web.starter.i18n.enabled=true
+web.starter.i18n.base-names=classpath:i18n/messages
+web.starter.i18n.default-locale=zh_CN
+----
+
+The starter exposes a `MessageResolver` abstraction that honours the current request `Locale`, enabling re-usable message lookup
+from services or controllers.
+
+== Requirements
+
+- JDK 17+
+- Maven 3.9+
+- Spring Boot 3.5.x
+
+== Build & Test
+
+[source,shell]
+----
+# Format license headers, compile all modules, and run tests
+mvn clean install
+
+# Focus on auto-configuration tests only
+mvn -pl web-spring-boot-autoconfigure test
+
+# Faster local iteration while developing
+mvn -T 1C clean install -DskipTests=true
+----
+
+== Versioning & Release
+
+- The root `pom.xml` keeps the project version in the `revision` property. Bump releases with
+  `mvn versions:set -DnewVersion=x.y.z` (run in the project root) so every module stays aligned.
+- During local builds the canonical POM still contains `${revision}`; `flatten-maven-plugin`
+  (wired in the default lifecycle) resolves it to a literal version before artifacts are installed or deployed.
+- To publish to Maven Central, ensure your `~/.m2/settings.xml` defines credentials for the `ossrh` server, then run:
+
+[source,shell]
+----
+mvn -Prelease deploy
+----
+
+  The `release` profile signs artifacts and attaches sources/javadoc jars as required by Central.
+
+== Project Links
+
+- Home: https://github.com/ChildrenGreens/web-spring-boot-starter
+- Issues: https://github.com/ChildrenGreens/web-spring-boot-starter/issues
+
+== License
+
+Apache License 2.0. See `LICENSE.txt` in the project root.

@@ -1,0 +1,27 @@
+version: 2
+updates:
+- package-ecosystem: maven
+  directory: "/"
+  schedule:
+    interval: daily
+    time: "04:00"
+  open-pull-requests-limit: 10
+  ignore:
+  - dependency-name: org.glassfish.jersey:jersey-bom
+    versions:
+    - ">= 3.a, < 4"
+  - dependency-name: io.netty:netty-codec-http
+    versions:
+    - 4.1.62.Final
+  cooldown:
+    semver-major-days: 30
+    semver-minor-days: 7
+    semver-patch-days: 3
+  groups:
+    production-dependencies:
+      dependency-type: "production"
+      update-types:
+        - "minor"
+        - "patch"
+    development-dependencies:
+      dependency-type: "development"

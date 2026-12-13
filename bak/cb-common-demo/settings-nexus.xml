@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Nexus 发布 / 拉取凭据模板。
+  用法：
+    1) 把下面 REPLACE_WITH_* 改成真实 Nexus 账号密码（或部署到 ~/.m2/settings.xml，避免提交 Git）；
+    2) 发布：mvn -s settings-nexus.xml clean deploy
+    3) 拉取：本文件同时配置了 aliyun 镜像（central）与本地仓库，可直接用于构建。
+  安全建议：生产环境用 Maven 密码加密（mvn --encrypt-master-password / --encrypt-password），
+  或使用 CI 的凭据变量注入，不要把明文密码提交到版本库。
+-->
+<settings xmlns="http://maven.apache.org/SETTINGS/1.0.0"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.0.0 https://maven.apache.org/xsd/settings-1.0.0.xsd">
+
+    <localRepository>${user.home}/.m2/repository</localRepository>
+
+    <mirrors>
+        <mirror>
+            <id>aliyun-public</id>
+            <name>Aliyun Public Mirror</name>
+            <url>https://maven.aliyun.com/repository/public</url>
+            <mirrorOf>central</mirrorOf>
+        </mirror>
+        <!-- 若 Nexus 同时代理了 central，可把 mirrorOf 改为 * 并指向 Nexus 仓库地址 -->
+    </mirrors>
+
+    <servers>
+        <!-- id 必须与父 pom distributionManagement 中的 id 完全一致 -->
+        <server>
+            <id>nexus-releases</id>
+            <username>REPLACE_WITH_NEXUS_USER</username>
+            <password>REPLACE_WITH_NEXUS_PASSWORD</password>
+        </server>
+        <server>
+            <id>nexus-snapshots</id>
+            <username>REPLACE_WITH_NEXUS_USER</username>
+            <password>REPLACE_WITH_NEXUS_PASSWORD</password>
+        </server>
+    </servers>
+
+</settings>

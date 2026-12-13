@@ -1,0 +1,6 @@
+grpc:
+  server:
+    port: 7052
+
+server:
+  port: 8558

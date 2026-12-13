@@ -1,0 +1,3 @@
+org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
+com.github.mrbox.logtracing.autoconfigure.TraceIdGeneratorAutoConfiguration,\
+com.github.mrbox.logtracing.autoconfigure.CommonTracingAutoConfiguration

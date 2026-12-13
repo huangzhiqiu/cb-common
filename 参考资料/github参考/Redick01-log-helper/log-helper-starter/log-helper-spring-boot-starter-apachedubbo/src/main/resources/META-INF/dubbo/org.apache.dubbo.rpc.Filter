@@ -1,0 +1,1 @@
+dubboTraceIdFilter=com.redick.apachedubbo.filter.DubboTraceIdFilter

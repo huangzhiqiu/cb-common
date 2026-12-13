@@ -1,0 +1,11 @@
+{
+  "hints": [
+    {
+      "name": "mr-box.tracing.rabbitmq.disable-processors",
+      "values": [
+        { "value": "MDC", "description": "MDC链路增强器" },
+        { "value": "SkyWalking", "description": "SkyWalking链路增强器" }
+      ]
+    }
+  ]
+}
