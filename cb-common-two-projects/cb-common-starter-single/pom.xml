@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!--
+      cb-common-starter 单模块版（single-module / standalone）
+      1) 由多模块版 cb-common-starter-parent（parent + cb-common-dependencies + cb-common-core + cb-common-starter）
+         合并而来：core 的 trace 核心 + starter 的切面 / 自动配置 / web / websocket 全部位于本模块 src 内。
+      2) 不依赖任何 cb-common-* 内部模块，一个 pom + 一个 src 产出一个普通 starter jar。
+      3) 坐标刻意使用 cb-common-starter-single，以便与多模块制品 com.cb:cb-common-starter 并存于本地仓库 / Nexus 对比；
+         若确定用本版替换多模块版发布，把下方 artifactId 改成 cb-common-starter 即可，业务引用坐标随之统一。
+    -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>4.1.3</version>
+        <relativePath/>
+    </parent>
+
+    <groupId>com.cb</groupId>
+    <artifactId>cb-common-starter-single</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
+    <packaging>jar</packaging>
+    <name>cb-common-starter-single</name>
+    <description>cb-common 公共基础包【单模块版】：traceId + HTTP/Service/WebSocket 日志切面，合并 core/starter 为一个模块，零内部模块依赖</description>
+
+    <properties>
+        <java.version>21</java.version>
+        <maven.compiler.release>21</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <!-- Nexus 发布地址：替换为团队真实地址；也可用 -Dcb.nexus.releases.url=... 临时覆盖 -->
+        <cb.nexus.releases.url>http://nexus.local/repository/maven-releases/</cb.nexus.releases.url>
+        <cb.nexus.snapshots.url>http://nexus.local/repository/maven-snapshots/</cb.nexus.snapshots.url>
+    </properties>
+
+    <!--
+      版本管理说明：本模块继承 spring-boot-starter-parent，其已通过 spring-boot-dependencies 统一管理
+      Spring / AspectJ / Jakarta 等版本，故无需再 import cb-common-dependencies BOM
+      （该 BOM 在多模块版中仅用于统一管理内部 cb-common-core / cb-common-starter 制品版本）。
+    -->
+
+    <dependencies>
+        <!-- 日志门面：本模块编译需要，运行时由宿主应用的 logging starter 提供 -->
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-api</artifactId>
+            <optional>true</optional>
+        </dependency>
+
+        <!-- 编译期生成 META-INF/spring-configuration-metadata.json（IDE 补全 / 校验），optional 不传递 -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-configuration-processor</artifactId>
+            <optional>true</optional>
+        </dependency>
+        <!-- 编译期生成 META-INF/spring-autoconfigure-metadata.properties（启动时预过滤不匹配自动配置） -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-autoconfigure-processor</artifactId>
+            <optional>true</optional>
+        </dependency>
+
+        <!-- 容器 / 框架依赖全部 optional：由宿主应用提供，不强制传递版本（与多模块版保持一致） -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-autoconfigure</artifactId>
+            <optional>true</optional>
+        </dependency>
+        <!-- SB4 移除了 spring-boot-starter-aop 聚合 starter（停在 4.0.0-M2）；
+             直接引入 aspectjweaver（版本由 spring-boot-dependencies 管理），spring-aop 由 spring-context 传递 -->
+        <dependency>
+            <groupId>org.aspectj</groupId>
+            <artifactId>aspectjweaver</artifactId>
+            <optional>true</optional>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-web</artifactId>
+            <optional>true</optional>
+        </dependency>
+        <dependency>
+            <groupId>jakarta.servlet</groupId>
+            <artifactId>jakarta.servlet-api</artifactId>
+            <optional>true</optional>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-websocket</artifactId>
+            <optional>true</optional>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-messaging</artifactId>
+            <optional>true</optional>
+        </dependency>
+
+        <!-- 测试：仅测试期需要，不传递 -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-websocket</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <!-- 发布到 Nexus：id 必须与 settings-nexus.xml 的 <server><id> 一致；本地 mvn install 不触发 deploy -->
+    <distributionManagement>
+        <repository>
+            <id>nexus-releases</id>
+            <name>CB Common Releases</name>
+            <url>${cb.nexus.releases.url}</url>
+        </repository>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>CB Common Snapshots</name>
+            <url>${cb.nexus.snapshots.url}</url>
+        </snapshotRepository>
+    </distributionManagement>
+
+    <build>
+        <pluginManagement>
+            <plugins>
+                <!-- 保留方法参数名（Spring MVC 注解绑定 / 反射需要），与多模块父 POM 一致 -->
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-compiler-plugin</artifactId>
+                    <configuration>
+                        <parameters>true</parameters>
+                    </configuration>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+        <!--
+          重要：本工程是 starter 普通 jar，【不要】在此声明 spring-boot-maven-plugin 的 repackage，
+          否则会被打成可执行 fat jar，业务项目依赖后无法正常加载自动配置。
+          spring-boot-starter-parent 仅管理该插件版本，不声明即不会执行 repackage。
+        -->
+    </build>
+</project>
