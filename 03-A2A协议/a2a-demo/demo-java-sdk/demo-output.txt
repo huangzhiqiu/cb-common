@@ -1,0 +1,55 @@
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8
+
+==============================================================================
+0. 智能体发现：GET /.well-known/agent-card.json（A2A.getAgentCard）
+==============================================================================
+name      = CalcAgent 计算器智能体（Java SDK Demo）
+binding   = JSONRPC  version=1.0  url=http://127.0.0.1:8082
+streaming = true  skills=2
+
+==============================================================================
+1. 阻塞模式单轮：12 + 3 * 4（message/send 同步返回最终 Task）
+==============================================================================
+→ message/send: 12 + 3 * 4
+  [event] task            id=65199c72-2f82-4319-a799-6bf7ec531e80 state=TASK_STATE_COMPLETED artifact=12 + 3 * 4 = 24
+  => 最终状态 TASK_STATE_COMPLETED，artifact: 12 + 3 * 4 = 24
+
+==============================================================================
+2. 多轮交互：先“帮我算一下” → INPUT_REQUIRED，再带 taskId 补全
+==============================================================================
+→ message/send: 你好，帮我算一下
+  [event] task            id=c5000492-b13a-4a92-9e91-14c04d9d4e80 state=TASK_STATE_INPUT_REQUIRED artifact=
+  => 第一次状态 TASK_STATE_INPUT_REQUIRED，拿到 taskId=c5000492-b13a-4a92-9e91-14c04d9d4e80
+→ message/send: 12*(3+4)  (taskId=c5000492-b13a-4a92-9e91-14c04d9d4e80)
+  [event] task            id=c5000492-b13a-4a92-9e91-14c04d9d4e80 state=TASK_STATE_COMPLETED artifact=12*(3+4) = 84
+  => 第二次状态 TASK_STATE_COMPLETED，同一 taskId=c5000492-b13a-4a92-9e91-14c04d9d4e80，artifact: 12*(3+4) = 84
+
+==============================================================================
+3. 阻塞模式再算一题：256/16
+==============================================================================
+→ message/send: 256/16
+  [event] task            id=fcbefeb6-5968-4d9f-b1ee-46dcc3c22e5c state=TASK_STATE_COMPLETED artifact=256/16 = 16
+  => 最终状态 TASK_STATE_COMPLETED，artifact: 256/16 = 16
+
+==============================================================================
+4. 查询任务：getTask / listTasks
+==============================================================================
+getTask(65199c72-2f82-4319-a799-6bf7ec531e80) -> TASK_STATE_COMPLETED，artifact=12 + 3 * 4 = 24
+listTasks() -> totalSize=3，返回 3 个任务：
+   - fcbefeb6-5968-4d9f-b1ee-46dcc3c22e5c  TASK_STATE_COMPLETED         256/16 = 16
+   - c5000492-b13a-4a92-9e91-14c04d9d4e80  TASK_STATE_COMPLETED         12*(3+4) = 84
+   - 65199c72-2f82-4319-a799-6bf7ec531e80  TASK_STATE_COMPLETED         12 + 3 * 4 = 24
+
+==============================================================================
+5. 流式模式：100/4（message/stream，观察 artifactUpdate 分片）
+==============================================================================
+→ message/stream: 100/4
+  [event] statusUpdate    state=TASK_STATE_SUBMITTED
+  [event] statusUpdate    state=TASK_STATE_WORKING
+  [event] artifactUpdate   append=false lastChunk=false text='100/'
+  [event] artifactUpdate   append=true lastChunk=false text='4 = '
+  [event] artifactUpdate   append=true lastChunk=true text='25'
+  [event] statusUpdate    state=TASK_STATE_COMPLETED
+  => 最终状态 TASK_STATE_COMPLETED，拼接 artifact: 100/4 = 25
+
+Demo 完成：官方 Java SDK 服务端 + 客户端闭环正常。

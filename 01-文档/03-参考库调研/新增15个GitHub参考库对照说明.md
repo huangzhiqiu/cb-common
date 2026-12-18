@@ -1,6 +1,6 @@
 # cb-common-starter 新增 15 个 GitHub 参考库对照说明
 
-> 检索 / 落盘日期：2026-12-12。在第一批 6 个参考库（`spring-boot-starter-log`、`eap-common-boot4`、`tosan-httpserver-starter`、`log-tracing`、`Archimedes`、`log-record`）基础上，本轮**新增 15 个，累计 21 个**，全部离线落盘于 `参考资料/github参考/`，原始 zip 存于 `参考资料/github参考/_zips/`。
+> 检索 / 落盘日期：2026-12-12。在第一批 6 个参考库（`spring-boot-starter-log`、`eap-common-boot4`、`tosan-httpserver-starter`、`log-tracing`、`Archimedes`、`log-record`）基础上，本轮**新增 15 个，累计 21 个**，全部离线落盘于 `02-参考资料/01-github参考/`，原始 zip 存于 `02-参考资料/01-github参考/_zips/`。
 >
 > 口径说明：原候选 `star-lee-lab/api-logging-starter` 因 GitHub 返回 404（仓库已删除 / 改名 / 私有）下载失败，已用同主题、更成熟且活跃的 `blueswen/spring-boot-observability` 替换，因此新增数量仍为 **15 个**。下表 star 数为检索当日 GitHub 公开数据，会随时间变化，仅作活跃度参考。
 
@@ -208,8 +208,8 @@
 
 ## 五、本地位置与使用
 
-- 参考库根目录：`C:\Users\Administrator\Desktop\项目基础包建设\参考资料\github参考\`
-- 离线 zip：`...\github参考\_zips\`（每个库一个 `<目录名>.zip`，可离线翻阅）
+- 参考库根目录：`C:\Users\Administrator\Desktop\项目基础包建设\02-参考资料\01-github参考\`
+- 离线 zip：`...\01-github参考\_zips\`（每个库一个 `<目录名>.zip`，可离线翻阅）
 - 第一批 6 库与本批 15 库合计 **21 个**；建议优先精读：
   1. `Archimedes`（trace 上下文与双 starter 兼容，最值得复用）
   2. `eap-common-boot4`（SB4.1 + JDK21 实战，WS 装饰器 / 脱敏 / 过滤器）

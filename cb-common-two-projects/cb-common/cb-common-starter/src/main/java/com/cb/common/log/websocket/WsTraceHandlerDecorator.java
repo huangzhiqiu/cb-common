@@ -3,8 +3,7 @@ package com.cb.common.log.websocket;
 import com.cb.common.log.support.LogFormatters;
 import com.cb.common.log.core.TraceContextManager;
 import com.cb.common.log.core.TraceScope;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.socket.CloseStatus;
 import org.springframework.web.socket.TextMessage;
 import org.springframework.web.socket.WebSocketHandler;
@@ -19,9 +18,8 @@ import org.springframework.web.socket.handler.WebSocketHandlerDecorator;
  * 因此在连接建立 / 每条消息 / 关闭 / 异常时，从 Session attributes 取连接级 traceId，
  * 用 {@link TraceScope} 重新建立 MDC（每条消息生成新 spanId），结束后精准回滚。</p>
  */
+@Slf4j(topic = "WS_LOG")
 public class WsTraceHandlerDecorator extends WebSocketHandlerDecorator {
-
-    private static final Logger log = LoggerFactory.getLogger("WS_LOG");
 
     private final TraceContextManager manager;
     private final boolean logPayload;

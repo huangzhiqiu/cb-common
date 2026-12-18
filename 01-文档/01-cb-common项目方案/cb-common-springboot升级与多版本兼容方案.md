@@ -409,5 +409,5 @@ cb-common（父 POM，packaging=pom；不导入任何 SB BOM，只定义版本�
 - OpenRewrite Spring Boot 4 迁移 recipe：https://github.com/openrewrite/rewrite-spring/blob/main/src/main/resources/META-INF/rewrite/spring-boot-40.yml
 - Vaadin《Spring Boot 3.5→4 迁移 Playbook》：https://vaadin.com/blog/spring-boot-4-migration-playbook-for-teams-upgrading-from-3.5
 - Spring Boot Starter 官方开发指南（starter 为空 jar、不引可选依赖）：https://docs.spring.io/spring-boot/docs/current/reference/html/features.html#features.developing-auto-configuration
-- 本地实证：参考资料/github参考/Archimedes（core + boot2/boot3 双 starter、模块级 BOM 隔离）、参考资料/github参考/log-record（core + 双版本 starter、Maven Central 发布）、参考资料/github参考/eap-common-boot4（BOM + 多 starter + 分支）
+- 本地实证：02-参考资料/01-github参考/Archimedes（core + boot2/boot3 双 starter、模块级 BOM 隔离）、02-参考资料/01-github参考/log-record（core + 双版本 starter、Maven Central 发布）、02-参考资料/01-github参考/eap-common-boot4（BOM + 多 starter + 分支）
 

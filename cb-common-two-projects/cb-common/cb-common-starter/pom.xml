@@ -15,6 +15,15 @@
     <description>SB4/jakarta 适配 + 自动装配：traceId、HTTP/Service/WebSocket 日志切面</description>
 
     <dependencies>
+        <!-- Lombok：编译期注解处理器，provided + optional，不向宿主应用传递；
+             版本由 spring-boot-dependencies BOM 托管（SB 4.1.3 -> lombok 1.18.48），无需在此写死版本号 -->
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <scope>provided</scope>
+            <optional>true</optional>
+        </dependency>
+
         <dependency>
             <groupId>com.cb</groupId>
             <artifactId>cb-common-core</artifactId>

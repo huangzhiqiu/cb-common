@@ -1,0 +1,64 @@
+
+==============================================================================
+0. 智能体发现：GET /.well-known/agent-card.json
+==============================================================================
+HTTP 200
+{"name":"CalcAgent 计算器智能体（Python SDK Demo）","description":"使用官方 a2a-sdk 1.4.1 实现的计算器智能体，演示单轮/多轮/流式。","supportedInterfaces":[{"url":"http://127.0.0.1:8081","protocolBinding":"JSONRPC","protocolVersion":"1.0"}],"version":"1.0.0","capabilities":{"streaming":true,"pushNotifications":false},"defaultInputModes":["text/plain"],"defaultOutputModes":["text/plain"],"skills":[{"id":"calculator","name":"计算器","description":"计算四则运算表达式，支持括号、小数与取模。","tags":["math","calculator","arithmetic"],"examples":["12 + 3 * 4","(1+2)*3","100/4"]},{"id":"multi-turn","name":"多轮补全","description":"信息不足时返回 INPUT_REQUIRED，客户端携带 taskId 补充后继续。","tags":["multi-turn","input-required"],"examples":["帮我算一下"]}]}
+
+==============================================================================
+1. 单轮任务：12 + 3 * 4（SDK 自动处理流式/非流式）
+==============================================================================
+→ send_message: '12 + 3 * 4'
+  [event] task            id=9ad89561-fd22-4df8-8a58-5d95d51c6396 state=TASK_STATE_SUBMITTED
+  [event] statusUpdate    state=TASK_STATE_SUBMITTED  
+  [event] statusUpdate    state=TASK_STATE_WORKING  
+  [event] artifactUpdate   append=False lastChunk=False text='12 +'
+  [event] artifactUpdate   append=True lastChunk=False text=' 3 *'
+  [event] artifactUpdate   append=True lastChunk=False text=' 4 ='
+  [event] artifactUpdate   append=True lastChunk=True text=' 24'
+  [event] statusUpdate    state=TASK_STATE_COMPLETED  
+  => 最终状态 TASK_STATE_COMPLETED，artifact: 12 + 3 * 4 = 24
+
+==============================================================================
+2. 多轮交互：先“帮我算一下” → INPUT_REQUIRED，再带 taskId 补全
+==============================================================================
+→ send_message: '你好，帮我算一下'
+  [event] task            id=d5d408a2-18d6-4906-b099-aad59a6fcfa8 state=TASK_STATE_SUBMITTED
+  [event] statusUpdate    state=TASK_STATE_SUBMITTED  
+  [event] statusUpdate    state=TASK_STATE_INPUT_REQUIRED  我是计算器智能体。请直接输入要计算的表达式，例如：12*(3+4) 或 100/4。
+  => 第一次状态 TASK_STATE_INPUT_REQUIRED，拿到 taskId=d5d408a2-18d6-4906-b099-aad59a6fcfa8
+→ send_message: '12*(3+4)'  (taskId=d5d408a2-18d6-4906-b099-aad59a6fcfa8)
+  [event] task            id=d5d408a2-18d6-4906-b099-aad59a6fcfa8 state=TASK_STATE_INPUT_REQUIRED
+  [event] statusUpdate    state=TASK_STATE_SUBMITTED  
+  [event] statusUpdate    state=TASK_STATE_WORKING  
+  [event] artifactUpdate   append=False lastChunk=False text='12*('
+  [event] artifactUpdate   append=True lastChunk=False text='3+4)'
+  [event] artifactUpdate   append=True lastChunk=False text=' = 8'
+  [event] artifactUpdate   append=True lastChunk=True text='4'
+  [event] statusUpdate    state=TASK_STATE_COMPLETED  
+  => 第二次状态 TASK_STATE_COMPLETED，同一 taskId=d5d408a2-18d6-4906-b099-aad59a6fcfa8，artifact: 12*(3+4) = 84
+
+==============================================================================
+3. 流式任务：256/16（观察 artifact 分片事件）
+==============================================================================
+→ send_message: '256/16'
+  [event] task            id=265b3736-577b-4529-bc59-67dac798cc7b state=TASK_STATE_SUBMITTED
+  [event] statusUpdate    state=TASK_STATE_SUBMITTED  
+  [event] statusUpdate    state=TASK_STATE_WORKING  
+  [event] artifactUpdate   append=False lastChunk=False text='256/'
+  [event] artifactUpdate   append=True lastChunk=False text='16 ='
+  [event] artifactUpdate   append=True lastChunk=True text=' 16'
+  [event] statusUpdate    state=TASK_STATE_COMPLETED  
+
+==============================================================================
+4. 查询任务：get_task / list_tasks
+==============================================================================
+get_task(9ad89561-fd22-4df8-8a58-5d95d51c6396) -> state=TASK_STATE_COMPLETED, artifact=12 + 3 * 4 = 24
+list_tasks() -> 共 3 个任务：
+   - 265b3736-577b-4529-bc59-67dac798cc7b  TASK_STATE_COMPLETED         256/16 = 16
+   - d5d408a2-18d6-4906-b099-aad59a6fcfa8  TASK_STATE_COMPLETED         12*(3+4) = 84
+   - 9ad89561-fd22-4df8-8a58-5d95d51c6396  TASK_STATE_COMPLETED         12 + 3 * 4 = 24
+
+==============================================================================
+Demo 完成：官方 SDK 版服务端 + 客户端闭环正常。
+==============================================================================

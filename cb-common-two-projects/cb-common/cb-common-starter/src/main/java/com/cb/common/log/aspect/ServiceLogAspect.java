@@ -6,8 +6,7 @@ import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.annotation.Around;
 import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.reflect.MethodSignature;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 
 import java.lang.reflect.Method;
 
@@ -17,10 +16,10 @@ import java.lang.reflect.Method;
  * <p>切点：所有 {@code @Service} 类方法，或显式标注 {@link LogOperation} 的方法。
  * Service 被 Controller 调用时 MDC 已存在，直接复用 traceId，不重复生成。</p>
  */
+@Slf4j(topic = "SERVICE_LOG")
 @Aspect
 public class ServiceLogAspect {
 
-    private static final Logger log = LoggerFactory.getLogger("SERVICE_LOG");
     private static final int MAX_LENGTH = 2000;
 
     @Around("@within(org.springframework.stereotype.Service) "

@@ -6,8 +6,7 @@ import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.annotation.Around;
 import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.reflect.MethodSignature;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 
 import java.lang.reflect.Method;
 
@@ -17,10 +16,10 @@ import java.lang.reflect.Method;
  * <p>切点：所有 {@code @RestController}/{@code @Controller} 方法，或显式标注 {@link LogOperation} 的方法。
  * 该类不使用 {@code @Component}，由自动配置以 {@code @Bean} 注册，避免依赖宿主组件扫描。</p>
  */
+@Slf4j(topic = "CONTROLLER_LOG")
 @Aspect
 public class ControllerLogAspect {
 
-    private static final Logger log = LoggerFactory.getLogger("CONTROLLER_LOG");
     private static final int MAX_LENGTH = 2000;
 
     @Around("@within(org.springframework.web.bind.annotation.RestController) "

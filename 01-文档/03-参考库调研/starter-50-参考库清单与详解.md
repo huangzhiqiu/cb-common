@@ -3,9 +3,9 @@
 > 50 个优秀 Spring Boot Starter / 相关组件的调研整理，服务于 `cb-common-starter`（JDK 21 + Spring Boot 4.1.3）的设计与最佳实践提炼。
 >
 > - **生成日期**：2026-12-13
-> - **数据来源**：本地 50 个克隆仓库的 README（`参考资料/starter-50/<dir>/`）+ GitHub API 元数据（`starter50-github-meta.psv`）+ 人工分类清单（`starter50-list.psv`）
-> - **本地位置**：`参考资料/starter-50/`（约 910MB，净源码 831MB / 6.3 万文件，**仅本地留存，已在根 `.gitignore` 忽略，不提交 GitHub**）
-> - **本文档状态**：精炼整理产物，当前仅保存在本地 `文档/`，**未提交**；如需入库可单独提交本 Markdown（不含任何第三方源码）。
+> - **数据来源**：本地 50 个克隆仓库的 README（`02-参考资料/03-starter-50/<dir>/`）+ GitHub API 元数据（`starter50-github-meta.psv`）+ 人工分类清单（`starter50-list.psv`）
+> - **本地位置**：`02-参考资料/03-starter-50/`（约 910MB，净源码 831MB / 6.3 万文件，**仅本地留存，已在根 `.gitignore` 忽略，不提交 GitHub**）
+> - **本文档状态**：精炼整理产物，当前仅保存在本地 `01-文档/`，**未提交**；如需入库可单独提交本 Markdown（不含任何第三方源码）。
 
 ---
 
@@ -520,10 +520,10 @@ flowchart LR
 
 ### 6.1 原始数据
 
-- 人工分类清单：`参考资料/starter-50/starter50-list.psv`（50 行，列：`id|category|repo|dir|desc`）。
-- GitHub 元数据：`参考资料/starter-50/starter50-github-meta.psv`（覆盖 id 1–49；45 条有效，id 13/35/39/42 为 NA；id 50 未抓取）。
-- 下载结果台账：`参考资料/starter-50/clone-results.csv`（早期分片下载记录，仅前 25 条且含失败重试，**不完整、未入库**）。
-- 50 个本地克隆：`参考资料/starter-50/<dir>/`（每个目录含 `.cloned-ok` 成功标记；24 个为 `git clone` 带 `.git`，26 个为 zip 解压）。
+- 人工分类清单：`02-参考资料/03-starter-50/starter50-list.psv`（50 行，列：`id|category|repo|dir|desc`）。
+- GitHub 元数据：`02-参考资料/03-starter-50/starter50-github-meta.psv`（覆盖 id 1–49；45 条有效，id 13/35/39/42 为 NA；id 50 未抓取）。
+- 下载结果台账：`02-参考资料/03-starter-50/clone-results.csv`（早期分片下载记录，仅前 25 条且含失败重试，**不完整、未入库**）。
+- 50 个本地克隆：`02-参考资料/03-starter-50/<dir>/`（每个目录含 `.cloned-ok` 成功标记；24 个为 `git clone` 带 `.git`，26 个为 zip 解压）。
 
 ### 6.2 复现方式
 
@@ -538,9 +538,9 @@ curl -L -o repo.zip https://github.com/<owner>/<repo>/archive/refs/heads/<branch
 
 ### 6.3 本地留存与不入库策略（2026-12-13 确定）
 
-- 整个 `参考资料/starter-50/`（约 910MB / 6.3 万文件，含 24 个嵌套 `.git` 与 2 个 >50MB 测试资源）已在**根 `.gitignore`** 增加 `参考资料/starter-50/` 规则，**仅保留在本地、不提交 GitHub**，防止误 `git add -A` 把第三方源码与大文件推入仓库历史。
-- 更早的 21 个参考库源码在 `参考资料/github参考/`（72.6MB / 3975 文件，已在初始提交 `53def6f` 入库）。
-- 本文档 `文档/starter-50-参考库清单与详解.md` 是精炼后的研究产物（仅 Markdown，无第三方源码），当前**仅本地未提交**；若希望纳入 GitHub 仓库，可单独提交本文件（与"starter-50 原始克隆只在本地"不冲突）。
+- 整个 `02-参考资料/03-starter-50/`（约 910MB / 6.3 万文件，含 24 个嵌套 `.git` 与 2 个 >50MB 测试资源）已在**根 `.gitignore`** 增加 `02-参考资料/03-starter-50/` 规则，**仅保留在本地、不提交 GitHub**，防止误 `git add -A` 把第三方源码与大文件推入仓库历史。
+- 更早的 21 个参考库源码在 `02-参考资料/01-github参考/`（72.6MB / 3975 文件，已在初始提交 `53def6f` 入库）。
+- 本文档 `01-文档/03-参考库调研/starter-50-参考库清单与详解.md` 是精炼后的研究产物（仅 Markdown，无第三方源码），当前**仅本地未提交**；若希望纳入 GitHub 仓库，可单独提交本文件（与"starter-50 原始克隆只在本地"不冲突）。
 
 ---
 

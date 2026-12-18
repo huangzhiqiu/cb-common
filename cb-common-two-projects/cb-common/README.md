@@ -12,7 +12,7 @@
 | 父工程（根目录 cb-common/） | `com.cb:cb-common-starter-parent` | pom | 是 | 统一 Spring Boot 4.1.3 / JDK 21、插件、`distributionManagement`，聚合下面 3 个模块 |
 | `cb-common-dependencies/` | `com.cb:cb-common-dependencies` | pom | 是 | 独立 BOM，import `spring-boot-dependencies`，统一管理 `com.cb` 内部版本 |
 | `cb-common-core/` | `com.cb:cb-common-core` | jar | 是 | 纯 Java：traceId 上下文、生成器、MDC 快照回滚（slf4j 为 optional） |
-| `cb-common-starter/` | `com.cb:cb-common-starter` | jar | 是（主制品） | 自动装配：TraceId 过滤器、HTTP 访问日志、Controller/Service 切面、WebSocket 装饰器 |
+| `cb-common-starter/` | `com.cb:cb-common-starter` | jar | 是（主制品） | 自动装配：TraceId 过滤器、HTTP 访问日志、Controller/Service 切面、WebSocket 装饰器；编译期使用 Lombok（`provided`/`optional`，不进产物） |
 
 版本：`1.0.0-SNAPSHOT`（正式发布时改为 `1.0.0`）。
 
@@ -50,6 +50,7 @@ cb-common/
 - JDK 21（Amazon Corretto 21.0.12 验证）
 - Maven 3.9+（本工程使用 3.9.8）
 - Spring Boot 4.1.3 / Spring Framework 7 / Tomcat 11
+- Lombok 1.18.48（仅 starter 模块，`provided` + `optional`；版本由 spring-boot-dependencies BOM 托管，不打入 jar、不向下游传递；core 模块当前无 Lombok 需求，未引入）
 
 ## 4. 构建并安装到本地仓库
 
