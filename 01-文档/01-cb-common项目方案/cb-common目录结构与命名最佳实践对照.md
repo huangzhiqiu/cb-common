@@ -8,6 +8,29 @@
 
 工程骨架**整体符合** Maven 多模块与 Spring Boot Starter 最佳实践：分层清晰、容器依赖隔离、BOM 不循环、自动配置注册规范、starter 不被打成 fat jar。本轮已整改一处工程卫生问题（根 `.gitignore` 与模块规则对齐）。其余为**可选优化或历史遗留**，其中包名上提、目录名对齐属跨模块/公共契约变更，需决策后再动，不宜在一期擅自修改。
 
+```mermaid
+flowchart LR
+    subgraph G1["✅ 已符合（12 项，保持现状）"]
+        G1A["父 POM 聚合模块<br/>BOM 独立不循环"]
+        G1B["core 容器隔离<br/>容器依赖全部 optional"]
+        G1C["imports 注册<br/>自有配置命名空间"]
+        G1D["瘦 jar 不 repackage<br/>测试 / 编译期工具隔离"]
+    end
+    subgraph G2["🔧 本轮已整改"]
+        G2A["根 .gitignore 与模块规则对齐<br/>IDE / 日志 / 产物忽略生效"]
+    end
+    subgraph G3["🟡 可选优化（待决策，未擅改）"]
+        G3A["P1 core 包名上提<br/>公共 API 破坏性 MAJOR"]
+        G3B["P2 补 Maven Wrapper"]
+        G3C["P2 标注 single 实验版"]
+        G3D["P3 官方二分拆分（暂缓）"]
+    end
+    subgraph G4["⛔ 不建议改动"]
+        G4A["目录名 ↔ 坐标两套命名"]
+        G4B["文档 / 参考资料 / A2A 目录组织"]
+    end
+```
+
 ## 2. 现状快照
 
 ```text
@@ -32,6 +55,22 @@ cb-common-two-projects/
 | Starter | `com.cb:cb-common-starter` | 自动装配主制品 |
 | 单模块版 | `com.cb:cb-common-starter-single` | 合并对比版 |
 | Demo | `com.cb:cb-common-demo` | 引用方示例，不发布 |
+
+```mermaid
+flowchart TD
+    PARENT["cb-common-starter-parent（父 POM / pom）<br/>统一版本、插件、Nexus 发布"]
+    BOM["cb-common-dependencies（BOM）<br/>管理 core / starter 内部版本，不锁宿主 SB"]
+    CORE["cb-common-core（jar）<br/>纯 Java 内核：trace 上下文 / 作用域 / ID 生成<br/>零 servlet / spring-web 编译依赖"]
+    STAR["cb-common-starter（jar，瘦 jar）<br/>自动装配 + Filter / AOP / WebSocket 适配<br/>容器依赖全部 optional"]
+    DEMO["cb-common-demo（独立引用应用）<br/>parent = SB parent，仅坐标依赖 starter"]
+    SINGLE["cb-common-starter-single（对比版）<br/>单模块合并，不发布 Nexus"]
+    PARENT --> BOM
+    PARENT --> CORE
+    PARENT --> STAR
+    STAR --> CORE
+    DEMO -. 坐标引用 .-> STAR
+    SINGLE -. 对比参照 .-> CORE
+```
 
 ## 3. 已符合最佳实践的项（保持现状）
 
@@ -63,6 +102,21 @@ cb-common-two-projects/
 > 工程磁盘上已有的 7 个历史构建/运行日志（`build-*.log`、`run.out/err.log`）与 `.idea/` 目录保留在本地备查，已被忽略、不会入库；未删除任何文件。
 
 ## 5. 可选优化项（需决策，未擅自修改）
+
+```mermaid
+flowchart TD
+    START["评估可选优化项"] --> Q1{"新增非日志能力<br/>或对外稳定发布？"}
+    Q1 -->|是| P1["P1 core 包名上提<br/>com.cb.common.core<br/>29 文件引用，属 MAJOR 变更"]
+    Q1 -->|否，一期仅日志| HOLD1["暂缓，保持 com.cb.common.log.core"]
+    START --> Q2{"需要脱离本机 Maven<br/>可复现构建？"}
+    Q2 -->|是| P2A["P2 补 Maven Wrapper<br/>三个工程各一份"]
+    Q2 -->|否| HOLD2["暂缓"]
+    START --> Q3{"single 对比版有被下游误用风险？"}
+    Q3 -->|是| P2B["README / POM 标注实验版<br/>必要时移入归档"]
+    START --> Q4{"可选特性 / 多 flavor 是否增多？"}
+    Q4 -->|否| HOLD3["维持合并模型"]
+    Q4 -->|是| P3["P3 拆 autoconfigure + 空聚合 starter"]
+```
 
 ### P1 · core 包名上提（跨模块 / 公共契约变更）
 

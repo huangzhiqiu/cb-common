@@ -63,9 +63,42 @@
 | P2-7 | Reactive 边界 | 当前仅 Servlet + 原生 WebSocket；WebFlux/Reactive WebSocket 不支持，README 明确或二期提供 reactive 自动配置 |
 | P2-8 | 文档/CI | 补日志 pattern、异步/出站边界、Bean 清单、英文版 README；提供 CI（JDK21 + verify + JaCoCo + deploy）与 `<scm>/<developers>` |
 
+```mermaid
+flowchart TD
+    subgraph P0["P0 缺陷 / 安全 · 立即修（4）"]
+        P01["P0-1 异常堆栈丢失"]
+        P02["P0-2 日志注入 CRLF"]
+        P03["P0-3 敏感信息明文"]
+        P04["P0-4 客户端 IP 可伪造"]
+    end
+    subgraph P1["P1 健壮 / 测试 / 发布 · 本迭代（12）"]
+        P1A["装配条件 / Filter 注册 / WS 装饰"]
+        P1B["配置校验 / 死配置 / 切点收窄 / 切面抽象"]
+        P1C["异步 MDC 传播 / 测试覆盖 / 发布插件"]
+    end
+    subgraph P2["P2 演进 · 二期（8）"]
+        P2A["命名 / 模块拆分 / 出站透传"]
+        P2B["可观测性 / SPI / 健壮细节 / Reactive"]
+    end
+    P0 --> P1 --> P2
+```
+
 ---
 
 ## 3. P0 修复方案（可直接落地）
+
+```mermaid
+flowchart LR
+    REQ["HTTP 请求 / WS 消息"] --> F1["TraceIdFilter"]
+    F1 --> F2["HttpAccessLogFilter"]
+    F2 --> A1["ControllerLogAspect"]
+    A1 --> A2["ServiceLogAspect"]
+    A2 --> W["WsTraceHandlerDecorator"]
+    R1["P0-1 异常堆栈丢失<br/>P0-2 CRLF 注入<br/>P0-3 敏感明文"] -.-> A1
+    R1 -.-> A2
+    R2["P0-4 XFF 可伪造"] -.-> F2
+    R3["P0-2 / P0-3 消息注入脱敏"] -.-> W
+```
 
 ### P0-1　切面异常必须打印堆栈
 

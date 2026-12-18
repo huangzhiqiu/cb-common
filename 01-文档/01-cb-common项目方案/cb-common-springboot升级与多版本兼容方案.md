@@ -148,6 +148,16 @@ BOM 模块 cb-common-dependencies（发布给下游）：
 </dependencies>
 ```
 
+```mermaid
+flowchart TD
+    subgraph DOWN["下游 CB 应用 dependencyManagement"]
+        B1["① 宿主自己的 spring-boot-dependencies<br/>优先级最高，决定框架 / SB 版本"]
+        B2["② cb-common-dependencies BOM<br/>只管 com.cb:* 内部制品版本"]
+    end
+    B1 --> B2
+    B2 --> DEP["引入 com.cb:cb-common-starter<br/>容器依赖 optional，由宿主提供"]
+```
+
 ### 3.2 模块结构（现在就分层，未来可平滑拆多版本）
 
 ```text
@@ -166,6 +176,15 @@ cb-common（父 POM，packaging=pom，${cb-common.version}）
 ```
 
 分层原则：core 不 import 任何 jakarta.servlet / org.springframework.web 类型；所有容器相关代码放 starter。这样未来加 cb-common-springboot3-starter 时，core 直接复用。
+
+```mermaid
+flowchart TD
+    CORE["cb-common-core<br/>纯 Java：trace 解析 / MDC Scope / 脱敏 / 模型 / 工具<br/>不 import jakarta.servlet / spring-web / AOP"]
+    STAR["cb-common-starter<br/>SB4 / jakarta 适配 + 自动装配<br/>Filter / AOP / WebSocket 切面"]
+    STAR -->|compile 传递| CORE
+    STAR -. optional 容器依赖 .-> WEB["spring-web / websocket / servlet / AOP"]
+    WEB -. 不传递，由宿主提供 .-> HOST["宿主应用"]
+```
 
 ### 3.3 Starter 依赖与自动装配规范（升级友好的关键）
 
@@ -228,6 +247,14 @@ public class CbCommonLogAutoConfiguration {
 ---
 
 ### 3.5 升级流水线（解决"经常升级"）
+
+```mermaid
+flowchart LR
+    R["Renovate / Dependabot<br/>提补丁 / 小版本 PR"] --> CI["CI 多版本矩阵<br/>4.1.x / 4.2.x × JDK21"]
+    CI --> API["japicmp / Revapi<br/>公共 API 兼容检查"]
+    API --> T["装配切片 + 最小 sample 冒烟"]
+    T --> REL["发布 SNAPSHOT / Release<br/>更新兼容矩阵"]
+```
 
 （1）依赖机器人：Renovate（推荐）或 Dependabot。renovate.json 示例（SB 补丁自动合并，minor/major 人工评审）：
 
@@ -300,6 +327,16 @@ jobs:
 
 ### 3.6 大版本升级 SOP（如 4.x → 5.x）
 
+```mermaid
+flowchart TD
+    S1["1. 读官方迁移指南 + release notes，拉分支"] --> S2["2. 升到当前大版本末版，清掉 deprecated 警告"]
+    S2 --> S3["3. OpenRewrite recipe 机械迁移"]
+    S3 --> S4["4. properties-migrator 清配置，报告清零后移除"]
+    S4 --> S5["5. CI 矩阵 + 全量测试 + japicmp，小步提交"]
+    S5 --> S6["6. 选 1 个非核心应用灰度验证"]
+    S6 --> S7["7. 分批全量，更新兼容矩阵与文档"]
+```
+
 1. 读官方迁移指南 + release notes（Spring Boot 官方 Upgrading Spring Boot 与项目 wiki），先在分支上操作；
 2. 先清弃用：跨大版本前先升到当前大版本最后一个小版本（如 4.x 末版），按编译器警告清掉 deprecated API；
 3. OpenRewrite 机械迁移（3.x→4.0 用 org.openrewrite.java.spring.boot4.UpgradeSpringBoot_4_0，含 Spring Framework 7 / Security 7 / Cloud 2025.1 / 测试注解 / 配置属性 / 模块化 starter）：
@@ -330,6 +367,20 @@ cb-common（父 POM，packaging=pom；不导入任何 SB BOM，只定义版本�
 ├── cb-common-spring-boot2-starter       # SB2.7.18 + javax：Filter/Interceptor 薄壳 + spring.factories
 ├── cb-common-spring-boot3-starter       # SB3.5 / SB4.x + jakarta：薄壳 + AutoConfiguration.imports
 └── cb-common-dependencies                # 给下游的 BOM（按目标 SB 提供对应 BOM 或分 BOM）
+```
+
+```mermaid
+flowchart TD
+    CORE["cb-common-core<br/>纯逻辑，零容器依赖，多版本复用"]
+    B2["cb-common-spring-boot2-starter<br/>SB2.7 + javax 薄壳"]
+    B3["cb-common-spring-boot3-starter<br/>SB3.5 / SB4.x + jakarta 薄壳"]
+    B4["cb-common-spring-boot4-starter<br/>当前主线"]
+    B2 --> CORE
+    B3 --> CORE
+    B4 --> CORE
+    B2 -. 各模块独立 import 对应 SB BOM 隔离 .-> BOMX["版本互不污染"]
+    B3 -.-> BOMX
+    B4 -.-> BOMX
 ```
 
 关键规则（来自 Archimedes 根 POM 注释与模块 POM）：
