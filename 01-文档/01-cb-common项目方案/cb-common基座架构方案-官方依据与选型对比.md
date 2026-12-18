@@ -256,6 +256,21 @@ flowchart TD
 
 ## 6. 关键性质设计：可验证 / 可迁移 / 可恢复
 
+```mermaid
+flowchart TD
+    BASE["基座 cb-common<br/>契约面冻结 + 版本治理"]
+    C1["向后兼容<br/>旧消费者编译运行不报错"]
+    C2["可迁移<br/>core 复用，薄壳扩多版本"]
+    C3["可回滚<br/>上一制品可读，版本切回"]
+    C4["可验证<br/>切片测试 + 矩阵 + API 对比 + 冒烟"]
+    BASE --> C1
+    BASE --> C2
+    BASE --> C3
+    BASE --> C4
+    C1 -. 由可验证守护 .-> C4
+    C2 -. 分层前提 .-> BASE
+```
+
 ### 6.1 向后兼容（Backward Compatible）
 
 | 检查项 | 判定方式 / oracle |

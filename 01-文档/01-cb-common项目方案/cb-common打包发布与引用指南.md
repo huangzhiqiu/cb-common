@@ -40,6 +40,22 @@ flowchart LR
 
 > 说明：`cb-common-starter` 是**瘦 jar**（不含第三方依赖，框架依赖全部 optional），约 24KB；`cb-common-sample` 是 Spring Boot `repackage` 后的 fat jar（约 23MB），只用于本地演示，**不安装、不发布**，避免把可执行应用当成库传给其他项目。
 
+```mermaid
+flowchart TD
+    subgraph REL["发布到本地仓库 / Nexus 的 4 个制品"]
+        P["父 POM pom"]
+        B["BOM pom"]
+        C["core jar 瘦"]
+        S["starter jar 瘦 约24KB"]
+    end
+    subgraph SKIP["不安装 / 不发布"]
+        SAM["sample fat jar 约23MB<br/>install.skip / deploy.skip=true"]
+    end
+    S --> C
+    REL --> S
+    SKIP -. 仅本地演示 .-> SAM
+```
+
 ---
 
 ## 3. 第一步：打包到本地仓库
@@ -186,6 +202,19 @@ mvn -s settings-nexus.xml clean deploy `
 | `maven-public` | group | 聚合 releases + snapshots + central 代理 | 给业务项目统一拉取地址 |
 
 业务项目的 `settings.xml` 可把 `mirrorOf` 设为 `*` 指向 `maven-public`，即可同时拉到内部制品与第三方依赖。
+
+```mermaid
+flowchart LR
+    SNAP["maven-snapshots<br/>hosted · 允许重复部署"]
+    RELX["maven-releases<br/>hosted · 禁止重复部署"]
+    CENTRAL["central 代理仓库"]
+    GROUP["maven-public · group<br/>聚合 releases + snapshots + central"]
+    BIZ["业务项目<br/>mirrorOf=* 拉取 public"]
+    SNAP --> GROUP
+    RELX --> GROUP
+    CENTRAL --> GROUP
+    GROUP --> BIZ
+```
 
 ### 4.5 常见发布问题
 

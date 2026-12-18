@@ -68,6 +68,30 @@ flowchart TD
 
 > 离线压缩包保留在 `02-参考资料/01-github参考/_zips/`，可脱离网络查看。
 
+```mermaid
+flowchart LR
+    subgraph CAP["能力域"]
+        C1["工程结构 / 版本基线"]
+        C2["traceId 链路 / MDC 清理"]
+        C3["跨线程 / 跨服务 / MQ 透传"]
+        C4["HTTP MDC + 访问日志 + 脱敏"]
+        C5["Service 方法切面"]
+        C6["最小 AOP Starter 形态"]
+        C7["业务审计 / 操作日志"]
+        C8["WebSocket 挂载点"]
+    end
+    R1["eap-common"] --> C1
+    R1 --> C4
+    R1 --> C8
+    R2["Archimedes"] --> C2
+    R3["log-tracing"] --> C3
+    R4["Tosan"] --> C4
+    R4 --> C5
+    R5["spring-boot-starter-log"] --> C6
+    R5 --> C5
+    R6["log-record"] --> C7
+```
+
 ---
 
 ## 3. 从参考代码提炼的关键设计决策
@@ -145,6 +169,21 @@ flowchart LR
 - 分层：`log-record-core`（纯逻辑）+ `log-record-starter`（SB1/2）+ `log-record-springboot3-starter`（SB3/jakarta），与 Archimedes 的双适配思路一致；
 - **建议**：第一期 `cb-common-starter` 只做技术日志；操作日志若需要，可独立成 `cb-common-operatelog-starter`（或放到后续 CBOL 业务域），避免把审计 SpEL/DIFF 复杂度塞进链路日志。
 
+```mermaid
+flowchart TD
+    subgraph TECH["技术链路日志（本期 cb-common-starter）"]
+        T1["traceId 透传 / MDC 编排"]
+        T2["HTTP / Service / WebSocket 入参出参耗时"]
+        T3["脱敏 + 截断，面向排障"]
+    end
+    subgraph AUD["业务审计日志（后续可选，独立 starter）"]
+        A1["谁在什么对象上 从 A 改到 B"]
+        A2["SpEL 模板 + 实体 DIFF"]
+        A3["异步管道 / 审计流水"]
+    end
+    TECH -. 不混在一个切面，独立分层 .-> AUD
+```
+
 ### 3.6 WebSocket 日志（eap 挂载点 + Spring 官方机制 + 自研组装）
 
 WebSocket 是**长连接、多消息复用同一 Session、消息在独立线程池处理**，不能套用 HTTP Filter 的"一次请求一次 MDC"生命周期，需按**连接级 + 消息级**两层管理。
@@ -164,6 +203,27 @@ WebSocket 是**长连接、多消息复用同一 Session、消息在独立线程
 | STOMP（`@MessageMapping`/`@SubscribeMapping`，spring-messaging） | 握手拦截器 + `WebSocketMessageBrokerConfigurer` 注册 | 注册 `ChannelInterceptor` 到 `clientInboundChannel`/`clientOutboundChannel`，消息前后建立/清理 MDC，从 STOMP 消息头透传 traceId；也可对 `@MessageMapping` 做 AOP |
 
 要点：① 握手本质是一次 HTTP 请求，可复用 trace 解析链；② 消息处理线程不继承握手线程 MDC，**必须每条消息手动恢复**；③ WebSocket 消息线程池同样需要 `TaskDecorator` 透传；④ 记录内容：连接建立/关闭、会话 ID、远端地址、消息方向（入站/出站）、消息类型、payload（脱敏+截断）、耗时、异常。
+
+```mermaid
+sequenceDiagram
+    participant U as 客户端
+    participant HI as HandshakeInterceptor
+    participant DEC as HandlerDecorator
+    participant PH as 消息处理线程
+    participant MDC as MDC / TraceScope
+    U->>HI: 握手 HTTP 请求
+    HI->>HI: 复用 trace 解析链，traceId 放入 attributes
+    U->>DEC: 建立连接 afterConnectionEstablished
+    Note over DEC: 连接级上下文登记
+    loop 每条消息（独立线程池）
+        U->>PH: 入站消息
+        PH->>MDC: 从 attributes 取 traceId，MDC.put
+        PH->>DEC: 记录消息方向 / payload / 耗时
+        PH->>MDC: finally 用 TraceScope 精准回滚
+    end
+    U->>DEC: 关闭 afterConnectionClosed
+    DEC->>DEC: 移除连接上下文
+```
 
 ---
 
@@ -236,6 +296,17 @@ cb:
 | P5 WebSocket 日志 | 按实际形态实现握手拦截 + 消息级 MDC + 消息日志/脱敏（可叠加官方 `LoggingWebSocketHandlerDecorator`） | WebSocket 集成测试（连接、多条消息、异常、关闭）traceId 串联 |
 | P6 文档与示例 | 中英文 README、配置项说明、sample 模块、Mermaid 架构图 | 业务应用接入指南 + 可运行 demo |
 | P7（可选）业务操作日志 | 评估引入/自研 `@OperationLog` + SpEL + DIFF + 异步管道 | 审计日志与技术日志分离，独立 starter |
+
+```mermaid
+flowchart LR
+    P0["P0 工程骨架"] --> P1["P1 traceId"]
+    P1 --> P2["P2 跨线程 / 跨服务"]
+    P2 --> P3["P3 HTTP 日志"]
+    P3 --> P4["P4 Service 日志"]
+    P4 --> P5["P5 WebSocket 日志"]
+    P5 --> P6["P6 文档与示例"]
+    P6 --> P7["P7 可选：业务操作日志"]
+```
 
 测试要求（对齐你的习惯）：核心逻辑 100% 单测覆盖，Filter/Aspect 用切片测试，端到端用 MockMvc + WebSocket 测试；每个阶段小步提交。
 
