@@ -3,7 +3,7 @@
 > 项目：项目基础包建设
 > 阶段：第一步 —— `cb-common-starter`（技术底座，所有 CB 应用共享）
 > 整理日期：2026-12-12（v2 补充 eap 深挖、操作日志 Starter、WebSocket 官方机制）
-> 参考来源：GitHub 公开仓库（已浅克隆到 `参考资料/github参考/`，共 6 个）
+> 参考来源：GitHub 公开仓库（已浅克隆到 `02-参考资料/01-github参考/`，共 6 个）
 
 ---
 
@@ -55,7 +55,7 @@ flowchart TD
 
 ---
 
-## 2. 参考仓库总览（本地目录 `参考资料/github参考/`）
+## 2. 参考仓库总览（本地目录 `02-参考资料/01-github参考/`）
 
 | 仓库（本地目录） | 技术栈 / 规模 | 最值得直接看的部分 | 差距 / 注意 |
 |---|---|---|---|
@@ -66,7 +66,7 @@ flowchart TD
 | **lisiwei1/spring-boot-starter-log** `spring-boot-starter-log/`（24 文件） | SB2 + javax，最小 Starter | `@LogOperation` + `LogAspect` 环绕切面（入参/出参/异常/耗时）、异步线程池打印、`spring.factories` | javax 需迁 jakarta；**无 traceId/MDC、无 WebSocket**；自动装配写法较粗糙 |
 | **qqxx6661/log-record** `log-record/`（114 文件，1066★） | 操作日志 Starter，core + SB1/2 starter + **SB3 starter** | `@OperationLog/@OperationLogs`、`SystemLogAspect`、SpEL 上下文、`@LogRecordFunc` 自定义函数、实体 DIFF、异步线程池、RabbitMQ/RocketMQ/Stream 管道、完整测试 | 属**业务审计日志**，不是技术链路日志；依赖 SpEL/DIFF 体系，按需引入 |
 
-> 离线压缩包保留在 `参考资料/github参考/_zips/`，可脱离网络查看。
+> 离线压缩包保留在 `02-参考资料/01-github参考/_zips/`，可脱离网络查看。
 
 ---
 

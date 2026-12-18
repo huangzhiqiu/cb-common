@@ -384,7 +384,7 @@ flowchart LR
 
 ### 8.1 六个 GitHub 参考仓库 → 借鉴点
 
-| 仓库（本地目录 `参考资料/github参考/`） | 最值得借鉴 | 注意 / 差距 |
+| 仓库（本地目录 `02-参考资料/01-github参考/`） | 最值得借鉴 | 注意 / 差距 |
 |---|---|---|
 | eap-common-boot4（JDK21 + SB4.1.2） | BOM/多模块版本统一、HTTP 访问日志 Filter、全套脱敏、WebSocket 握手拦截 + Session 装饰器 | traceId 取自 SkyWalking；访问日志默认异步落库 |
 | Archimedes（SB2/3 双 starter） | trace 解析链、`TraceScope` 精准清理、core + boot2/boot3 适配范式 | WebSocket 仅做契约扫描，无消息日志 |
@@ -393,7 +393,7 @@ flowchart LR
 | spring-boot-starter-log | 最小「注解 + AOP + 自动装配」Starter 形态 | SB2/javax；无 traceId、无 WebSocket |
 | log-record（1066★） | 业务操作审计日志 `@OperationLog` + SpEL + 实体 DIFF + 异步管道 | 属审计日志，建议独立 starter，不与技术日志混切面 |
 
-> 离线压缩包保留在 `参考资料/github参考/_zips/`，可脱离网络查看。
+> 离线压缩包保留在 `02-参考资料/01-github参考/_zips/`，可脱离网络查看。
 
 ### 8.2 配套文档导航
 
@@ -412,5 +412,5 @@ flowchart TD
 
 ### 8.3 本地资料位置
 
-- 参考仓库：`项目基础包建设/参考资料/github参考/`（6 个仓库目录 + `_zips/` 离线包）；
+- 参考仓库：`项目基础包建设/02-参考资料/01-github参考/`（6 个仓库目录 + `_zips/` 离线包）；
 - 需求与方案文档：`项目基础包建设/` 根目录下三份 Markdown。

@@ -1,21 +1,64 @@
 # ============================================================
 # cb-common 项目基础包建设 —— 根 .gitignore
-# 按要求排除：Maven 构建产物 target/ 与编译文件 *.class
+# 规则与各模块 .gitignore 对齐：忽略构建产物、IDE 配置、日志与系统临时文件
 # ============================================================
 
 # ---- Maven / Java 构建产物 ----
 target/
 *.class
+*.original
+.flattened-pom.xml
+dependency-reduced-pom.xml
+out/
+build/
 
 # ---- 嵌套 Git 仓库的本地备份 ----
-# 原 cb-common-two-projects/.git 与 参考资料/github参考/spring-boot-starter-log/.git
+# 原 cb-common-two-projects/.git 与 02-参考资料/01-github参考/spring-boot-starter-log/.git
 # 已重命名为 .git.bak（可逆），此处忽略，避免被 Git 当作子模块指针而丢失其内部文件
 .git.bak/
 
-# ---- 常见 IDE / 日志 / 系统文件 ----
-# 本次按“整个目录”要求默认保留提交；若以后不想纳入版本库，取消下面对应注释即可
-# .idea/
-# *.iml
-# *.log
-# .DS_Store
-# Thumbs.db
+# ---- IDE / 编辑器 ----
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.project
+.classpath
+.factorypath
+nbproject/private/
+
+# ---- 日志与运行产物 ----
+*.log
+logs/
+run.out.log
+run.err.log
+
+# ---- 操作系统 / 临时文件 ----
+.DS_Store
+Thumbs.db
+*.tmp
+*~
+
+# ---- Spring Initializr 残留 ----
+HELP.md
+
+# ---- 50 强 Starter 参考库克隆（仅本地留存，不入库）----
+# 2026-12-13 决定：02-参考资料/03-starter-50/ 下 50 个第三方仓库克隆（净源码约 831MB / 6.3 万文件，
+# 含嵌套 .git 与大测试资源）只保留在本地供研读，不提交 GitHub；需要时按
+# 02-参考资料/03-starter-50/starter50-list.psv 中的 repo 坐标重新 clone。
+# 整理后的清单与详解见 01-文档/03-参考库调研/starter-50-参考库清单与详解.md（该文档为精炼产物，是否提交另行决定）。
+02-参考资料/03-starter-50/
+
+# ---- 其余第三方源码克隆（仅本地研读，不入库）----
+02-参考资料/01-github参考/
+02-参考资料/04-wiremock/wiremock/
+
+# ---- 历史归档工程（备份备查，不入库）----
+99-bak/
+
+# ---- A2A Demo 构建产物 / 内嵌工具链 / 打包源码 ----
+03-A2A协议/a2a-demo/tools/
+03-A2A协议/a2a-demo/*/target/
+03-A2A协议/A2A-demo三版本源码.zip

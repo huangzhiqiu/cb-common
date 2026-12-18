@@ -4,8 +4,7 @@ import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;
 import org.springframework.web.filter.OncePerRequestFilter;
@@ -17,9 +16,8 @@ import java.io.IOException;
  * 位于 {@link TraceIdFilter} 之后，因此日志中可直接带出 MDC 的 traceId。
  */
 @Order(Ordered.HIGHEST_PRECEDENCE + 20)
+@Slf4j(topic = "HTTP_ACCESS")
 public class HttpAccessLogFilter extends OncePerRequestFilter {
-
-    private static final Logger log = LoggerFactory.getLogger("HTTP_ACCESS");
 
     private final long slowThresholdMs;
 
