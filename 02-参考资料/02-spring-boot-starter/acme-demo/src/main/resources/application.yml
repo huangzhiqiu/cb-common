@@ -1,0 +1,15 @@
+server:
+  # 显式端口，避免与本机其他示例（如 cb-common-demo 的 8088、常用 8080）冲突
+  port: 8081
+
+spring:
+  application:
+    name: acme-demo
+
+# acme starter 的配置命名空间（前缀 acme，由 AcmeProperties 绑定）。
+# 这里刻意把 check-location 设为 false、login-timeout 设为 8s，
+# 与 starter 内置默认值（true / 3s）不同，用于证明 Demo 的配置确实覆盖并传导到了自动装配的 Bean。
+acme:
+  enabled: true
+  check-location: false
+  login-timeout: 8s
