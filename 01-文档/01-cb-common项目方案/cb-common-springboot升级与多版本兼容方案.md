@@ -3,6 +3,8 @@
 > 项目：项目基础包建设（`cb-common-starter` 及后续 `cb-cbol-*` 业务 Starter）
 > 整理日期：2026-12-12
 > 目标：common 包要频繁跟随 Spring Boot 升级，同时保证下游 CB 应用升级不炸、多版本共存可控
+>
+> 后续追问与落地：能否“专门写一个 starter 做升级”见 [cb-common-SpringBoot升级专用Starter方案对比.md](cb-common-SpringBoot升级专用Starter方案对比.md)；推荐的「版本基座父 POM + Enforcer 守门 + starter 运行时版本守卫」落地设计见 [cb-common-SpringBoot版本基座实施方案.md](cb-common-SpringBoot版本基座实施方案.md)。
 
 ---
 
