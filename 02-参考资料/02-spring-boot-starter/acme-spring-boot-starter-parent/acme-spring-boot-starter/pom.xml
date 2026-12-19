@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.example</groupId>
+        <artifactId>acme-spring-boot-starter-parent</artifactId>
+        <version>1.0.0-SNAPSHOT</version>
+    </parent>
+
+    <!-- 官方定义的 Starter 聚合模块：本质是“空 jar”，没有 src/main/java，唯一职责是聚合依赖 -->
+    <artifactId>acme-spring-boot-starter</artifactId>
+    <name>acme-spring-boot-starter</name>
+    <description>空聚合 jar：组合核心 spring-boot-starter 与 acme-spring-boot 自动配置，业务方一键引入</description>
+
+    <dependencies>
+        <!-- 官方 Starter Module 强制要求：直接或间接引用核心 spring-boot-starter，
+             保证“全新空项目只引本 starter”时 Spring Boot 核心能力完整。 -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter</artifactId>
+        </dependency>
+
+        <!-- 自动配置模块（版本由父 POM dependencyManagement 管理） -->
+        <dependency>
+            <groupId>com.example</groupId>
+            <artifactId>acme-spring-boot</artifactId>
+        </dependency>
+
+        <!-- 真实项目中，这里还会放“典型用法”默认需要的第三方 starter / 库（正常 compile 传递）；
+             而可选、可替换的能力应放在 acme-spring-boot 中并标记 optional，由使用方按需引入。 -->
+    </dependencies>
+</project>

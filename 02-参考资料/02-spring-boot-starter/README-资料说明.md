@@ -24,6 +24,7 @@
 | `官方指引-Creating-Your-Own-Auto-configuration.md` | 官方主指引归档：自动配置原理、候选定位、条件注解、测试、Starter 拆分/命名/配置键/模块职责，含官方代码示例 | 官方公开文档整理 |
 | `官方配置元数据处理器-annotation-processor.md` | 官方规范归档：`spring-boot-configuration-processor` 生成配置元数据的规则、Lombok/AspectJ 顺序、跨模块类型、附加元数据 | 官方公开文档整理 |
 | `官方-AutoConfiguration.imports-范例-4.1.3.txt` | 从本地 `.m2` 的 `spring-boot-autoconfigure-4.1.3.jar` 解包提取的真实自动配置登记文件（12 条基础上下文自动配置） | 官方产物实证 |
+| `acme-spring-boot-starter-parent/` | 按解读文档 **§3** 骨架落盘的**可运行 Maven 项目**：父 POM + `acme-spring-boot` 自动配置模块 + 空聚合 `acme-spring-boot-starter`，含 5 个 `ApplicationContextRunner` 切片测试与中文 README；`mvn clean install` 已实测通过（SB 4.1.3 / JDK 21） | 可运行示例（本地新建） |
 
 ## 4. 官方 jar 内关键文件（4.1.3 实证）
 
@@ -46,4 +47,5 @@
 ## 6. 提交策略
 
 - 本目录为官方公开文档整理 + 本地 jar 实证产物，文本类 Markdown 可随仓库提交；`官方-*.txt` 为官方产物摘录，体量很小，可一并留存。
+- `acme-spring-boot-starter-parent/` 为本地新建的可运行示例源码（纯文本），可随仓库提交；其 `target/` 构建产物已被根 `.gitignore` 忽略，无需提交。
 - 本主题未克隆 Spring Boot 整仓源码；如需浏览官方自动配置源码，按上方 GitHub 链接在线查看，或另行浅克隆到本目录并在 `.gitignore` 中排除。
