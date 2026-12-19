@@ -27,6 +27,8 @@
 | [cb-common-starter-代码审查与优化建议.md](01-cb-common项目方案/cb-common-starter-代码审查与优化建议.md) | 全量源码 / POM / 测试 / 依赖树静态审查，按 P0 / P1 / P2 分阶段给出收敛建议 | — |
 | [cb-common打包发布与引用指南.md](01-cb-common项目方案/cb-common打包发布与引用指南.md) | 本地 `mvn install`、Nexus `deploy`、坐标外部引用，附实测通过的消费者 demo | — |
 | [cb-common-springboot升级与多版本兼容方案.md](01-cb-common项目方案/cb-common-springboot升级与多版本兼容方案.md) | common 包跟随 Spring Boot 升级、下游应用不炸、多版本共存可控的方案 | `02-参考资料/01-github参考/` |
+| [cb-common-SpringBoot升级专用Starter方案对比.md](01-cb-common项目方案/cb-common-SpringBoot升级专用Starter方案对比.md) | 回答“能否专门写一个 Starter 做 Spring Boot 版本升级”：Maven 机制、A–F 六类方案对比、反模式与选型建议 | — |
+| [cb-common-SpringBoot版本基座实施方案.md](01-cb-common项目方案/cb-common-SpringBoot版本基座实施方案.md) | 推荐组合的落地设计：版本基座父 POM（BOM import + 插件管理）+ Enforcer 守门 + starter 运行时版本守卫，含代码骨架、测试、风险与验收清单 | — |
 
 ## 02 · Starter 开发规范
 
@@ -58,7 +60,7 @@ GitHub 上优秀 Starter / 相关组件的调研清单与对照，服务于本�
 
 1. **需求与定位**：`01/cb-common-需求整理与图解` → `01/cb-common-starter-参考导读与落地方案`
 2. **规范与实践**：`02/Spring-Boot-Starter最佳实践` → `02/官方指引解读与落地对照`
-3. **对照与改进**：`01/代码审查与优化建议` → `01/打包发布与引用指南` → `01/升级与多版本兼容方案`
+3. **对照与改进**：`01/代码审查与优化建议` → `01/打包发布与引用指南` → `01/升级与多版本兼容方案` → `01/升级专用Starter方案对比` → `01/版本基座实施方案`
 4. **借鉴素材**：`03/` 两篇调研按需查阅
 5. **专题技能**：`04/WireMock` 按需要阅读
 
