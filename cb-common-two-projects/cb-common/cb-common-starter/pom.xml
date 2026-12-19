@@ -29,7 +29,16 @@
             <artifactId>cb-common-core</artifactId>
         </dependency>
 
-        <!-- 日志门面：starter 自身编译需要，运行时由宿主的 logging starter 提供 -->
+        <!-- 官方 Starter Module 规范：starter 必须直接或间接引用核心 spring-boot-starter，
+             保证“全新空项目只引本 starter”时 Spring Boot 核心能力（含日志门面）完整。
+             版本由 spring-boot-dependencies BOM 托管，与宿主既有 SB 应用天然对齐、不产生版本冲突。 -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter</artifactId>
+        </dependency>
+
+        <!-- 日志门面：starter 自身编译需要；spring-boot-starter -> spring-boot-starter-logging 已传递，
+             这里保留 optional 声明仅用于编译期显式表达，不强制宿主绑定日志实现 -->
         <dependency>
             <groupId>org.slf4j</groupId>
             <artifactId>slf4j-api</artifactId>
@@ -49,12 +58,16 @@
             <optional>true</optional>
         </dependency>
 
-        <!-- 容器 / 框架依赖全部 optional：由宿主应用提供，不强制传递版本 -->
+        <!-- 自动配置的编译 + 运行必需依赖（@AutoConfiguration / 条件注解均在此包），
+             按官方 autoconfigure 模块约定正常传递，不再标记 optional；宿主为 SB 应用时本就存在。 -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-autoconfigure</artifactId>
-            <optional>true</optional>
         </dependency>
+
+        <!-- 以下“可选技术能力”依赖保持 optional：仅当宿主使用对应技术栈时才需要，
+             缺失时由 @ConditionalOnClass 让对应嵌套配置静默回退，不强制传递版本。 -->
+        <!-- 容器 / 框架可选依赖全部 optional：由宿主应用提供，不强制传递版本 -->
         <!-- SB4 移除了 spring-boot-starter-aop 聚合 starter（停在 4.0.0-M2）；
              直接引入 aspectjweaver（版本由 spring-boot-dependencies 管理），spring-aop 由 spring-context 传递 -->
         <dependency>
@@ -100,4 +113,38 @@
             <scope>test</scope>
         </dependency>
     </dependencies>
+
+    <build>
+        <plugins>
+            <!-- 显式声明注解处理器路径与顺序：
+                 1) Lombok 先运行，生成 getter/setter，保证后续处理器能看到访问器；
+                 2) configuration-processor 生成 spring-configuration-metadata.json（IDE 配置提示）；
+                 3) autoconfigure-processor 生成 spring-autoconfigure-metadata.properties（启动预过滤）。
+                 版本由 spring-boot-dependencies BOM 统一管理。 -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <parameters>true</parameters>
+                    <annotationProcessorPaths>
+                        <path>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                            <version>${lombok.version}</version>
+                        </path>
+                        <path>
+                            <groupId>org.springframework.boot</groupId>
+                            <artifactId>spring-boot-configuration-processor</artifactId>
+                            <version>${spring-boot.version}</version>
+                        </path>
+                        <path>
+                            <groupId>org.springframework.boot</groupId>
+                            <artifactId>spring-boot-autoconfigure-processor</artifactId>
+                            <version>${spring-boot.version}</version>
+                        </path>
+                    </annotationProcessorPaths>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
 </project>
