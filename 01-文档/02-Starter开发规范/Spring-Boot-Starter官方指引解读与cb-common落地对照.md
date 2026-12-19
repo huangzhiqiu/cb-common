@@ -700,6 +700,8 @@ mvn clean test        # acme-spring-boot：Tests run: 5 全绿；acme-spring-boo
 mvn clean install     # 三制品装入 ~/.m2/repository/com/example/acme-spring-boot*
 ```
 
+> 配套独立消费工程：[`acme-demo/`](../../02-参考资料/02-spring-boot-starter/acme-demo/README.md)（与 starter 源码工程分离，仅以 GAV 引用本地仓库制品；含 Web 端点、`application.yml` 覆盖配置与 2 个端到端测试，`mvn clean package` 与 `java -jar` 实测通过，端口 8081）。
+
 **② cb-common 工程**：
 
 ```powershell
