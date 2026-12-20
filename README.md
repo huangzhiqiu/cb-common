@@ -64,7 +64,8 @@
 |---|---|---|
 | [`02-参考资料/01-github参考/`](02-参考资料/01-github参考/) | 21 个公开参考库克隆 + 离线 zip（`_zips/`、`_extract/`） | 精炼文档入库；源码克隆按需留存 |
 | [`02-参考资料/03-starter-50/`](02-参考资料/03-starter-50/) | 50 个 Starter 参考库克隆（约 910MB / 6.3 万文件） | **已在 `.gitignore` 排除，仅本地留存**；清单见 `01-文档/03-参考库调研/` |
-| [`02-参考资料/02-spring-boot-starter/`](02-参考资料/02-spring-boot-starter/) | 官方 Starter 指引 / 元数据规范归档 + 4.1.3 实证 imports 范例 | [资料说明 README](02-参考资料/02-spring-boot-starter/README-资料说明.md) |
+| [`02-参考资料/02-spring-boot-starter/`](02-参考资料/02-spring-boot-starter/) | 官方 Starter 指引 / 元数据规范归档 + 4.1.3 实证 imports 范例 + acme 最小骨架与消费示例 | [资料说明 README](02-参考资料/02-spring-boot-starter/README-资料说明.md) |
+| [`02-参考资料/05-spring-boot-upgrade/`](02-参考资料/05-spring-boot-upgrade/) | Spring Boot 版本升级示例：版本基座父 POM（Enforcer 守门）+ 版本守卫 starter + 独立 demo（parent 方式） | [资料说明 README](02-参考资料/05-spring-boot-upgrade/README-资料说明.md) |
 | [`02-参考资料/04-wiremock/`](02-参考资料/04-wiremock/) | WireMock 官方源码浅克隆 + 资料说明 | [资料说明 README](02-参考资料/04-wiremock/README-资料说明.md)；源码目录 `wiremock/wiremock/` 仅本地留存 |
 
 ## 5. 其他支线与归档

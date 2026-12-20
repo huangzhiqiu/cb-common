@@ -73,6 +73,8 @@ cb-common-two-projects/
 
 发布顺序（重要）：`cb-spring-boot-parent` 是其他工程的 parent，**必须先 install / deploy**；内部库工程 `cb-common` 的父 POM 依赖它；业务再引用它。
 
+> 可运行原型示例（parent 方式，教学对照）：`02-参考资料/05-spring-boot-upgrade/` 下的 `upgrade-spring-boot-parent`（基座父 POM + Enforcer）、`upgrade-version-guard-starter`（运行时版本守卫）、`upgrade-version-guard-demo`（独立消费工程），已在本机 `mvn` 实测通过；坐标使用 `com.example.upgrade`，正式落地到 cb-common 时替换为 `com.cb`。
+
 ### 1.3 制品与版本策略
 
 | 制品 | 坐标 | 打包 | 版本策略 | 职责 |

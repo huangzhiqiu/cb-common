@@ -1,0 +1,13 @@
+server:
+  # 显式端口，避免与本机其他示例（acme-demo 8081、cb-common-demo 8088、常用 8080）冲突
+  port: 8082
+
+spring:
+  application:
+    name: upgrade-version-guard-demo
+
+# 守卫 starter 的配置命名空间（前缀 upgrade.guard）。
+# 缺省 true；应急可设为 false 关闭版本守卫（不推荐长期使用）。
+upgrade:
+  guard:
+    enabled: true

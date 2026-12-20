@@ -1,0 +1,8 @@
+# Spring Boot 4.1 仍用 spring.factories 承载 initializer / failure analyzer 等 SPI；
+# 自动配置注册不在本文件（本 starter 没有 @AutoConfiguration，无需 AutoConfiguration.imports）。
+
+org.springframework.context.ApplicationContextInitializer=\
+com.example.upgrade.guard.UpgradeSpringBootVersionGuard
+
+org.springframework.boot.diagnostics.FailureAnalyzer=\
+com.example.upgrade.guard.UpgradeSpringBootVersionFailureAnalyzer

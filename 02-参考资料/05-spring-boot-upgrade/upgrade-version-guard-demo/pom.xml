@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- 独立消费工程：parent 继承版本基座父 POM（parent 方式），与 starter 源码工程是两个独立 Java Project，
+         只通过 Maven 坐标引用本地仓库/Nexus 制品。 -->
+    <parent>
+        <groupId>com.example.upgrade</groupId>
+        <artifactId>upgrade-spring-boot-parent</artifactId>
+        <version>4.1.3</version>
+        <relativePath/>
+    </parent>
+
+    <groupId>com.example.upgrade</groupId>
+    <artifactId>upgrade-version-guard-demo</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
+    <packaging>jar</packaging>
+
+    <name>upgrade-version-guard-demo</name>
+    <description>upgrade-version-guard-starter 的独立引用 Demo：验证基座 parent 继承、守卫自动登记、Web 端点展示当前 SB 版本与兼容矩阵</description>
+
+    <properties>
+        <!-- 与已 install / deploy 的守卫 starter 版本保持一致；正式发布后改为 RELEASE 版本号 -->
+        <upgrade-guard.version>1.0.0-SNAPSHOT</upgrade-guard.version>
+    </properties>
+
+    <dependencies>
+        <!-- 关键：引用 starter 工程发布到本地仓库/Nexus 的制品 -->
+        <dependency>
+            <groupId>com.example.upgrade</groupId>
+            <artifactId>upgrade-version-guard-starter</artifactId>
+            <version>${upgrade-guard.version}</version>
+        </dependency>
+
+        <!-- 守卫 starter 只聚合核心 spring-boot-starter（不含 Web）；本 Demo 是 Web 应用，按需引入 web starter -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <!-- SB 4.1 起 Web MVC 测试切片（@AutoConfigureMockMvc / MockMvc）拆到独立模块与新包名 -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-webmvc-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!-- 只写坐标：版本与 repackage execution 继承自基座父 POM 的 pluginManagement -->
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+</project>

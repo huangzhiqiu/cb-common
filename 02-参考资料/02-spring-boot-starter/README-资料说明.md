@@ -27,6 +27,8 @@
 | `acme-spring-boot-starter-parent/` | 按解读文档 **§3** 骨架落盘的**可运行 Maven 项目**：父 POM + `acme-spring-boot` 自动配置模块 + 空聚合 `acme-spring-boot-starter`，含 5 个 `ApplicationContextRunner` 切片测试与中文 README；`mvn clean install` 已实测通过（SB 4.1.3 / JDK 21） | 可运行示例（本地新建） |
 | `acme-demo/` | 引用上述 starter 的**独立消费工程**（独立 parent、不继承 starter 父 POM，仅以 GAV 引用本地仓库制品）：Web 端点 + `application.yml` 覆盖配置 + 2 个端到端测试；`mvn clean package` 与 `java -jar` 实测通过（端口 8081） | 消费端示例（本地新建） |
 
+> 版本升级专用示例（版本基座父 POM + 版本守卫 starter + 独立 demo）已单独移到 [`../05-spring-boot-upgrade/`](../05-spring-boot-upgrade/README-资料说明.md)，与 acme 官方骨架教学工程分开。
+
 ## 4. 官方 jar 内关键文件（4.1.3 实证）
 
 解包 `spring-boot-autoconfigure-4.1.3.jar` 后 `META-INF/` 下与本主题相关的文件：
@@ -49,4 +51,5 @@
 
 - 本目录为官方公开文档整理 + 本地 jar 实证产物，文本类 Markdown 可随仓库提交；`官方-*.txt` 为官方产物摘录，体量很小，可一并留存。
 - `acme-spring-boot-starter-parent/`（starter 二分骨架）与 `acme-demo/`（独立消费工程）均为本地新建的可运行示例源码（纯文本），可随仓库提交；两者的 `target/`、`*.log` 均已被各自 `.gitignore` 与根 `.gitignore` 忽略，无需提交。
+- 版本升级示例（`upgrade-*`）已移至 [`../05-spring-boot-upgrade/`](../05-spring-boot-upgrade/README-资料说明.md)，提交策略见该目录说明。
 - 本主题未克隆 Spring Boot 整仓源码；如需浏览官方自动配置源码，按上方 GitHub 链接在线查看，或另行浅克隆到本目录并在 `.gitignore` 中排除。
