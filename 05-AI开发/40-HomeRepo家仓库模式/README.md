@@ -222,11 +222,13 @@ ai-home/
 
 1. **从中枢启动会话**，先让 Agent 依据指针判断本次需求涉及哪几个仓、各自影响范围。
 2. 要求它先出**跨仓实施计划**（每个仓改什么、分支名、依赖顺序、验证命令），确认后再动代码。
-3. 每个仓使用独立 feature 分支；需要并行时用 git worktree（同一仓的多个工作目录），避免互相污染。
+3. 每个仓使用独立 feature 分支；需要并行时用 git worktree（同一仓的多个工作目录），避免互相污染。多 Agent 并行的完整规范、Windows 陷阱与 VS Code/IDEA 操作见 [`../42-GitWorktree并行开发/README.md`](../42-GitWorktree并行开发/README.md)。
 4. 每步小提交、跑该仓测试；公共基座版本变更要明确引用方升级顺序（这与你既有的 BOM/Enforcer/版本守卫方案一致）。
 5. 跨仓改动完成后，在中枢或统一的变更记录里汇总各仓分支、测试结果与待合并项。
 
 这与 [`../00-新手路线/README.md`](../00-新手路线/README.md) 的 Lv4（自动化工作流）/Lv5（工程化门禁）/Lv6（多智能体）对应：Home Repo 是“多仓协作”的组织层，门禁与子代理仍由各仓 CI、`check-agents.ps1`、`sync-ai-rules.ps1` 等承载。
+
+> 中枢仓 `skills/` 目录里的技能如何编写、用 `npx skills` 安装、如何审计第三方技能，见 [`../43-Skills技能体系/README.md`](../43-Skills技能体系/README.md)；Matt Pocock 技能集的离线快照与下载记录在该专题的 `参考资料/`。
 
 ---
 
@@ -293,7 +295,10 @@ A：不会，职责不同。`sync-ai-rules.ps1` 解决“**同一个项目的 AG
 
 - Matt Pocock, *The Home Repo Pattern*, AI Hero（2026-11-12 更新）：<https://www.aihero.dev/the-home-repo-pattern>
   - 本库精读 + 可直接粘贴的四步搭建 Prompt（决策轮、批准前只读、逐行报告、400 仓阈值、跨仓 issue、CI 沙箱等原文增量）：[`参考资料/AIHero-HomeRepo精读与搭建Prompt.md`](参考资料/AIHero-HomeRepo精读与搭建Prompt.md)
-  - 原文离线存档（英文，抓取转 Markdown）：[`参考资料/AIHero官方原文链接`](参考资料/AIHero官方原文链接)
+  - 原文离线存档（英文，抓取转 Markdown，已优化重复目录/分组格式）：[`参考资料/AIHero官方原文链接`](参考资料/AIHero官方原文链接)
+  - 中文翻译（学习用非官方译文，配置/命令保持英文原样）：[`参考资料/AIHero官方原文链接`](参考资料/AIHero官方原文链接)
+- B站视频笔记（Matt Pocock 讲解，UP：ChHsich，8分54秒；含 `settings.json` 分发、私有 skills 目录、wiki+自制 CLI、Discord→修 bug 跨仓演示、monorepo 取舍、自动 clone 与迁移四步，并标注本库补充）：[`参考资料/视频笔记-B站-BV1BuWZ6REZ5-HomeRepo模式.md`](参考资料/视频笔记-B站-BV1BuWZ6REZ5-HomeRepo模式.md)
+  - 原视频：<https://www.bilibili.com/video/BV1BuWZ6REZ5/> ｜ YouTube：<https://www.youtube.com/watch?v=hWe-j78vNpc>
 - 中文解读（CSDN）：<https://blog.csdn.net/2301_80956187/article/details/170780639>
 - `@dkimura/home-repo-cli`（0.5.0，MIT；仅 macOS/Linux/WSL，Node≥24）：<https://www.npmjs.com/package/@dkimura/home-repo-cli> ｜ <https://github.com/dkimura/home-repo-cli>
 - Rulesync“独立输入根/多源合并”（集中规则源的另一种工程实现）：<https://github.com/dyoshikawa/rulesync>

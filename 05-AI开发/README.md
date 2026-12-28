@@ -1,8 +1,10 @@
 # AI 开发最佳实践参考库（opencode · VS Code · IntelliJ IDEA × Java）
 
-> 建立于 2026-12-25　|　最近重组：**2026-12-28（分段编号方案 B）**　|　位置：`C:\Users\Administrator\Desktop\项目基础包建设\AI开发`
+> 建立于 2026-12-25　|　最近重组：**2026-12-28（分段编号方案 B；目录更名为 `05-AI开发`）**　|　位置：`C:\Users\Administrator\Desktop\项目基础包建设\05-AI开发`
 > 内容：**19 个 GitHub 优质仓库的本地浅克隆（约 1.06 GB，不入库）** + 分类中文索引 + 一套已在本机实测、可直接复制落地的模板/配置/脚本，以及 AGENTS、Home Repo、Graphify、团队实践等专题。
 > 目标：围绕 **Java（JDK 21 / Spring Boot 4.1 / Maven 多模块 / cb-common 公共基座）**，把通用规范与 opencode、VS Code、IDEA 工具规范沉淀为可复用资产，并通过一份 `AGENTS.md` 让多个 AI 工具共享同一套规则。
+>
+> 📖 **第一次读，或想把全部专题串起来：先看 [`全库知识地图与阅读路径.md`](全库知识地图与阅读路径.md)**（五层知识地图、五条阅读路径、端到端 AI 研发闭环、场景路由与脚本速查）。
 
 ---
 
@@ -11,7 +13,7 @@
 > 命令按系统自带的 **Windows PowerShell 5.1** 验证；装了 PowerShell 7 可把 `powershell -NoProfile -ExecutionPolicy Bypass -File` 换成 `pwsh -File`。
 
 ```powershell
-$ai  = "C:\Users\Administrator\Desktop\项目基础包建设\AI开发"
+$ai  = "C:\Users\Administrator\Desktop\项目基础包建设\05-AI开发"
 $app = "C:\path\to\your-java-app"   # ← 改成你的 Java 项目根目录
 
 # 1) 复制 AGENTS.md 模板到项目根，按文件内注释替换占位符（模块名/命令/BOM/Nexus）
@@ -65,6 +67,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$ai\30-模板与落地\open
 | 主力用 IDEA | [`04-IDEA/README.md`](04-IDEA/README.md) 与 [`30-模板与落地/idea/README.md`](30-模板与落地/idea/README.md) |
 | 多个代码仓统一导航 / 跨仓共享 | [`40-HomeRepo家仓库模式/README.md`](40-HomeRepo家仓库模式/README.md)（盘点脚本 + 中枢模板） |
 | 让 AI 看懂中大型 Java 仓调用链 | [`41-Graphify代码图谱/README.md`](41-Graphify代码图谱/README.md)（CLI/skill/MCP + Spring 盲区说明） |
+| 多个 AI 并行改同一个仓、隔离工作区 | [`42-GitWorktree并行开发/README.md`](42-GitWorktree并行开发/README.md)（一任务一 worktree、AI 最佳实践、VS Code/IDEA 操作、PowerShell 建仓脚本） |
+| 把重复流程封装成可自动触发的技能 | [`43-Skills技能体系/README.md`](43-Skills技能体系/README.md)（SKILL.md 规范、skills CLI、mattpocock 技能集、Java 发版自检样例） |
 | 落地 Plan/Autopilot、重构、子代理评审 | [`团队内部实践（仅本地留存）/README.md`](团队内部实践（仅本地留存）/README.md) 与 [Prompt 合集](团队内部实践（仅本地留存）/Prompt模板合集.md) |
 | 深挖通用规范原文 | [`01-通用规范/README.md`](01-通用规范/README.md) |
 | 查 19 个克隆坐标、更新/瘦身/Git 忽略 | [`90-维护与仓库清单/第三方仓库清单.md`](90-维护与仓库清单/第三方仓库清单.md)、[更新瘦身与Git忽略.md](90-维护与仓库清单/更新瘦身与Git忽略.md) |
@@ -87,7 +91,7 @@ flowchart LR
 编号按“分段”预留扩展，所有目录保持一级平铺（不设中间分组层，避免相对链接层级变化）：
 
 ```text
-AI开发/
+05-AI开发/
 ├── 00-新手路线/             小白六阶路线、打卡清单、阶段插画、调研资料
 ├── 01-通用规范/             Java 编码 / AI 协作 / Spring / Git（含 10 个克隆）
 ├── 02-opencode/            opencode 规范、教程导读（含 3 个克隆）
@@ -97,6 +101,8 @@ AI开发/
 ├── 31-AGENTS专题/          AGENTS.md 系统教程、术语速查、样例、体检脚本
 ├── 40-HomeRepo家仓库模式/   多仓导航中枢、盘点脚本、Home 模板与脱敏样例
 ├── 41-Graphify代码图谱/     本地代码知识图谱：安装/命令/Java 实战/原理风险
+├── 42-GitWorktree并行开发/   多 Agent 并行工作区隔离、AI 最佳实践、IDE 操作、建仓脚本
+├── 43-Skills技能体系/       Agent Skill 编写/安装/安全、skills CLI、mattpocock 技能集快照与 Java 样例
 ├── 团队内部实践（仅本地留存）/  团队 分享整理：Plan/Autopilot、重构、子代理评审、Prompt
 └── 90-维护与仓库清单/       19 仓清单、更新瘦身、Git 忽略说明、重组方案归档
 ```
@@ -107,11 +113,11 @@ AI开发/
 | `10–19` | 与工具无关的通用规范（当前 `01` 为历史编号，方案 A 时再迁入 `10`） |
 | `20–29` | 各 AI 工具 / IDE 规范（当前 `02–04`，方案 A 时迁入 `20/21/22`） |
 | `30–39` | 可落地模板、脚本、规则体系（`30`、`31`） |
-| `40–49` | 进阶方法与代码智能专题（`40`、`41`，后续 `42+`） |
+| `40–49` | 进阶方法与代码智能专题（`40` HomeRepo、`41` Graphify、`42` Git Worktree、`43` Agent Skills，后续续号） |
 | `50–59` | 团队分享、复盘、Prompt 库（`50`，后续按日期续号） |
 | `90` | 仓库清单、维护、Git 说明、方案归档 |
 
-> **单一事实源约定**：Java 完整条款以 `30` 主模板为准；AGENTS 概念与加载机制以 `31` 为准；多仓边界以 `40` 为准；Graphify 仅作代码结构地图（`41`）；团队分享解读与 Prompt 聚合在 `50`，不另立权威条款。
+> **单一事实源约定**：Java 完整条款以 `30` 主模板为准；AGENTS 概念与加载机制以 `31` 为准；多仓边界以 `40` 为准；Graphify 仅作代码结构地图（`41`）；同仓多 Agent 并行隔离与 worktree 操作以 `42` 为准；Agent Skill 的编写、安装、第三方技能安全与 skills CLI 以 `43` 为准；团队分享解读与 Prompt 聚合在 `50`，不另立权威条款。
 
 ---
 

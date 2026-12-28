@@ -202,5 +202,6 @@ opencode 配置目录等），列出：
 
 - Matt Pocock, *The Home Repo Pattern*, AI Hero：<https://www.aihero.dev/the-home-repo-pattern>
 - 原文离线存档（英文，抓取转 Markdown）：[`AIHero官方原文链接`](AIHero官方原文链接)
+- 中文翻译（学习用非官方译文，配置/命令保持英文原样）：[`AIHero官方原文链接`](AIHero官方原文链接)
 - 本库入口：[`../README.md`](../README.md) ｜ [图解 HomeRepo](../图解HomeRepo.md) ｜ [样例导读](../examples/README.md)
 - 相关专题：[AGENTS 系统学习](../../31-AGENTS专题/README.md) ｜ [Graphify](../../41-Graphify代码图谱/README.md) ｜ [团队 AI 实践](../../团队内部实践（仅本地留存）/README.md)
