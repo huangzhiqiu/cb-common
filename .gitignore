@@ -54,6 +54,18 @@ HELP.md
 # ---- 其余第三方源码克隆（仅本地研读，不入库）----
 02-参考资料/01-github参考/
 02-参考资料/04-wiremock/wiremock/
+# 2026-12-20：Spring Boot 版本管理参考项目（12 个 BOM / Starter 第三方仓库，约 289MB，
+# 含嵌套 .git），仅本地留存；清单与对照说明见 02-参考资料/06-spring-boot-version-refs/README.md
+02-参考资料/06-spring-boot-version-refs/
+
+# ---- OpenAPI 参考仓库浅克隆（仅本地研读，不入库）----
+# 2026-12-28：02-参考资料/07-openapi/repos/ 下 17 个 GitHub 仓库浅克隆（含嵌套 .git，
+# 体积较大），仅本地留存；仓库清单与批量克隆脚本保留在 02-参考资料/07-openapi/，
+# 需要时执行 clone-openapi-repos.ps1 按清单重新 clone。
+02-参考资料/07-openapi/repos/
+02-参考资料/07-openapi/clone-logs/
+02-参考资料/07-openapi/clone.pid
+02-参考资料/07-openapi/clone-run*.log
 
 # ---- 历史归档工程（备份备查，不入库）----
 99-bak/
@@ -62,3 +74,30 @@ HELP.md
 03-A2A协议/a2a-demo/tools/
 03-A2A协议/a2a-demo/*/target/
 03-A2A协议/A2A-demo三版本源码.zip
+
+# ---- AI 开发最佳实践参考库（第三方仓库克隆，仅本地留存，不入库）----
+# 2026-12-25：05-AI开发/ 下 19 个 GitHub 仓库浅克隆（约 1.0GB，均含嵌套 .git），
+# 用于本地研读 opencode / VS Code / IDEA + Java 最佳实践，不提交 GitHub；
+# 需要时按 05-AI开发/README.md 的仓库清单重新 clone，或在 05-AI开发/ 下批量 git pull 更新。
+# 注意：只忽略下列“第三方克隆目录”，05-AI开发/ 下原创的 README 索引与 05-模板与落地/
+#       （AGENTS.md 模板、opencode/vscode 配置、sync-ai-rules.ps1）不被忽略，是否提交另行决定。
+# 若希望整个 05-AI开发/（含原创文档）都不入库，可把下面 19 行替换为一行：05-AI开发/
+05-AI开发/01-通用规范/Java编码规范/p3c/
+05-AI开发/01-通用规范/Java编码规范/styleguide/
+05-AI开发/01-通用规范/Java编码规范/google-java-format/
+05-AI开发/01-通用规范/AI协作规范/agents-md/
+05-AI开发/01-通用规范/AI协作规范/awesome-copilot/
+05-AI开发/01-通用规范/AI协作规范/awesome-cursorrules/
+05-AI开发/01-通用规范/AI协作规范/awesome-claude-code/
+05-AI开发/01-通用规范/Spring与框架实践/spring-petclinic/
+05-AI开发/01-通用规范/Spring与框架实践/spring-cloud-build/
+05-AI开发/01-通用规范/Git与工程规范/conventionalcommits.org/
+05-AI开发/02-opencode/opencode/
+05-AI开发/02-opencode/awesome-opencode/
+05-AI开发/02-opencode/learn-opencode/
+05-AI开发/03-VSCode/vscode-java/
+05-AI开发/03-VSCode/vscode-java-debug/
+05-AI开发/03-VSCode/vscode-java-pack/
+05-AI开发/03-VSCode/vscode-maven/
+05-AI开发/03-VSCode/vscode-spring-boot-dashboard/
+05-AI开发/04-IDEA/IntelliJ-IDEA-Tutorial/
