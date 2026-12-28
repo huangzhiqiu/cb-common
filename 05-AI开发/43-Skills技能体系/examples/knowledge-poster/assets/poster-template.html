@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>知识图解海报模板</title>
+<style>
+  /* ============================================================
+     主题色：改这里可整体换肤；stage/idea 的 theme 取下面的 key
+     ============================================================ */
+  :root{
+    --ink:#111827; --sub:#6b7280; --line:#e5e7eb;
+    --blue-main:#2563eb;  --blue-soft:#eef4ff;  --blue-border:#93c5fd; --blue-text:#1d4ed8;
+    --green-main:#16a34a; --green-soft:#f0fdf4; --green-border:#86efac; --green-text:#15803d;
+    --orange-main:#ea7a1e;--orange-soft:#fff7ed;--orange-border:#fdba74;--orange-text:#c2570a;
+    --purple-main:#7c3aed;--purple-soft:#f5f3ff;--purple-border:#c4b5fd;--purple-text:#6d28d9;
+    --red-main:#dc2626;   --red-soft:#fef2f2;   --red-border:#fca5a5;   --red-text:#b91c1c;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:#eef1f6;
+    font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Source Han Sans SC",sans-serif;
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+  }
+  .toolbar{
+    position:fixed;right:18px;top:18px;z-index:99;
+    display:flex;gap:8px;
+  }
+  .toolbar button{
+    border:1px solid #d1d5db;background:#fff;color:#374151;
+    border-radius:8px;padding:7px 14px;font-size:13px;cursor:pointer;
+    box-shadow:0 2px 8px rgba(0,0,0,.08);
+  }
+  .toolbar button:hover{background:#f9fafb;}
+  .canvas{
+    width:1200px;max-width:96vw;margin:28px auto;background:#fff;
+    border-radius:22px;padding:46px 50px 38px;
+    box-shadow:0 10px 40px rgba(17,24,39,.08);
+  }
+  /* 标题 */
+  .doc-title{text-align:center;font-size:38px;font-weight:800;letter-spacing:1px;margin:0;}
+  .doc-sub{text-align:center;color:var(--sub);font-size:17px;margin:14px 0 30px;}
+  /* 人物卡 */
+  .people{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:22px;}
+  .person{border:2px solid var(--c-border);background:var(--c-soft);border-radius:16px;padding:20px 24px;}
+  .person h3{margin:0 0 10px;font-size:23px;color:var(--c-text);font-weight:800;}
+  .person .role{color:#374151;font-size:14.5px;line-height:1.55;margin:4px 0;}
+  .person .repo{color:#4b5563;font-size:14px;line-height:1.55;margin:4px 0;word-break:break-all;}
+  .person .core{color:var(--c-text);font-size:14.5px;font-weight:700;line-height:1.55;margin-top:10px;}
+  /* 时间轴 */
+  .timeline{position:relative;display:grid;grid-template-columns:repeat(var(--cols,3),1fr);margin:26px 0 6px;}
+  .timeline::before{
+    content:"";position:absolute;top:9px;left:calc(16.666% - 0px);right:calc(16.666% - 0px);
+    height:2px;background:#d1d5db;
+  }
+  .tl-cell{position:relative;display:flex;flex-direction:column;align-items:center;}
+  .dot{width:18px;height:18px;border-radius:50%;background:var(--c-main);border:3px solid #fff;
+    box-shadow:0 0 0 2px var(--c-border);z-index:1;}
+  .arrow{width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;
+    border-top:10px solid var(--c-main);margin-top:3px;}
+  /* 阶段列 */
+  .stages{display:grid;grid-template-columns:repeat(var(--cols,3),1fr);gap:20px;margin-top:14px;align-items:stretch;}
+  .stage{
+    border:2px solid var(--c-border);background:var(--c-soft);border-radius:18px;
+    padding:18px 18px 16px;display:flex;flex-direction:column;
+  }
+  .stage-head{text-align:center;}
+  .stage-title{font-size:21px;font-weight:800;color:var(--c-text);}
+  .stage-sub{font-size:13px;color:var(--sub);margin-top:5px;}
+  .cards{display:flex;flex-direction:column;gap:12px;margin-top:16px;flex:1;}
+  .card{background:#fff;border:1.5px solid var(--c-border);border-radius:13px;padding:12px 15px;}
+  .card .name{color:var(--c-text);font-size:15.5px;font-weight:800;line-height:1.35;}
+  .card .desc{color:#4b5563;font-size:13.5px;line-height:1.55;margin-top:5px;}
+  .stage-footer{margin-top:14px;}
+  .note-text{text-align:center;color:#4b5563;font-size:13px;line-height:1.6;}
+  .dashed{border:1.5px dashed var(--c-main);border-radius:13px;background:rgba(255,255,255,.65);padding:13px 15px;text-align:center;}
+  .dashed-title{color:var(--c-text);font-weight:800;font-size:14px;margin-bottom:7px;}
+  .dashed-line{color:#4b5563;font-size:13px;line-height:1.65;}
+  /* 核心思想 */
+  .ideas-title{font-size:23px;font-weight:800;margin:34px 0 16px;}
+  .ideas{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:18px;}
+  .idea{border:2px solid var(--c-border);background:var(--c-soft);border-radius:15px;padding:17px 18px;}
+  .idea h4{margin:0 0 9px;font-size:16.5px;color:var(--c-text);font-weight:800;}
+  .idea p{margin:0;color:#4b5563;font-size:13.5px;line-height:1.65;}
+  /* 聚焦条 */
+  .focus{margin-top:26px;border:2px solid var(--red-border);background:var(--red-soft);
+    border-radius:15px;padding:18px 22px;}
+  .focus .f-label{color:var(--red-text);font-size:13px;font-weight:800;}
+  .focus .f-title{font-size:19px;font-weight:800;margin:7px 0 6px;color:var(--ink);}
+  .focus .f-desc{color:#4b5563;font-size:13.5px;line-height:1.65;}
+  /* 总结 / 页脚 */
+  .summary{text-align:center;font-size:23px;font-weight:800;margin:28px 0 10px;line-height:1.5;}
+  .footer{text-align:center;color:#9ca3af;font-size:12px;line-height:1.6;margin-top:14px;}
+  @media (max-width:900px){
+    .stages{grid-template-columns:1fr;}
+    .timeline{display:none;}
+  }
+  @media print{
+    body{background:#fff;}
+    .toolbar{display:none;}
+    .canvas{width:100%;max-width:none;box-shadow:none;margin:0;border-radius:0;}
+  }
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <button onclick="window.print()">打印 / 另存 PDF</button>
+</div>
+<div class="canvas" id="canvas"></div>
+
+<script>
+/* ============================================================================
+   ★★★ 只需要改这一段 DATA：把新一期资料填进去，保存后刷新浏览器即可 ★★★
+   字段说明见同目录《内容填写指南.md》。
+   theme 可选：blue / green / orange / purple / red
+   ============================================================================ */
+const DATA = {
+  title: "外网顶尖 AI 高手 · Skills 仓库拆解",
+  subtitle: "从需求设计到复盘审核：土豆姐 × Matt Pocock 的 14 个核心 skill 与驾驭 AI 的思想",
+  footer: "内容整理自视频《盘点外网顶尖 AI 高手的 skills 仓库》（用户提供文稿）· 人物：土豆姐 potato、Matt Pocock · 动态效果为示意",
+
+  people: [
+    {
+      theme: "blue",
+      name: "土豆姐 potato（Lauren）",
+      role: "前 React 核心开发者 · 网名 potato（土豆姐）",
+      repo: "GitHub：peacestack · 专注需求表达与验证",
+      core: "核心：验证先行，让 AI 用证据证明结果"
+    },
+    {
+      theme: "orange",
+      name: "Matt Pocock",
+      role: "前端技术大神 · Total TypeScript 创作者",
+      repo: "GitHub：skills · 专注拆解、交接与架构",
+      core: "核心：Grilling，把问答题变成选择题"
+    }
+  ],
+
+  // 阶段数任意（当前 3 列）；cards 数量任意；footer 可选 text 或 dashed
+  stages: [
+    {
+      theme: "blue",
+      title: "① 需求设计",
+      subtitle: "把模糊想法问清楚",
+      cards: [
+        { name: "In Your Own Words", desc: "土豆姐｜先让 AI 复述目标与问题" },
+        { name: "Grilling / Grill Me", desc: "Matt｜持续追问，把模糊想法问成选择题" },
+        { name: "Reframe", desc: "土豆姐｜提炼 8–12 个专业术语重述需求" },
+        { name: "Sharpen", desc: "土豆姐｜站在专家视角把提示词打磨深" },
+        { name: "To Spec", desc: "Matt｜把长对话压成一份技术规格" },
+        { name: "To Tickets", desc: "Matt｜按垂直切片拆成独立完成的 ticket" }
+      ],
+      footer: { type: "text", text: "产出：清晰需求 → spec → tickets" }
+    },
+    {
+      theme: "green",
+      title: "② 计划实施",
+      subtitle: "验证先行，让 AI 自己跑",
+      cards: [
+        { name: "Create Verification", desc: "土豆姐｜为项目造一套专属验证 skill" },
+        { name: "TDD", desc: "两人｜先写会失败的测试，再改代码" },
+        { name: "Hand-off", desc: "Matt｜整理交接文档，让下一个 agent 接手" },
+        { name: "Bro", desc: "土豆姐｜用大白话同步进度，别堆术语" }
+      ],
+      footer: {
+        type: "dashed",
+        title: "验证闭环",
+        lines: ["AI 写 → AI 跑 → AI 自查 → AI 修", "先有客观验证，再让 AI 动手", "验证成为可重复执行的流程"]
+      }
+    },
+    {
+      theme: "orange",
+      title: "③ 复盘审核",
+      subtitle: "把每次纠错变成环境改进",
+      cards: [
+        { name: "Correct", desc: "土豆姐｜用架构、类型、检查、测试约束 AI" },
+        { name: "Retro", desc: "Matt｜复盘一次会话，改进工作环境" },
+        { name: "No Prose", desc: "土豆姐｜删掉写给 agent 的自然语言负债" },
+        { name: "Improve Codebase Architecture", desc: "Matt｜找热点模块，生成架构改进报告" }
+      ],
+      footer: {
+        type: "dashed",
+        title: "倒金字塔约束",
+        lines: ["架构 > 类型 > 自动化检查 > 测试 > 文档", "顶部越重，底部越小", "用系统约束替代反复提醒"]
+      }
+    }
+  ],
+
+  ideasTitle: "驾驭 AI 的核心思想",
+  ideas: [
+    { theme: "blue", title: "验证先行", desc: "先给 AI 一套客观、独立运行的验证机制；让 AI 自己跑、自己发现问题、自己修；验证成为可重复执行的流程" },
+    { theme: "green", title: "约束优于提醒", desc: "架构 > 类型 > 自动化检查 > 测试 > 文档；把主观要求变成可执行的客观约束；倒金字塔：顶部越重，底部越小" },
+    { theme: "orange", title: "术语即能力", desc: "掌握领域术语，才能精确表达需求；Reframe 用专家语言重述问题；专业语言 = 更精确的需求" },
+    { theme: "purple", title: "纠正即环境改进", desc: "Retro / Correct / No Prose 都在做这件事；每次纠错都用来改进 AI 的工作环境；模型不变，环境也能变好" }
+  ],
+
+  focus: {
+    label: "当前聚焦 · Create Verification · 土豆姐",
+    title: "为项目造一套专属验证 skill",
+    desc: "14 个 skill 按「需求设计 → 计划实施 → 复盘审核」循环点亮；所有高亮与流动由同一个时间轴驱动"
+  },
+
+  summary: "一句话：把需求问清，把验证做硬，把纠错变成环境改进。"
+};
+
+/* ===================== 渲染逻辑（一般不用改） ===================== */
+const COLOR = {
+  blue:  ["var(--blue-main)","var(--blue-soft)","var(--blue-border)","var(--blue-text)"],
+  green: ["var(--green-main)","var(--green-soft)","var(--green-border)","var(--green-text)"],
+  orange:["var(--orange-main)","var(--orange-soft)","var(--orange-border)","var(--orange-text)"],
+  purple:["var(--purple-main)","var(--purple-soft)","var(--purple-border)","var(--purple-text)"],
+  red:   ["var(--red-main)","var(--red-soft)","var(--red-border)","var(--red-text)"]
+};
+function cssVars(theme){
+  const [main,soft,border,text] = COLOR[theme] || COLOR.blue;
+  return `--c-main:${main};--c-soft:${soft};--c-border:${border};--c-text:${text};`;
+}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+
+function render(){
+  const d = DATA;
+  const cols = d.stages.length;
+  let html = "";
+  html += `<h1 class="doc-title">${esc(d.title)}</h1>`;
+  if(d.subtitle) html += `<div class="doc-sub">${esc(d.subtitle)}</div>`;
+
+  if(d.people && d.people.length){
+    html += `<div class="people">` + d.people.map(p=>`
+      <div class="person" style="${cssVars(p.theme)}">
+        <h3>${esc(p.name)}</h3>
+        ${p.role?`<div class="role">${esc(p.role)}</div>`:""}
+        ${p.repo?`<div class="repo">${esc(p.repo)}</div>`:""}
+        ${p.core?`<div class="core">${esc(p.core)}</div>`:""}
+      </div>`).join("") + `</div>`;
+  }
+
+  if(d.stages && d.stages.length){
+    html += `<div class="timeline" style="--cols:${cols}">` +
+      d.stages.map(s=>`<div class="tl-cell" style="${cssVars(s.theme)}"><div class="dot"></div><div class="arrow"></div></div>`).join("") +
+      `</div>`;
+    html += `<div class="stages" style="--cols:${cols}">` +
+      d.stages.map(s=>{
+        const cards = (s.cards||[]).map(c=>`
+          <div class="card">
+            <div class="name">${esc(c.name)}</div>
+            ${c.desc?`<div class="desc">${esc(c.desc)}</div>`:""}
+          </div>`).join("");
+        let footer = "";
+        if(s.footer){
+          if(s.footer.type==="dashed"){
+            footer = `<div class="stage-footer"><div class="dashed" style="${cssVars(s.theme)}">
+              ${s.footer.title?`<div class="dashed-title">${esc(s.footer.title)}</div>`:""}
+              ${(s.footer.lines||[]).map(l=>`<div class="dashed-line">${esc(l)}</div>`).join("")}
+            </div></div>`;
+          }else{
+            footer = `<div class="stage-footer"><div class="note-text">${esc(s.footer.text||"")}</div></div>`;
+          }
+        }
+        return `<section class="stage" style="${cssVars(s.theme)}">
+          <div class="stage-head">
+            <div class="stage-title">${esc(s.title)}</div>
+            ${s.subtitle?`<div class="stage-sub">${esc(s.subtitle)}</div>`:""}
+          </div>
+          <div class="cards">${cards}</div>
+          ${footer}
+        </section>`;
+      }).join("") + `</div>`;
+  }
+
+  if(d.ideas && d.ideas.length){
+    html += `<div class="ideas-title">${esc(d.ideasTitle||"核心思想")}</div>`;
+    html += `<div class="ideas">` + d.ideas.map(i=>`
+      <div class="idea" style="${cssVars(i.theme)}">
+        <h4>${esc(i.title)}</h4><p>${esc(i.desc)}</p>
+      </div>`).join("") + `</div>`;
+  }
+
+  if(d.focus){
+    html += `<div class="focus">
+      ${d.focus.label?`<div class="f-label">${esc(d.focus.label)}</div>`:""}
+      ${d.focus.title?`<div class="f-title">${esc(d.focus.title)}</div>`:""}
+      ${d.focus.desc?`<div class="f-desc">${esc(d.focus.desc)}</div>`:""}
+    </div>`;
+  }
+  if(d.summary) html += `<div class="summary">${esc(d.summary)}</div>`;
+  if(d.footer) html += `<div class="footer">${esc(d.footer)}</div>`;
+
+  document.getElementById("canvas").innerHTML = html;
+}
+render();
+</script>
+</body>
+</html>

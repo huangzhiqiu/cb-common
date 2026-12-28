@@ -5,6 +5,7 @@
 > 配套文档：
 > - 编写自己的技能：[`编写自定义Skill.md`](编写自定义Skill.md)
 > - **mattpocock 全部 47 个技能逐个说明**（用途、触发方式、选型速查、Java 落地建议）：[`mattpocock技能逐个说明.md`](mattpocock技能逐个说明.md)
+> - **Lauren Tan（poteto）pstack 34 个技能逐个说明**（14 个流程/查询技能 + 20 个原则叶技能，含选型速查、与 mattpocock 对照、Java/cb-common 落地）：[`pstack技能逐个说明.md`](pstack技能逐个说明.md)
 > - 资料来源与本次下载记录：[`参考资料/资料来源.md`](参考资料/资料来源.md)
 > - 离线快照（第三方 npm 打包，非官方 git 源）：[`参考资料/mattpocock-skills-1.3.0/`](参考资料/mattpocock-skills-1.3.0/)
 >
@@ -169,6 +170,13 @@ Skill 不只是 Markdown：它可以携带 `scripts/`、hooks、安装脚本，A
 - `implement` + `wayfinder`：适合跨多模块/多仓的大改造；配合 `42-GitWorktree` 一任务一 worktree、`40-HomeRepo` 跨仓指针。
 - `commit-and-push`、`resolving-merge-conflicts`：注意本库外层 Git 有大量无关脏改动，**不应让技能自动 `push` 或 `git add -A`**；需在 AGENTS.md/技能约束中限定只提交当前模块。
 
+### 6.4 Lauren Tan 的 pstack 技能集（34 个，2026-12-28 快照）
+
+- 来源：`poteto/plugins` 仓的 `pstack/skills`（作者 Lauren Tan / poteto，`pstack/LICENSE` 为 MIT）；sparse 浅克隆在 [`参考资料/pstack-skills-main/`](参考资料/pstack-skills-main/)，锚点 `74dd229`（2026-06-06，#126）。
+- 逐个说明：[`pstack技能逐个说明.md`](pstack技能逐个说明.md)——14 个编排/流程/查询技能（`poteto-mode` 路由、`architect`、`arena`、`figure-it-out`、`interrogate`、`reflect`、`show-me-your-work`、`tdd`、`how`、`why`、`unslop` 等）+ 20 个 `principle-*` 原子原则（验证、结构、迁移、并发幂等、授权、上下文）。
+- 体系特点：`poteto-mode` 是路由器，原则技能在该快照中默认 `disable-model-invocation`，由主模式按场景显式引用并要求回复点名“哪条原则改变了哪个选择”；与 [`60` 第 02/03 篇](../60-编程最佳实践/README.md) 的信任阶梯、证据闭环、硬约束同源。
+- 边界：本次只取 `skills/`，**不含** playbooks、agents、automations（Benny）、routines 等；`how/why/setup-pstack` 依赖 MCP、模型 slug 与 Cursor 配置，不能在 opencode/IDEA 直接等价运行；快照仅离线阅读、未执行脚本，正式安装走 Cursor 插件或 `skills` CLI 并先审计。
+
 ---
 
 ## 7. 本机实际下载情况（2026-12-28）
@@ -187,13 +195,33 @@ Skill 不只是 Markdown：它可以携带 `scripts/`、hooks、安装脚本，A
   - ⚠️ 该包 npm maintainer 为 `aanhnguyen`（非 Matt Pocock 本人），是**第三方镜像打包**，内容与官方 README 描述一致但未经官方签名/校验；仅用于离线阅读与审计，**不要在未审查前执行其中脚本或作为正式安装**。
   - 官方源仍是 `https://github.com/mattpocock/skills`；网络恢复或配置代理后，用 §4/§6 的命令安装。
 
+- 同日改用 GitHub 官方归档端点 **codeload**（HTTPS，非 git 协议）成功下载 **main 分支**：原始 zip 与解压目录在 `参考资料/mattpocock-skills-main.zip`、`参考资料/mattpocock-skills-main/`（244 个文件、39 个 `SKILL.md`，技能分 `engineering/productivity/in-progress/misc/deprecated`）。
+  - 版本锚点：main 提交 `a4351dd7ce7ab86cc94a183efb05abaccbae2470`（2026-12-27，`implement: call tdd before changing behaviour (#1654)`）；归档不含 `.git` 历史，commit 信息来自 GitHub API。
+  - 这是**官方来源的只读参考快照**，但仍未执行其中脚本/hooks；正式安装走官方 CLI 或 Claude Code 插件。与第三方 npm 1.3.0 快照（379 文件/47 技能、维护者非本人）的差异见 `参考资料/资料来源.md` §3.2/§3.3。
+
+- 2026-12-28 另用 sparse 浅克隆下载 Lauren Tan 的 **pstack** 技能集（`github.com` 直连 git 协议此前不稳定，本次 sparse 克隆成功）：
+
+  ```powershell
+  git clone --depth 1 --filter=blob:none --sparse https://github.com/poteto/plugins.git `
+    "<43>/参考资料/pstack-skills-main"
+  git -C "<43>/参考资料/pstack-skills-main" sparse-checkout set pstack/skills
+  ```
+
+  - 本地路径 `参考资料/pstack-skills-main/pstack/skills/`：34 个技能目录、约 0.5 MB；锚点 `74dd229`（2026-06-06，`pstack: sync README with shipped principles and playbooks (#126)`）；许可 MIT（Copyright 2026 Lauren Tan）。
+  - 克隆含嵌套 `.git`，已在项目根 `.gitignore` 精确忽略；逐技能解读见 [`pstack技能逐个说明.md`](pstack技能逐个说明.md)，下载细节见 `参考资料/资料来源.md` §3.4。
+
 ---
 
 ## 8. 团队共享与版本化
 
 - 团队技能建议放进 HomeRepo 的 `skills/` 或独立技能仓，随 Git 版本化、走 PR 评审；项目级技能放各仓 `.agents/skills/`、`.opencode/skills/` 等对应目录（具体以工具为准），并在 `AGENTS.md` 中说明触发方式与权限边界。
+- **“能访问业务目录 ≠ 会自动发现业务 Skill”**：Skill 只在工具的工作区/全局/插件等注册作用域内被扫描；从 Home 启动时，业务仓里的技能可能不会自动加载。需要通过父链启动、附加远程仓、多根工作区、软链/同步，或在 Home 仓库指针中显式声明技能路径与触发条件来解决。集中接入 Home 还是留在业务仓选择性引用的决策表，见 [`../40-HomeRepo家仓库模式/参考资料/视频笔记-B站-BV14RyRzFE5v-Antigravity实操与Skill发现.md`](../40-HomeRepo家仓库模式/参考资料/视频笔记-B站-BV14RyRzFE5v-Antigravity实操与Skill发现.md) 第 6 节。
 - 技能与规则的分工：**必须每次生效的硬约束（Java 版本、测试命令、提交规范、禁止 `git add -A`）放 `AGENTS.md`；可按需调用的流程、脚本、模板放 Skill。**
 - 编写规范、frontmatter 校验与 Java 示例见 [`编写自定义Skill.md`](编写自定义Skill.md)。
+- 本库已沉淀的自定义 Skill（源码在 [`examples/`](examples/)，随 Git 版本化）：
+  - [`cb-common-release-check/`](examples/cb-common-release-check/)：cb-common 发布前检查（用途以其 `SKILL.md` 为准）。
+  - [`knowledge-poster/`](examples/knowledge-poster/)：把视频/文章/会议等长内容总结成结构化知识，并生成数据驱动的中文知识海报（可导出 2x PNG/PDF）。包含总结方法论（金字塔/SCQA/MECE、康奈尔+费曼）、DATA 字段字典、视觉规范与无头导出脚本；触发词如“总结并做成图 / 一图读懂 / 信息图 / 复刻同款海报”。
+  - 本机 Agent 实际加载的运行副本在 `workspace/.user_skills/knowledge-poster/`；`examples/knowledge-poster/` 是可提交、可共享的源，修改后两边同步，Git 提交以 `examples/` 为准。
 
 ---
 
@@ -202,4 +230,5 @@ Skill 不只是 Markdown：它可以携带 `scripts/`、hooks、安装脚本，A
 - Anthropic：[Agent Skills 概览](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview)、[Skill authoring best practices](https://docs.anthropic.com/en/docs/agents-and-tools/agent-skills/best-practices)、[工程博客](https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills)
 - `skills` CLI：<https://www.npmjs.com/package/skills>、<https://github.com/vercel-labs/skills>
 - Matt Pocock：<https://github.com/mattpocock/skills>、[skills.sh 页面](https://skills.sh/mattpocock/skills)
+- Lauren Tan（poteto）pstack：[`pstack/skills`](https://github.com/poteto/plugins/tree/main/pstack/skills)、[pstack 插件说明](https://github.com/poteto/plugins/tree/main/pstack)
 - 完整来源、下载校验和与记录见 [`参考资料/资料来源.md`](参考资料/资料来源.md)。
