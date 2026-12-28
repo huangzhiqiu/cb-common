@@ -1,0 +1,26 @@
+# 构建产物
+target/
+.flattened-pom.xml
+*.class
+*.original
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.project
+.classpath
+.factorypath
+
+# 日志与临时文件
+*.log
+logs/
+*.tmp
+*~
+
+# 操作系统
+.DS_Store
+Thumbs.db

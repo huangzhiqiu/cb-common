@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- 引用方 Demo：parent 直接指向 cb-common-starter（版本基座），所有依赖都不写版本号。
+         relativePath 指向同目录下的父工程源码，fresh clone 后无需先 install 父 POM 即可构建；
+         若父 POM 已发布到本地仓库 / Nexus，可把 relativePath 改成空 <relativePath/> 走仓库坐标。 -->
+    <parent>
+        <groupId>com.cb.parent</groupId>
+        <artifactId>cb-common-starter</artifactId>
+        <version>1.0.0-SNAPSHOT</version>
+        <relativePath>../cb-common-starter/pom.xml</relativePath>
+    </parent>
+
+    <artifactId>cb-common-demo</artifactId>
+    <packaging>jar</packaging>
+    <name>cb-common-demo</name>
+    <description>cb-common-starter（parent 版本基座）引用示例：验证 Spring Boot 与 common 包版本均由父 POM 统一管理</description>
+
+    <dependencies>
+        <!-- Spring Boot 生态：版本由父 POM import 的 spring-boot-dependencies 管理 -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+
+        <!-- 常用 common 包：均不写版本号，由父 POM 的 dependencyManagement 统一管理 -->
+        <dependency>
+            <groupId>com.google.guava</groupId>
+            <artifactId>guava</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.commons</groupId>
+            <artifactId>commons-lang3</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>cn.hutool</groupId>
+            <artifactId>hutool-all</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.alibaba.fastjson2</groupId>
+            <artifactId>fastjson2</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.commons</groupId>
+            <artifactId>commons-collections4</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>commons-io</groupId>
+            <artifactId>commons-io</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.jsoup</groupId>
+            <artifactId>jsoup</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <!-- 开启资源过滤：version.properties 中的 @...@ 会被替换为父 POM 中声明的版本号 -->
+        <resources>
+            <resource>
+                <directory>src/main/resources</directory>
+                <filtering>true</filtering>
+            </resource>
+        </resources>
+        <plugins>
+            <!-- 只写坐标：版本与 repackage execution 继承自 cb-common-starter 的 pluginManagement -->
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+</project>

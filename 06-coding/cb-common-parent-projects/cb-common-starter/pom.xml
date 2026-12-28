@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!--
+      cb-common-starter：parent 方式（版本基座）的 common 包。
+
+      定位：只做「版本管理」，不携带任何业务代码 / 自动装配。
+        - 不继承 spring-boot-starter-parent，改为 import 官方 BOM：
+          spring-boot.version 是一个普通属性，子工程或 CI 可用 -Dspring-boot.version=... 覆盖；
+        - 常用 common 包在本 POM 直接声明 dependencyManagement（优先级高于 import 的 BOM），
+          独立于 Spring Boot 版本升级，改对应属性即可；
+        - pluginManagement 集中编译器 / 资源过滤 / 测试 / spring-boot-maven-plugin / enforcer；
+        - build/plugins 中的 Enforcer 对所有子工程生效：守住 JDK 21、Maven 3.9+ 与 Spring Boot 4.1.x/4.2.x 白名单。
+
+      坐标说明：已有工程占用 com.cb:cb-common-starter（jar）与 com.cb:cb-common-starter-parent（多模块父工程），
+      为避免本地仓库 / Nexus 冲突，本 parent 包使用独立 groupId：com.cb.parent:cb-common-starter。
+    -->
+    <groupId>com.cb.parent</groupId>
+    <artifactId>cb-common-starter</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
+    <packaging>pom</packaging>
+
+    <name>cb-common-starter</name>
+    <description>cb-common parent 版本基座：统一 Spring Boot 版本与常用 common 包版本，供业务工程通过 parent 继承</description>
+
+    <properties>
+        <!-- ========== ① Spring Boot 基线（唯一开关）：改这一行即可整体升级 ========== -->
+        <!-- 当前取 4.1 线最新补丁 4.1.4；4.2 线最新为 4.2.1，可用 -Dspring-boot.version=4.2.1 或子工程 properties 覆盖 -->
+        <spring-boot.version>4.1.4</spring-boot.version>
+
+        <!-- ========== ② 常用 common 包版本（与 Spring Boot 解耦，各自独立升级） ========== -->
+        <!-- Guava：Spring Boot BOM 未托管（BOM 中的 guava 是 com.github.ben-manes.caffeine:guava，不是 com.google.guava） -->
+        <guava.version>33.8.0-jre</guava.version>
+        <!-- Commons Lang3：Spring Boot 4.1.4 BOM 托管 3.20.0，这里显式覆盖为 3.22.0（直接声明的 dependencyManagement 优先） -->
+        <commons-lang3.version>3.22.0</commons-lang3.version>
+        <!-- 以下 5 个均为 Spring Boot BOM 未托管的常用库 -->
+        <hutool.version>5.8.48</hutool.version>
+        <fastjson2.version>2.0.66</fastjson2.version>
+        <commons-collections4.version>4.6.0</commons-collections4.version>
+        <commons-io.version>2.22.0</commons-io.version>
+        <jsoup.version>1.24.1</jsoup.version>
+
+        <!-- ========== ③ JDK 与编码 ========== -->
+        <java.version>21</java.version>
+        <maven.compiler.release>${java.version}</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+
+        <!-- ========== ④ 构建插件版本（集中管理，不散落到子工程） ========== -->
+        <maven-compiler-plugin.version>3.15.0</maven-compiler-plugin.version>
+        <maven-resources-plugin.version>3.3.1</maven-resources-plugin.version>
+        <maven-surefire-plugin.version>3.5.6</maven-surefire-plugin.version>
+        <maven-enforcer-plugin.version>3.5.0</maven-enforcer-plugin.version>
+    </properties>
+
+    <dependencyManagement>
+        <dependencies>
+            <!-- ① 常用 common 包：直接声明在本 POM 的 dependencyManagement 中。
+                 规则：本 POM 直接声明的条目优先于 import 进来的 BOM 条目（实测：即使写在 import 之后，
+                 commons-lang3 仍解析为本处声明的 3.22.0，而不是 Spring Boot 4.1.4 BOM 托管的 3.20.0）。
+                 这里按「常用库在上、BOM 在下」排列，便于阅读。 -->
+
+            <!-- Commons Lang3：Spring Boot 4.1.4 BOM 托管 3.20.0，这里显式覆盖为 3.22.0 -->
+            <dependency>
+                <groupId>org.apache.commons</groupId>
+                <artifactId>commons-lang3</artifactId>
+                <version>${commons-lang3.version}</version>
+            </dependency>
+            <!-- 以下 6 个均为 Spring Boot BOM 未托管的常用库 -->
+            <dependency>
+                <groupId>com.google.guava</groupId>
+                <artifactId>guava</artifactId>
+                <version>${guava.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>cn.hutool</groupId>
+                <artifactId>hutool-all</artifactId>
+                <version>${hutool.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.alibaba.fastjson2</groupId>
+                <artifactId>fastjson2</artifactId>
+                <version>${fastjson2.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.commons</groupId>
+                <artifactId>commons-collections4</artifactId>
+                <version>${commons-collections4.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>commons-io</groupId>
+                <artifactId>commons-io</artifactId>
+                <version>${commons-io.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.jsoup</groupId>
+                <artifactId>jsoup</artifactId>
+                <version>${jsoup.version}</version>
+            </dependency>
+
+            <!-- ② Spring Boot 官方 BOM：放在 common 包之后 import，仅补齐上面未显式声明的 Spring 生态依赖
+                 （Jackson、JUnit、Lombok、Caffeine、Commons Codec 等） -->
+            <dependency>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-dependencies</artifactId>
+                <version>${spring-boot.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <build>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-compiler-plugin</artifactId>
+                    <version>${maven-compiler-plugin.version}</version>
+                    <configuration>
+                        <release>${maven.compiler.release}</release>
+                        <!-- 保留方法参数名（Spring 绑定与日志友好），对齐 spring-boot-starter-parent 默认行为 -->
+                        <parameters>true</parameters>
+                    </configuration>
+                </plugin>
+                <!-- 资源过滤统一使用 @...@ 占位符，避免和 Spring 配置里的 ${...} 冲突（对齐 spring-boot-starter-parent） -->
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-resources-plugin</artifactId>
+                    <version>${maven-resources-plugin.version}</version>
+                    <configuration>
+                        <useDefaultDelimiters>false</useDefaultDelimiters>
+                        <delimiters>
+                            <delimiter>@</delimiter>
+                        </delimiters>
+                        <!-- 过滤 properties 文件时按 UTF-8 读取，避免中文注释乱码 -->
+                        <propertiesEncoding>${project.build.sourceEncoding}</propertiesEncoding>
+                    </configuration>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-surefire-plugin</artifactId>
+                    <version>${maven-surefire-plugin.version}</version>
+                </plugin>
+                <!-- 子工程 <build><plugins> 里只写坐标，即继承这里的版本与 repackage execution -->
+                <plugin>
+                    <groupId>org.springframework.boot</groupId>
+                    <artifactId>spring-boot-maven-plugin</artifactId>
+                    <version>${spring-boot.version}</version>
+                    <executions>
+                        <execution>
+                            <id>repackage</id>
+                            <goals>
+                                <goal>repackage</goal>
+                            </goals>
+                        </execution>
+                    </executions>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-enforcer-plugin</artifactId>
+                    <version>${maven-enforcer-plugin.version}</version>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+
+        <!-- 放在 build/plugins：所有继承本 POM 的子工程自动执行版本守门（只在 pluginManagement 里不会自动跑） -->
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-enforcer-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>cb-enforce-version-baseline</id>
+                        <goals>
+                            <goal>enforce</goal>
+                        </goals>
+                        <configuration>
+                            <rules>
+                                <requireJavaVersion>
+                                    <version>[21,)</version>
+                                </requireJavaVersion>
+                                <requireMavenVersion>
+                                    <version>[3.9,)</version>
+                                </requireMavenVersion>
+                                <requireProperty>
+                                    <property>spring-boot.version</property>
+                                    <regex>^4\.(1|2)\.\d+([.\-].+)?$</regex>
+                                    <regexMessage>cb-common-starter 版本基座仅允许 Spring Boot 4.1.x / 4.2.x，当前 spring-boot.version=${spring-boot.version}。请升级到允许的基线，或同步调整本 POM 的白名单。</regexMessage>
+                                </requireProperty>
+                            </rules>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+</project>
