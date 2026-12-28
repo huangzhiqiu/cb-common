@@ -299,6 +299,8 @@ A：不会，职责不同。`sync-ai-rules.ps1` 解决“**同一个项目的 AG
   - 中文翻译（学习用非官方译文，配置/命令保持英文原样）：[`参考资料/AIHero官方原文链接`](参考资料/AIHero官方原文链接)
 - B站视频笔记（Matt Pocock 讲解，UP：ChHsich，8分54秒；含 `settings.json` 分发、私有 skills 目录、wiki+自制 CLI、Discord→修 bug 跨仓演示、monorepo 取舍、自动 clone 与迁移四步，并标注本库补充）：[`参考资料/视频笔记-B站-BV1BuWZ6REZ5-HomeRepo模式.md`](参考资料/视频笔记-B站-BV1BuWZ6REZ5-HomeRepo模式.md)
   - 原视频：<https://www.bilibili.com/video/BV1BuWZ6REZ5/> ｜ YouTube：<https://www.youtube.com/watch?v=hWe-j78vNpc>
+- B站视频笔记（中文实操向，UP：五里墩茶社，9分38秒；含物理 monorepo／虚拟工作区／HomeRepo 三档适用边界、Antigravity 规则与 Skill 发现路径、“能力提供方仓→消费方仓→回源验证”跨仓实战，以及“能访问业务目录≠自动发现业务 Skill”的集中 vs 选择性引用决策，并标注本库补充与官方来源）：[`参考资料/视频笔记-B站-BV14RyRzFE5v-Antigravity实操与Skill发现.md`](参考资料/视频笔记-B站-BV14RyRzFE5v-Antigravity实操与Skill发现.md)
+  - 原视频：<https://www.bilibili.com/video/BV14RyRzFE5v/>
 - 中文解读（CSDN）：<https://blog.csdn.net/2301_80956187/article/details/170780639>
 - `@dkimura/home-repo-cli`（0.5.0，MIT；仅 macOS/Linux/WSL，Node≥24）：<https://www.npmjs.com/package/@dkimura/home-repo-cli> ｜ <https://github.com/dkimura/home-repo-cli>
 - Rulesync“独立输入根/多源合并”（集中规则源的另一种工程实现）：<https://github.com/dyoshikawa/rulesync>
