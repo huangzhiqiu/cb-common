@@ -1,0 +1,42 @@
+{
+  // 放到项目的 .vscode/launch.json。
+  // 把 <尖括号> 占位符替换为真实启动类全限定名与 Maven 模块名（artifactId）。
+  // JUnit 测试一般无需在此配置：打开测试类，用编辑器左侧 CodeLens 的 Run|Debug，
+  // 或左侧“测试”面板即可；Test Runner for Java 会自动生成临时配置。
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "Spring Boot: 启动 <app>-local",
+      "request": "launch",
+      "mainClass": "com.example.<AppApplication>",
+      "projectName": "<boot-module-artifactId>",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      // 本地 profile 与 JVM 参数按机器调整；不要把生产密钥写在这里
+      "vmArgs": "-Dspring.profiles.active=local -Dfile.encoding=UTF-8 -Xms512m -Xmx2048m",
+      "args": "",
+      "env": {
+        "SPRING_OUTPUT_ANSI_ENABLED": "ALWAYS"
+      }
+    },
+    {
+      // 调试当前打开的带 main 方法的类（适合临时 Main/工具类）
+      "type": "java",
+      "name": "Java: 运行当前文件",
+      "request": "launch",
+      "mainClass": "${file}",
+      "console": "integratedTerminal"
+    },
+    {
+      // 远程调试：先以 JDWP 参数启动远端/容器内应用，再 attach。
+      // 被调试进程启动参数示例（JDK 9+）：
+      // -agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005
+      "type": "java",
+      "name": "Java: 远程 Attach 5005",
+      "request": "attach",
+      "hostName": "localhost",
+      "port": 5005
+    }
+  ]
+}

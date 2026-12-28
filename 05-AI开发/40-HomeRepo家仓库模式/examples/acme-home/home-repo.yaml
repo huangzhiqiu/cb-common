@@ -1,0 +1,43 @@
+# home-repo.yaml —— 可选的声明式清单（@dkimura/home-repo-cli）
+#
+# 注意（2026-12 核实）：该 CLI 0.5.x 仅支持 macOS/Linux/WSL，需要 Node.js >= 24，
+# 不支持原生 Windows。Windows 原生环境可忽略本文件，直接手工维护 AGENTS.md；
+# 或在 WSL 中使用。字段格式以官方 README 为准：
+# https://www.npmjs.com/package/@dkimura/home-repo-cli
+#
+# 它与 AGENTS.md 的关系：CLI 只重写 AGENTS.md 中
+#   <!-- home-repo:other-repos:start --> ... end
+# 托管块以及 CLAUDE.md 指针，不影响你手写的其他章节。
+
+reposDir: repos
+
+# CLAUDE.md 处理：pointer（默认，写 @AGENTS.md）| mirror | symlink | false
+claude: pointer
+
+skills:
+  # symlink（默认）| copy
+  mode: symlink
+  targets:
+    - .claude/skills
+    - .agents/skills
+
+# 超过约 20 个仓时，CLI 会按 area 生成 docs/areas/<area>.md
+repos:
+  cb-common:
+    url: git@github.com:acme/cb-common.git
+    area: platform
+    branch: main
+    description: Java 公共基座 BOM/starter/版本守卫。改动前读其 AGENTS.md。
+  messaging-app:
+    url: git@github.com:acme/messaging-app.git
+    area: platform
+    description: 即时通讯服务，WebSocket/状态机/多模块。
+  order-service:
+    url: git@github.com:acme/order-service.git
+    area: billing
+    description: 订单服务，cb-common 引用方。
+  web-storefront:
+    url: git@github.com:acme/web-storefront.git
+    area: storefront
+    description: 前端商城；接口变更需与后端确认空值与错误码。
+  acme-demo: git@github.com:acme/acme-demo.git

@@ -1,0 +1,109 @@
+// =====================================================================
+// opencode 项目配置 —— 【OpenCode V1 / 1.x 格式，默认模板】
+// ---------------------------------------------------------------------
+// 适用：本机 scoop 安装的 opencode 1.19.3（二进制自报 OpenCode V1），
+//       以及更早的 1.x；OpenCode V2 也能向后兼容读取本 V1 格式（启动时在内存规范化，不改本文件）。
+//
+// 版本怎么判断：
+//   opencode --version        # 1.19.3 这类 1.x = V1
+//   opencode debug config    # 校验当前目录 opencode.json(c)，exit 0 才是有效配置
+//
+// 如果你已 `opencode upgrade --major` 升级到 OpenCode 2，请改用同目录 opencode.v2.jsonc
+// （V2 原生写法：复数 permissions/agents、mcp.servers、compaction.keep 等）。
+// 注意：V2 原生字段（如顶层 "permissions" 数组、"agents" 复数）不能被 V1 读取，会直接判 invalid。
+//
+// 复制到目标 Java 项目根目录，命名为 opencode.jsonc（或 .opencode/opencode.jsonc）。
+// 所有路径用正斜杠 /；带中文/空格的路径无需额外转义。
+// =====================================================================
+{
+  "$schema": "https://opencode.ai/config.json",
+
+  // 模型：先 `opencode auth login` 配置提供商，再在 TUI 里用 /models 选择；
+  // 也可取消下一行注释并改成你账号实际可用的 “提供商/模型ID”。下面仅是官方文档常见示例，不代表你已开通。
+  // "model": "anthropic/claude-sonnet-5-5",
+
+  // 默认主 agent（V1 内置 build/plan；不确定时可删掉本行，使用默认值）
+  "default_agent": "build",
+
+  // 额外的项目指令文件（不存在的路径会被跳过，不会导致启动失败）；
+  // 根 AGENTS.md 会被自动加载，无需在这里重复列出。
+  "instructions": [
+    "docs/ai/coding-standards.md",
+    "docs/ai/architecture.md",
+    "docs/ai/database.md"
+  ],
+
+  // ---------- 权限（V1 写法：单数 permission，按“工具”分组；V2 才是复数有序数组）----------
+  // 字符串值：allow | ask | deny；对象值用于对具体命令/资源做模式匹配（glob 风格）。
+  "permission": {
+    "edit": "allow",
+    "bash": {
+      "git push --force*": "deny",
+      "git push -f *": "deny",
+      "git reset --hard*": "ask",
+      "git clean -fd*": "ask",
+      "mvn *deploy*": "ask",
+      "mvn *release*": "ask",
+      "rm -rf /*": "deny"
+    }
+  },
+
+  // ---------- 自定义子 agent（V1：单数 agent + prompt + 单数 permission）----------
+  "agent": {
+    "java-reviewer": {
+      "description": "只读的 Java/Spring Boot 代码审查员：检查分层、异常、日志、并发、安全与测试，不直接修改代码。",
+      "mode": "subagent",
+      "prompt": "你是严谨的资深 Java 架构审查员，服务于 JDK21 + Spring Boot 3/4 + Maven 多模块 + cb-common 公共基座项目。只做只读审查，不要修改文件。按以下维度输出：1) 分层与职责（Controller/Service/Mapper、DTO/VO/Entity 边界、公共 starter 与 BOM 兼容性）；2) 异常处理与错误码（是否吞异常、是否保留 cause、事务回滚边界）；3) 日志与 traceId（占位符、级别、敏感信息、切面覆盖）；4) 并发与资源（线程池、ThreadLocal 清理、WebSocket 会话、锁、连接与流关闭）；5) 安全（SQL 注入、越权、反序列化、密钥硬编码、CORS）；6) 性能（N+1、循环 RPC/DB、大集合、缓存）；7) 测试（关键分支、边界、Mock 合理性）。每条问题给出：严重级别[阻断/建议/提示]、文件与方法、为什么是问题、最小修改建议。没有把握的地方明确标注“需人工确认”，不要编造 API。",
+      "permission": {
+        "edit": "deny"
+      }
+    }
+  },
+
+  // ---------- 文件监听忽略（减少噪声与 CPU；结构在 V1/V2 一致）----------
+  "watcher": {
+    "ignore": [
+      "target/**",
+      "build/**",
+      ".git/**",
+      "node_modules/**",
+      "*.log"
+    ]
+  },
+
+  // ---------- 上下文压缩（V1 字段：preserve_recent_tokens / reserved；V2 改为 keep.tokens / buffer）----------
+  "compaction": {
+    "auto": true,
+    "preserve_recent_tokens": 8000,
+    "reserved": 20000
+  },
+
+  // ---------- 工具输出截断（避免超长命令输出撑爆上下文；V1/V2 同名）----------
+  "tool_output": {
+    "max_lines": 2000,
+    "max_bytes": 50000
+  },
+
+  // 保存时不调用外部格式化器（Java 格式化交给 VS Code/IDEA 与 Spotless）
+  "formatter": false
+
+  // ---------- 以下为可选示例，确认需要后取消注释（V1 写法）----------
+
+  // 指定 shell（Windows 若 Git Bash 不在 PATH，可显式指定；不设置则用 opencode 默认探测）：
+  // "shell": "C:/Program Files/Git/bin/bash.exe",
+
+  // MCP 服务器（V1：服务器直接挂在 mcp 下，用 enabled；注意 V2 才需要 mcp.servers 包裹与 disabled）：
+  // "mcp": {
+  //   "filesystem": {
+  //     "type": "local",
+  //     "command": ["npx", "-y", "@modelcontextprotocol/server-filesystem", "."],
+  //     "enabled": true,
+  //     "timeout": 30000
+  //   }
+  // },
+
+  // 引用外部规范目录（V1 已支持复数 references；简单写法值为路径字符串，会作为额外指令来源）：
+  // "references": {
+  //   "ai-best-practices": "C:/Users/Administrator/Desktop/项目基础包建设/AI开发/01-通用规范"
+  // }
+}

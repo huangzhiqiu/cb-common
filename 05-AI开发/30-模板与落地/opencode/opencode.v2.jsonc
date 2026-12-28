@@ -1,0 +1,138 @@
+{
+  // =====================================================================
+  // opencode 项目配置示例（OpenCode V2 原生键，JSONC 格式）
+  // 放到项目根目录 opencode.jsonc，或 .opencode/opencode.jsonc。
+  // 适用：已升级到 OpenCode 2（本机 2026-12-25 实测仍为 scoop V1.19.3，
+  //       V1 请改用同目录 opencode.jsonc，勿在 V1 上使用本文件）。
+  // 字段依据：learn-opencode 教程 v2.6.7 附录 config-ref 与官方 schema（2026-12-25 核对）。
+  // 注意：V1 二进制无法解析下面的复数 permissions / agents / mcp.servers 等结构，会报
+  //       “V2 permissions are not supported by OpenCode V1”——这是版本保护，不是 JSON 损坏。
+  // 在线 schema（编辑器补全）：https://opencode.ai/config.json
+  // =====================================================================
+  "$schema": "https://opencode.ai/config.json",
+
+  // 默认模型，格式 "provider/model" 或 "provider/model#variant"，也可用对象写法。
+  // 【不要照抄网络上的模型 ID】先 `opencode auth login` 配置提供商，再 `opencode models`
+  // 或在 TUI 用 /models 查看当前账号实际可用的 ID，取消下面一行注释并替换为真实值，例如：
+  // "model": "anthropic/<你的模型ID>",
+  // "model": "zhipu/<你的模型ID>",
+  // "model": "deepseek/<你的模型ID>",
+  // 未配置提供商时保持注释，避免启动即报模型不存在/无权限。
+
+  // 未显式指定时使用的主 agent：build=可读写执行（默认）；plan=只读规划
+  "default_agent": "build",
+
+  // Windows 下 shell 一般会自动探测，通常无需设置。
+  // 本机【没有独立安装 PowerShell 7】，不要照抄 C:/Program Files/PowerShell/7/pwsh.exe；
+  // 如命令执行异常，可固定为系统自带 PS5.1 或 Git Bash 的真实路径：
+  // "shell": "C:/WINDOWS/System32/WindowsPowerShell/v1.0/powershell.exe",
+  // "shell": "D:/Program Files/Git/bin/bash.exe",
+
+  // 额外指令文件：根 AGENTS.md 会被自动加载，这里追加“按需专题文档”。
+  // 支持相对路径、glob（如 packages/*/AGENTS.md）、绝对路径、~/ 与 http(s) URL（远程 5s 超时）。
+  // 缺失的本地文件会被跳过，不会导致启动失败。
+  "instructions": [
+    "docs/ai/architecture.md",
+    "docs/ai/testing.md",
+    "docs/ai/trace-logging.md"
+  ],
+
+  // opencode 改写文件后是否调用内置格式化器。Java 格式化通常交给 IDE/Spotless，
+  // 未配置 formatter 时建议保持 false，避免用错格式。
+  "formatter": false,
+
+  // 工具输出截断，避免超长日志撑爆上下文（V2 默认即 2000 行 / 51200 字节）
+  "tool_output": {
+    "max_lines": 2000,
+    "max_bytes": 51200
+  },
+
+  // 权限规则：V2 为【有序数组，后匹配覆盖先匹配】；effect: allow | ask | deny。
+  // action 可取 read/edit/shell/subagent/glob/grep/webfetch/websearch/skill 等；
+  // shell 的 resource 匹配“命令文本”，文件路径支持 ~ 与 $HOME。
+  // 下面只收紧高危操作；未列出的动作沿用内置默认审批策略。
+  // 若希望“默认全部询问、再放行常用只读命令”，兜底规则必须放在【最前】、例外放在其后
+  // （因为后匹配覆盖先匹配），例如：
+  //   { "action": "shell", "resource": "*", "effect": "ask" },
+  //   { "action": "shell", "resource": "git status*", "effect": "allow" },
+  "permissions": [
+    { "action": "shell", "resource": "git push --force*", "effect": "deny" },
+    { "action": "shell", "resource": "git push -f *", "effect": "deny" },
+    { "action": "shell", "resource": "git reset --hard*", "effect": "ask" },
+    { "action": "shell", "resource": "mvn *deploy*", "effect": "ask" },
+    { "action": "shell", "resource": "mvn *release*", "effect": "ask" },
+    { "action": "edit", "resource": "**/target/**", "effect": "deny" },
+    { "action": "edit", "resource": "**/generated-sources/**", "effect": "deny" }
+  ],
+
+  // 自定义子代理示例：只读 Java 审查员（在 TUI 中可用 @java-reviewer 调用）
+  "agents": {
+    "java-reviewer": {
+      "description": "审查当前 Java/Spring Boot 改动的正确性、分层、安全、测试与规范，只读不改文件",
+      "mode": "subagent",
+      "system": "你是资深 Java 架构师兼代码审查员。依据根 AGENTS.md、阿里 P3C 与 Spring 约定审查：分层是否越界、异常与日志/traceId、事务边界、SQL 注入与越权、空值与并发、测试是否真正覆盖。按【阻断/建议/可选】三级输出问题，每条给出文件路径、原因与具体修改建议；不要编辑文件。",
+      "permissions": [
+        { "action": "edit", "resource": "*", "effect": "deny" }
+      ]
+    }
+  },
+
+  // MCP 服务器（V2 必须放在 mcp.servers 下；旧的扁平 mcp.<name> 会被规范化器自动归并）。
+  // 默认留空，避免缺少运行时导致启动报错；需要时取消注释并确保已安装对应运行时。
+  "mcp": {
+    // 分阶段超时（毫秒），也可在单个 server 上写数字或对象：
+    // "timeout": { "startup": 30000, "catalog": 15000, "execution": 60000 },
+    "servers": {
+      // 本地 MCP：command 为字符串数组；旧 enabled 已更名为 disabled；本地服务 pool 默认 false。
+      // "filesystem": {
+      //   "type": "local",
+      //   "command": ["npx", "-y", "@modelcontextprotocol/server-filesystem", "."],
+      //   "disabled": false,
+      //   "pool": false
+      // },
+      // 远程 MCP：远程服务 pool 默认 true（同配置跨目录共享一条连接）；需要连接隔离时显式 false。
+      // "remote-example": {
+      //   "type": "remote",
+      //   "url": "https://example.com/mcp",
+      //   "headers": { "Authorization": "Bearer <token>" },
+      //   "pool": true
+      // }
+    }
+  },
+
+  // 把本地资料库/其他仓库挂为具名只读上下文（V2 类型 Record<string, string | Git | Local>，
+  // 最简单稳妥用字符串路径；opencode 按需查阅，不会把整个目录全量塞进上下文）。
+  // 下面指向本机 AI开发 参考库的通用规范目录（绝对路径在本机有效；换机器请修改或删除本段）。
+  "references": {
+    "ai-best-practices": "C:/Users/Administrator/Desktop/项目基础包建设/AI开发/01-通用规范"
+  },
+
+  // 文件监听忽略，减少 target 等构建产物触发刷新
+  "watcher": {
+    "ignore": [
+      "**/target/**",
+      "**/build/**",
+      ".git/**"
+    ]
+  },
+
+  // 长会话自动压缩（V2 字段；旧 reserved / preserve_recent_tokens 会被自动映射）
+  "compaction": {
+    "auto": true,
+    // 后台提前生成摘要（V2.3.1+，默认 true）：避免下次发消息等待，但未用上的预压缩也耗 token，预算敏感可设 false
+    "background": true,
+    // 触发压缩前在上下文窗口下方预留的缓冲：百分比字符串（"20%"=用到 80% 时压缩）或 token 数；
+    // 不写时默认窗口的 15%（窗口 ≥32k 时至少 16000 tokens）
+    "buffer": "15%",
+    // 压缩时保留的近期对话 token 预算（旧键 preserve_recent_tokens）
+    "keep": {
+      "tokens": 15000
+    }
+  }
+
+  // ===== 其他常用顶层开关（按需取消注释；括号内为默认/取值）=====
+  // "snapshots": true,     // 快照机制，支撑 /undo、/redo 回滚文件；设 false 后 /undo 只移动会话边界、不恢复文件
+  // "automations": true,   // /automation 定时/Cron/MCP 事件自动化（V2.4+）；不用可设 false 全局关闭
+  // "update": "notify",    // 更新策略：disable | notify | auto（替代旧 autoupdate）
+  // "timezone": "Asia/Shanghai"
+}

@@ -1,0 +1,99 @@
+{
+  // =====================================================================
+  // VS Code Java / Spring Boot 工作区设置（复制到目标项目的 .vscode/settings.json）
+  // 已按本机 2026-12-25 探测结果预填 JDK：Amazon Corretto 21.0.12（与 JAVA_HOME 一致）。
+  // 换机/团队共享建议：机器相关绝对路径放到“用户设置”
+  //   Ctrl+Shift+P -> Preferences: Open User Settings (JSON)
+  // 工作区本文件只保留可提交的团队通用项。注意：VS Code 不会自动加载 .vscode/settings.local.json。
+  // =====================================================================
+
+  // ---------- JDK 与运行时（语言服务器本身需要 JDK 17+，统一用 21）----------
+  "java.jdt.ls.java.home": "C:/Program Files/Amazon Corretto/jdk21.0.12_9",
+  "java.configuration.runtimes": [
+    {
+      "name": "JavaSE-21",
+      "path": "C:/Program Files/Amazon Corretto/jdk21.0.12_9",
+      "default": true
+    }
+    // 旧模块若需 JDK 8/17 再追加。注意：C:/Program Files/Java/jre1.8.0_251 是 JRE（无 javac），不能用于编译：
+    // { "name": "JavaSE-17", "path": "C:/Program Files/Amazon Corretto/jdk17.x.x" }
+  ],
+  // Gradle 项目才需要；本机以 Maven 为主，先注释：
+  // "java.import.gradle.java.home": "C:/Program Files/Amazon Corretto/jdk21.0.12_9",
+
+  // ---------- Maven ----------
+  // 推荐项目自带 Maven Wrapper（mvnw.cmd），Java/Maven 扩展会优先使用，不依赖全局 mvn。
+  // 本机当前未安装独立 mvn（PATH 无），~/.m2 下只有 repository 与 wrapper，没有 settings.xml。
+  // 若安装独立 Maven，可把下行改为 mvn.cmd 完整路径（如 C:/tools/apache-maven-3.9/bin/mvn.cmd）；保留 "mvn" 则依赖 PATH。
+  // "maven.executable.path": "mvn",
+  "maven.terminal.useJavaHome": true,
+  "maven.view": "hierarchical",
+  // 配置好 Nexus 镜像/凭据的 ~/.m2/settings.xml 后再启用（该文件当前不存在）：
+  // "java.configuration.maven.userSettings": "${userHome}/.m2/settings.xml",
+
+  // ---------- 编码 / 换行 ----------
+  "files.encoding": "utf8",
+  // auto 跟随 .gitattributes 与现有文件，避免在纯 Windows 上强制 CRLF 造成整文件换行 diff；
+  // 若团队明确统一 Windows CRLF，可改为 "\r\n"。
+  "files.eol": "auto",
+  "[java]": {
+    "editor.tabSize": 4,
+    "editor.insertSpaces": true,
+    "editor.detectIndentation": false,
+    "editor.formatOnSave": true,
+    "editor.rulers": [120],
+    "editor.codeActionsOnSave": {
+      "source.organizeImports": "explicit"
+    }
+  },
+
+  // ---------- 格式化：VS Code Java 只接受 Eclipse 格式 XML（不识别 IDEA 的 XML）----------
+  // 本目录已随附两个 formatter（把整个 vscode 文件夹内容复制到项目 .vscode/ 即可）：
+  //   eclipse-java-formatter.xml          = 阿里 P3C，profile 名 P3C-CodeStyle（默认启用）
+  //   eclipse-java-formatter-spring.xml   = Spring，profile 名 Spring Boot Java Conventions
+  // 切换到 Spring：url 改为 .vscode/eclipse-java-formatter-spring.xml，profile 改为 "Spring Boot Java Conventions"。
+  "java.format.enabled": true,
+  "java.format.settings.url": ".vscode/eclipse-java-formatter.xml",
+  "java.format.settings.profile": "P3C-CodeStyle",
+
+  // ---------- 自动构建 / 空分析 / 类路径 ----------
+  "java.autobuild.enabled": true,
+  "java.configuration.updateBuildConfiguration": "automatic",
+  "java.compile.nullAnalysis.mode": "automatic",
+  "java.errors.incompleteClasspath.severity": "warning",
+  "java.maxConcurrentBuilds": 4,
+
+  // ---------- 测试（JUnit 5）----------
+  "java.test.defaultConfig": "local",
+  "java.test.config": [
+    {
+      "name": "local",
+      "workingDirectory": "${workspaceFolder}",
+      "vmArgs": "-Dfile.encoding=UTF-8 -Xmx1024m",
+      "env": {
+        "SPRING_PROFILES_ACTIVE": "local"
+      }
+    }
+  ],
+
+  // ---------- 搜索 / 文件监听排除（仅缩小搜索与监听范围，文件仍可见）----------
+  "search.exclude": {
+    "**/target": true,
+    "**/build": true,
+    "**/.gradle": true,
+    "**/node_modules": true
+  },
+  "files.watcherExclude": {
+    "**/target/**": true,
+    "**/build/**": true
+  }
+
+  // ---------- 终端 ----------
+  // 不覆盖 terminal.integrated.profiles.windows：VS Code 在 Windows 会自动选用 PowerShell
+  // （系统自带 Windows PowerShell 5.1；若另装 PowerShell 7 会自动优先），无需依赖 PowerShell 扩展。
+
+  // ---------- Spring / Copilot ----------
+  // 安装 vmware.vscode-boot-dev-pack 后使用其合理默认即可，这里不写随版本变化的不确定设置键。
+  // GitHub Copilot Chat 的语言与指令在 Copilot 自身设置页配置；新版 Copilot 会自动读取根 AGENTS.md，
+  // 兼容入口 .github/copilot-instructions.md 由 sync-ai-rules.ps1 生成。
+}

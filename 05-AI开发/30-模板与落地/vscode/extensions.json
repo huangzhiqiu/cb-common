@@ -1,0 +1,35 @@
+{
+  // 放到项目的 .vscode/extensions.json。
+  // 团队成员用 VS Code 打开项目时，会在扩展面板看到“推荐安装”。
+  // ID 以 2026-12 的 Marketplace 为准；Extension Pack for Java 已包含前 6 项核心扩展。
+  "recommendations": [
+    // —— Java 核心：Extension Pack for Java（一个包等于下列 6 个）——
+    "vscjava.vscode-java-pack",
+    "redhat.java",
+    "vscjava.vscode-java-debug",
+    "vscjava.vscode-java-test",
+    "vscjava.vscode-maven",
+    "vscjava.vscode-gradle",
+    "vscjava.vscode-java-dependency",
+
+    // —— Spring Boot ——
+    "vmware.vscode-boot-dev-pack",
+    "vmware.vscode-spring-boot",
+    "vscjava.vscode-spring-boot-dashboard",
+    "vscjava.vscode-spring-initializr",
+
+    // —— 质量与规范 ——
+    "shengchen.vscode-checkstyle",
+    "SonarSource.sonarlint-vscode",
+    "EditorConfig.EditorConfig",
+    "redhat.vscode-xml",
+
+    // —— AI 协作（按需保留；opencode 主要在终端使用，不依赖这些扩展）——
+    "GitHub.copilot",
+    "GitHub.copilot-chat"
+  ],
+  "unwantedRecommendations": [
+    // Lombok 支持已内置于 redhat.java，旧的独立 Lombok 扩展无需再装
+    "vscjava.vscode-lombok"
+  ]
+}

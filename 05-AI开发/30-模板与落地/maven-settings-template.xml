@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  =====================================================================
+  Maven 用户级 settings.xml 模板（国内加速 + cb-common 发布 Nexus 占位）
+  ---------------------------------------------------------------------
+  用法：
+    1. 复制为  C:\Users\Administrator\.m2\settings.xml
+       （本机 .m2 目录当前只有 repository\ 与 wrapper\，没有 settings.xml，不会覆盖现有配置）
+    2. 只想国内加速：本文件可直接使用（默认激活 jdk-21，阿里云镜像代理 central）。
+    3. 要发布 cb-common 到 Nexus：把所有 YOUR_NEXUS_* 与 https://nexus.example.com/...
+       替换为真实地址/凭据，并把 <activeProfile>nexus</activeProfile> 取消注释。
+    4. 密码不要明文长期保存：可用
+         mvn --encrypt-master-password <主密码>   生成 security-settings.xml 的 master
+         mvn --encrypt-password <Nexus密码>       生成可填入 <password> 的密文
+       本文件含凭据占位，切勿提交到 Git（已在参考库 .gitignore 忽略 *.m2 与 settings 备份的思路之外，
+       真正的 ~/.m2/settings.xml 位于用户目录，本就不在任何仓库内）。
+  =====================================================================
+-->
+<settings xmlns="http://maven.apache.org/SETTINGS/1.0.0"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.0.0 https://maven.apache.org/xsd/settings-1.0.0.xsd">
+
+  <!-- 本地仓库位置（保持默认即可；如 C 盘紧张可改到 D 盘，例如 D:/maven-repository） -->
+  <localRepository>${user.home}/.m2/repository</localRepository>
+
+  <profiles>
+    <!-- JDK 21 默认编译参数（项目 pom 中 maven-compiler-plugin 的 release 优先级更高） -->
+    <profile>
+      <id>jdk-21</id>
+      <activation>
+        <activeByDefault>true</activeByDefault>
+        <jdk>21</jdk>
+      </activation>
+      <properties>
+        <maven.compiler.release>21</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+      </properties>
+    </profile>
+
+    <!-- 团队 Nexus 仓库组（releases + snapshots）。地址为占位，填好后再在 activeProfiles 激活。 -->
+    <profile>
+      <id>nexus</id>
+      <repositories>
+        <repository>
+          <id>nexus-public</id>
+          <name>Nexus Public Group</name>
+          <url>https://nexus.example.com/repository/maven-public/</url>
+          <releases><enabled>true</enabled></releases>
+          <snapshots>
+            <enabled>true</enabled>
+            <updatePolicy>always</updatePolicy>
+          </snapshots>
+        </repository>
+      </repositories>
+      <pluginRepositories>
+        <pluginRepository>
+          <id>nexus-public</id>
+          <name>Nexus Public Group (plugins)</name>
+          <url>https://nexus.example.com/repository/maven-public/</url>
+          <releases><enabled>true</enabled></releases>
+          <snapshots><enabled>true</enabled></snapshots>
+        </pluginRepository>
+      </pluginRepositories>
+    </profile>
+  </profiles>
+
+  <activeProfiles>
+    <!-- 默认只激活 JDK21；Nexus 地址填好后，再加入：<activeProfile>nexus</activeProfile> -->
+    <activeProfile>jdk-21</activeProfile>
+  </activeProfiles>
+
+  <mirrors>
+    <!-- 阿里云代理 Maven 中央仓库（开箱即用） -->
+    <mirror>
+      <id>aliyun-public</id>
+      <name>Aliyun Public Mirror</name>
+      <url>https://maven.aliyun.com/repository/public</url>
+      <mirrorOf>central</mirrorOf>
+    </mirror>
+
+    <!--
+      若 Nexus 的 maven-public 组已经聚合 central 与阿里云，可改用 Nexus 作为统一镜像：
+      1) 填好下面地址；2) 注释掉上面的 aliyun-public；3) 取消本段注释。
+    <mirror>
+      <id>nexus-group</id>
+      <name>Nexus Group Mirror</name>
+      <url>https://nexus.example.com/repository/maven-public/</url>
+      <mirrorOf>*</mirrorOf>
+    </mirror>
+    -->
+  </mirrors>
+
+  <!-- 部署/拉取凭据：<id> 必须与项目 pom 的 distributionManagement.repository / snapshotRepository 的 id 一致 -->
+  <servers>
+    <server>
+      <id>nexus-releases</id>
+      <username>YOUR_NEXUS_USERNAME</username>
+      <password>YOUR_NEXUS_PASSWORD_OR_ENCRYPTED</password>
+    </server>
+    <server>
+      <id>nexus-snapshots</id>
+      <username>YOUR_NEXUS_USERNAME</username>
+      <password>YOUR_NEXUS_PASSWORD_OR_ENCRYPTED</password>
+    </server>
+  </servers>
+</settings>
