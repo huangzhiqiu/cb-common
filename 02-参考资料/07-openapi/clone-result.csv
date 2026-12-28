@@ -1,0 +1,6 @@
+"repo","name","status","seconds","sizeMB"
+"springdoc/springdoc-openapi-demos","springdoc-openapi-demos","EXISTS","0","0.5"
+"OAI/OpenAPI-Specification","OpenAPI-Specification","EXISTS","0","2.4"
+"springdoc/springdoc-openapi","springdoc-openapi","EXISTS","0","17.2"
+"stripe/openapi","openapi","OK","146.3","411.6"
+"APIs-guru/openapi-directory","openapi-directory","FAIL(128)","31.7",""

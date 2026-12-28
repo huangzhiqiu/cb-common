@@ -1,0 +1,30 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: openapi-demo
+  jackson:
+    # 时间统一 ISO-8601 字符串输出（Spring Boot 默认即关闭时间戳，这里显式声明）
+    date-format: yyyy-MM-dd'T'HH:mm:ss
+    time-zone: Asia/Shanghai
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+    enabled: true
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: method
+    doc-expansion: none
+    persist-authorization: true
+  packages-to-scan: com.cb.openapi.demo
+  group-configs:
+    - group: v1
+      display-name: 图书 API v1
+      paths-to-match: /api/v1/**
+
+logging:
+  level:
+    com.cb.openapi.demo: info

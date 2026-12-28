@@ -1,0 +1,492 @@
+openapi: 3.1.0
+info:
+  title: 图书管理服务 API（OpenAPI 手写契约示例）
+  version: v1
+  description: |
+    本文件是一份**契约先行**风格的完整 OpenAPI 3.1 示例，与 `demo-springboot`
+    运行时生成的文档描述同一组业务，可直接粘贴到 Swagger Editor：
+    https://editor.swagger.io/
+
+    演示内容：
+    - 统一响应包装 `R<T>` 与统一错误模型 `ApiError`
+    - 分页查询、条件过滤、CRUD、状态码
+    - Bearer JWT 鉴权与登录接口豁免
+    - `$ref` 复用、枚举、校验约束、真实示例
+  contact:
+    name: cb-common 学习包
+  license:
+    name: Apache-2.0
+    identifier: Apache-2.0
+
+servers:
+  - url: http://localhost:8081
+    description: 本地环境
+  - url: https://api.example.com
+    description: 示例生产环境
+
+tags:
+  - name: 认证
+    description: 获取访问令牌
+  - name: 图书管理
+    description: 图书的增删改查与分页
+
+security:
+  - bearerAuth: []
+
+paths:
+  /api/v1/auth/token:
+    post:
+      tags: [认证]
+      operationId: issueToken
+      summary: 获取模拟访问令牌
+      description: 演示用登录接口，返回固定 JWT 形态字符串；该接口不需要鉴权。
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginRequest"
+            examples:
+              normal:
+                summary: 演示账号
+                value:
+                  username: admin
+                  password: "123456"
+      responses:
+        "200":
+          description: 签发成功
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/R_Token"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+
+  /api/v1/books:
+    get:
+      tags: [图书管理]
+      operationId: pageBooks
+      summary: 分页查询图书
+      description: 按书名/作者关键字模糊搜索，页码从 1 开始。
+      parameters:
+        - $ref: "#/components/parameters/PageParam"
+        - $ref: "#/components/parameters/SizeParam"
+        - name: keyword
+          in: query
+          required: false
+          description: 书名或作者关键字
+          schema:
+            type: string
+            maxLength: 64
+          example: java
+      responses:
+        "200":
+          description: 查询成功
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/R_PageResult_Book"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+
+    post:
+      tags: [图书管理]
+      operationId: createBook
+      summary: 创建图书
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateBookRequest"
+            examples:
+              normal:
+                summary: 正常创建
+                value:
+                  title: 深入理解 Java 虚拟机
+                  author: 周志明
+                  price: 89.00
+                  status: ON_SHELF
+      responses:
+        "201":
+          description: 创建成功
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/R_Book"
+        "400":
+          $ref: "#/components/responses/ValidationFailed"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "409":
+          $ref: "#/components/responses/Conflict"
+
+  /api/v1/books/{id}:
+    parameters:
+      - $ref: "#/components/parameters/BookIdParam"
+
+    get:
+      tags: [图书管理]
+      operationId: getBookById
+      summary: 根据 ID 查询图书
+      responses:
+        "200":
+          description: 查询成功
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/R_Book"
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+    put:
+      tags: [图书管理]
+      operationId: updateBook
+      summary: 全量更新图书
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateBookRequest"
+      responses:
+        "200":
+          description: 更新成功
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/R_Book"
+        "400":
+          $ref: "#/components/responses/ValidationFailed"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+
+    delete:
+      tags: [图书管理]
+      operationId: deleteBook
+      summary: 删除图书
+      description: 幂等删除；重复删除不存在的资源返回 404。
+      responses:
+        "204":
+          description: 删除成功，无响应体
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: 输入登录接口获取的 token，格式 `Bearer <token>`。
+
+  parameters:
+    BookIdParam:
+      name: id
+      in: path
+      required: true
+      description: 图书 ID
+      schema:
+        type: integer
+        format: int64
+        minimum: 1
+      example: 1
+    PageParam:
+      name: page
+      in: query
+      required: false
+      description: 页码，从 1 开始
+      schema:
+        type: integer
+        format: int32
+        minimum: 1
+        default: 1
+      example: 1
+    SizeParam:
+      name: size
+      in: query
+      required: false
+      description: 每页条数，最大 100
+      schema:
+        type: integer
+        format: int32
+        minimum: 1
+        maximum: 100
+        default: 20
+      example: 20
+
+  responses:
+    BadRequest:
+      description: 请求参数错误
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ApiError"
+          examples:
+            badQuery:
+              value:
+                status: 400
+                code: BAD_REQUEST
+                message: page 必须大于等于 1
+                details: []
+                path: /api/v1/books
+                timestamp: "2026-12-28T13:00:00"
+    ValidationFailed:
+      description: 参数校验失败
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ApiError"
+          examples:
+            invalidBody:
+              value:
+                status: 400
+                code: VALIDATION_FAILED
+                message: 参数校验失败
+                details:
+                  - field: title
+                    message: 书名不能为空
+                  - field: price
+                    message: 价格必须大于 0
+                path: /api/v1/books
+                timestamp: "2026-12-28T13:00:00"
+    Unauthorized:
+      description: 未认证或 token 失效
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ApiError"
+          example:
+            status: 401
+            code: UNAUTHORIZED
+            message: 未登录或登录已过期
+            details: []
+            path: /api/v1/books
+            timestamp: "2026-12-28T13:00:00"
+    NotFound:
+      description: 资源不存在
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ApiError"
+          example:
+            status: 404
+            code: BOOK_NOT_FOUND
+            message: 图书不存在：id=99
+            details: []
+            path: /api/v1/books/99
+            timestamp: "2026-12-28T13:00:00"
+    Conflict:
+      description: 资源状态冲突
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ApiError"
+          example:
+            status: 409
+            code: BOOK_TITLE_DUPLICATED
+            message: 同名图书已存在
+            details: []
+            path: /api/v1/books
+            timestamp: "2026-12-28T13:00:00"
+
+  schemas:
+    LoginRequest:
+      type: object
+      required: [username, password]
+      properties:
+        username:
+          type: string
+          minLength: 1
+          maxLength: 64
+          example: admin
+        password:
+          type: string
+          format: password
+          minLength: 6
+          example: "123456"
+
+    TokenResponse:
+      type: object
+      properties:
+        token:
+          type: string
+          description: 访问令牌
+          example: demo-token-abc123
+        tokenType:
+          type: string
+          example: Bearer
+        expiresIn:
+          type: integer
+          format: int64
+          description: 过期时间（秒）
+          example: 7200
+
+    Book:
+      type: object
+      required: [id, title, author, price, status]
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: 图书 ID
+          example: 1
+        title:
+          type: string
+          maxLength: 128
+          description: 书名
+          example: 深入理解 Java 虚拟机
+        author:
+          type: string
+          maxLength: 64
+          description: 作者
+          example: 周志明
+        price:
+          type: number
+          format: double
+          minimum: 0
+          exclusiveMinimum: 0
+          description: 价格（元）
+          example: 89.00
+        status:
+          $ref: "#/components/schemas/BookStatus"
+        createdAt:
+          type: string
+          format: date-time
+          description: 创建时间（ISO-8601）
+          example: "2026-12-28T13:00:00"
+
+    BookStatus:
+      type: string
+      description: 上架状态
+      enum: [ON_SHELF, OFF_SHELF]
+      default: ON_SHELF
+
+    CreateBookRequest:
+      type: object
+      required: [title, author, price]
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 128
+          example: 深入理解 Java 虚拟机
+        author:
+          type: string
+          minLength: 1
+          maxLength: 64
+          example: 周志明
+        price:
+          type: number
+          format: double
+          exclusiveMinimum: 0
+          example: 89.00
+        status:
+          $ref: "#/components/schemas/BookStatus"
+
+    UpdateBookRequest:
+      type: object
+      required: [title, author, price, status]
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 128
+        author:
+          type: string
+          minLength: 1
+          maxLength: 64
+        price:
+          type: number
+          format: double
+          exclusiveMinimum: 0
+        status:
+          $ref: "#/components/schemas/BookStatus"
+
+    PageResult_Book:
+      type: object
+      properties:
+        records:
+          type: array
+          items:
+            $ref: "#/components/schemas/Book"
+        total:
+          type: integer
+          format: int64
+          example: 1
+        page:
+          type: integer
+          example: 1
+        size:
+          type: integer
+          example: 20
+
+    ApiError:
+      type: object
+      required: [status, code, message, timestamp]
+      properties:
+        status:
+          type: integer
+          description: HTTP 状态码
+          example: 400
+        code:
+          type: string
+          description: 稳定的机器可读错误码
+          example: VALIDATION_FAILED
+        message:
+          type: string
+          description: 面向人的错误说明
+          example: 参数校验失败
+        details:
+          type: array
+          description: 字段级错误明细
+          items:
+            type: object
+            properties:
+              field:
+                type: string
+                example: title
+              message:
+                type: string
+                example: 书名不能为空
+        path:
+          type: string
+          description: 请求路径
+          example: /api/v1/books
+        timestamp:
+          type: string
+          format: date-time
+
+    R_Book:
+      type: object
+      properties:
+        code: { type: integer, example: 0 }
+        message: { type: string, example: success }
+        data:
+          $ref: "#/components/schemas/Book"
+        traceId: { type: string, example: a1b2c3d4 }
+
+    R_PageResult_Book:
+      type: object
+      properties:
+        code: { type: integer, example: 0 }
+        message: { type: string, example: success }
+        data:
+          $ref: "#/components/schemas/PageResult_Book"
+        traceId: { type: string, example: a1b2c3d4 }
+
+    R_Token:
+      type: object
+      properties:
+        code: { type: integer, example: 0 }
+        message: { type: string, example: success }
+        data:
+          $ref: "#/components/schemas/TokenResponse"
+        traceId: { type: string, example: a1b2c3d4 }
