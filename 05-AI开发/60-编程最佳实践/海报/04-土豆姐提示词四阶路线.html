@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>土豆姐的 7 条提示词 · 从对齐目标到规则瘦身</title>
+<style>
+  :root{
+    --ink:#111827; --sub:#6b7280; --line:#e5e7eb;
+    --blue-main:#2563eb;  --blue-soft:#eef4ff;  --blue-border:#93c5fd; --blue-text:#1d4ed8;
+    --green-main:#16a34a; --green-soft:#f0fdf4; --green-border:#86efac; --green-text:#15803d;
+    --orange-main:#ea7a1e;--orange-soft:#fff7ed;--orange-border:#fdba74;--orange-text:#c2570a;
+    --purple-main:#7c3aed;--purple-soft:#f5f3ff;--purple-border:#c4b5fd;--purple-text:#6d28d9;
+    --red-main:#dc2626;   --red-soft:#fef2f2;   --red-border:#fca5a5;   --red-text:#b91c1c;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{background:#eef1f6;font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Source Han Sans SC",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;}
+  .toolbar{position:fixed;right:18px;top:18px;z-index:99;display:flex;gap:8px;}
+  .toolbar button{border:1px solid #d1d5db;background:#fff;color:#374151;border-radius:8px;padding:7px 14px;font-size:13px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.08);}
+  .canvas{width:1200px;max-width:96vw;margin:28px auto;background:#fff;border-radius:22px;padding:46px 50px 38px;box-shadow:0 10px 40px rgba(17,24,39,.08);}
+  .doc-title{text-align:center;font-size:36px;font-weight:800;letter-spacing:1px;margin:0;}
+  .doc-sub{text-align:center;color:var(--sub);font-size:16px;margin:14px 0 26px;line-height:1.6;}
+  .people{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:22px;}
+  .people.single{grid-template-columns:1fr;}
+  .person{border:2px solid var(--c-border);background:var(--c-soft);border-radius:16px;padding:20px 24px;}
+  .person h3{margin:0 0 10px;font-size:22px;color:var(--c-text);font-weight:800;}
+  .person .role{color:#374151;font-size:14.5px;line-height:1.55;margin:4px 0;}
+  .person .repo{color:#4b5563;font-size:14px;line-height:1.55;margin:4px 0;word-break:break-all;}
+  .person .core{color:var(--c-text);font-size:14.5px;font-weight:700;line-height:1.55;margin-top:10px;}
+
+  .prompts-title{font-size:22px;font-weight:800;margin:28px 0 4px;}
+  .prompts-hint{font-size:12.8px;color:var(--sub);margin:0 0 14px;line-height:1.6;}
+  .prompt-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;}
+  .p-item{display:flex;gap:13px;border:1.5px solid var(--c-border);background:var(--c-soft);border-radius:14px;padding:13px 15px;}
+  .p-item:last-child{grid-column:1/-1;}
+  .p-no{flex:0 0 34px;height:34px;border-radius:50%;background:var(--c-main);color:#fff;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;}
+  .p-body{min-width:0;}
+  .p-name{font-size:15px;font-weight:800;color:var(--c-text);line-height:1.35;}
+  .p-copy{font-size:13px;color:#374151;line-height:1.6;margin-top:5px;}
+  .p-en{font-size:11.5px;color:#6b7280;line-height:1.55;margin-top:5px;word-break:break-word;}
+  .p-extra{margin-top:12px;border:1.5px dashed var(--purple-main);background:var(--purple-soft);border-radius:13px;padding:12px 15px;font-size:13px;color:#4b5563;line-height:1.65;}
+  .p-extra b{color:var(--purple-text);}
+
+  .timeline{position:relative;display:grid;grid-template-columns:repeat(var(--cols,4),1fr);margin:26px 0 6px;}
+  .timeline::before{content:"";position:absolute;top:9px;left:12.5%;right:12.5%;height:2px;background:#d1d5db;}
+  .tl-cell{position:relative;display:flex;flex-direction:column;align-items:center;}
+  .dot{width:18px;height:18px;border-radius:50%;background:var(--c-main);border:3px solid #fff;box-shadow:0 0 0 2px var(--c-border);z-index:1;}
+  .arrow{width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-top:10px solid var(--c-main);margin-top:3px;}
+  .stages{display:grid;grid-template-columns:repeat(var(--cols,4),1fr);gap:16px;margin-top:14px;align-items:stretch;}
+  .stage{border:2px solid var(--c-border);background:var(--c-soft);border-radius:18px;padding:16px 15px 14px;display:flex;flex-direction:column;}
+  .stage-head{text-align:center;}
+  .stage-title{font-size:18.5px;font-weight:800;color:var(--c-text);line-height:1.35;}
+  .stage-sub{font-size:12.5px;color:var(--sub);margin-top:6px;line-height:1.5;}
+  .cards{display:flex;flex-direction:column;gap:11px;margin-top:14px;flex:1;}
+  .card{background:#fff;border:1.5px solid var(--c-border);border-radius:13px;padding:11px 13px;}
+  .card .name{color:var(--c-text);font-size:14.5px;font-weight:800;line-height:1.35;}
+  .card .desc{color:#4b5563;font-size:12.8px;line-height:1.58;margin-top:5px;}
+  .stage-footer{margin-top:13px;}
+  .note-text{text-align:center;color:#4b5563;font-size:12.8px;line-height:1.6;}
+  .dashed{border:1.5px dashed var(--c-main);border-radius:13px;background:rgba(255,255,255,.7);padding:12px 13px;text-align:center;}
+  .dashed-title{color:var(--c-text);font-weight:800;font-size:13.5px;margin-bottom:7px;}
+  .dashed-line{color:#4b5563;font-size:12.5px;line-height:1.6;margin:3px 0;}
+  .ideas-title{font-size:22px;font-weight:800;margin:30px 0 15px;}
+  .ideas{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;}
+  .idea{border:2px solid var(--c-border);background:var(--c-soft);border-radius:15px;padding:16px 17px;}
+  .idea h4{margin:0 0 8px;font-size:15.5px;color:var(--c-text);font-weight:800;}
+  .idea p{margin:0;color:#4b5563;font-size:13px;line-height:1.62;}
+  .focus{margin-top:24px;border:2px solid var(--red-border);background:var(--red-soft);border-radius:15px;padding:17px 22px;}
+  .focus .f-label{color:var(--red-text);font-size:13px;font-weight:800;}
+  .focus .f-title{font-size:18px;font-weight:800;margin:7px 0 6px;}
+  .focus .f-desc{color:#4b5563;font-size:13.5px;line-height:1.65;}
+  .summary{text-align:center;font-size:21px;font-weight:800;margin:26px 0 8px;line-height:1.5;}
+  .footer{text-align:center;color:#9ca3af;font-size:11.5px;line-height:1.7;margin-top:14px;}
+  @media (max-width:900px){.stages{grid-template-columns:1fr;}.timeline{display:none;}}
+  @media print{body{background:#fff;}.toolbar{display:none;}.canvas{width:100%;max-width:none;box-shadow:none;margin:0;border-radius:0;}}
+</style>
+</head>
+<body>
+<div class="toolbar"><button onclick="window.print()">打印 / 另存 PDF</button></div>
+<div class="canvas" id="canvas"></div>
+<script>
+const DATA = {
+  title: "土豆姐的 7 条顶级提示词：从复述目标到规则瘦身",
+  subtitle: "鱼皮拆解 Lauren Tan（@poteto）的 AI 协作方法。前 7 条是可直接复制的对话/实证/选型句式，第 8 条“规则大扫除”在长文中作为进阶展开；视频无公开字幕，条目以 B 站专栏文字稿与同名图文交叉整理，非逐字转录。",
+  footer: "整理自 B 站视频 BV1jnCJzkEvD《全网疯传！土豆姐的 7 条顶级 AI 提示词，就这？》（UP：程序员鱼皮，2026-12-10，7 分 15 秒）。匿名接口未取得官方字幕；内容依据 UP 主同名原创图文《浏览破千万！全网刷屏的「土豆姐」提示词，核心居然这么简单？》（人人都是产品经理，2026-12-09）与 B 站专栏文字稿（2026-12-14）交叉整理，英文原句为作者公开帖或鱼皮图文引用，具体口播顺序与措辞以原片为准。标题称“7 条”，社区文字稿实际展开为 8 条（第 8 条为规则审计/大扫除），鱼皮长文进一步按 4 阶组织，本图采用后者。“土豆姐”即 Lauren Tan（@poteto），鱼皮图文称其为前 Meta React Compiler 核心作者、现于 SpaceX 旗下 AI 团队负责 Grok Bot；粉丝量、浏览量、PR 数、性能降幅与 Token/提速等均为图文或作者自述，非独立受控实验。整理日期 2026-12-28。",
+
+  people: [
+    {
+      theme: "blue",
+      name: "土豆姐 Lauren Tan（@poteto）",
+      role: "前 Meta React Compiler 核心作者；鱼皮图文称其现于 SpaceX 旗下 AI 团队负责 Grok Bot。开源 pstack 技能集（/reframe、/sharpen、/bro、/interview 等）。",
+      repo: "主线：对齐目标 → 大胆要求 → 实证验收 → 规则瘦身；提示词的尽头是可执行的验收与约束，而不是更长的文档。",
+      core: "核心：别手把手教 AI 怎么做，把目标、验收标准和会变红的检查讲清楚；口头“搞定”不算数，要它跑起来拿证据。"
+    }
+  ],
+
+  promptsTitle: "视频标题里的 7 条提示词（按 B 站专栏文字稿）",
+  promptsHint: "前 3 条解决“理解不一致”，第 4 条解决“说不出想要什么”，第 5–7 条解决“说完成了却没证据、方案无法选择”。视频需登录字幕，以下为社区文字稿口径；不同二手整理（播客/微博等）条目与措辞略有差异，精确表述以原片为准。",
+  prompts: [
+    { theme: "blue", name: "① 复述目标", copy: "用你自己的话复述一遍：你觉得我的目标是什么、我正在解决什么问题。", en: "restate in your own words what you think my goals are and what the problem i'm trying to solve is" },
+    { theme: "blue", name: "② 反向采访，每次只问一个", copy: "为了对齐颗粒度，请围绕我怎么做决策、从哪获取信息、怎么验收结果、什么时候该向我求助来提问；每次只问一个问题。", en: "ask me about decisions, information sources, acceptance and when to ask for help — one question at a time" },
+    { theme: "blue", name: "③ 别用黑话，说人话", copy: "讲得更简单、更简洁，就像人和人聊天那样；多窗口切换时让它给“能拍板”的执行摘要。", en: "stop using jargon; simple and concise, like one human talking to another（/bro）" },
+    { theme: "green", name: "④ 缺术语，先教我行话", copy: "我表达不出想法，是因为缺乏描述它的词汇；先教我该领域的专业术语，再用这些词帮我重写需求。", en: "i lack the vocabulary to describe what i want（/reframe）" },
+    { theme: "orange", name: "⑤ 讲实证", copy: "讲实证，用实证证明；在指令里撒一点 empirical，要求用实际运行结果说话。", en: "sprinkle empirical(ly) into prompts / prove empirically" },
+    { theme: "orange", name: "⑥ 跑起来，给实际数据", copy: "口头汇报不算数，必须实际运行，并给出操作录屏、截图、性能对比等真实数据。", en: "run it for real — recordings, screenshots, before/after performance data" },
+    { theme: "orange", name: "⑦ 并行做几个原型让我挑", copy: "拿不准方案时，在不破坏当前进展的前提下同时做出几个原型，用录屏等形式让我批量挑选。", en: "make a few options as prototypes and take videos/screenshots for me to choose" }
+  ],
+  promptExtra: {
+    title: "第 8 条（进阶加餐）：规则大扫除",
+    text: "全面盘点仓库里写给 AI 的非结构化文字（AGENTS.md、Skills、Cursor 规则、结构/需求文档），能换成可执行代码、类型、Lint、测试的全部转换，再用盲测把效果甚微的文字删掉。鱼皮长文把它单独作为“第 4 阶”，是否计入视频“7 条”以原片为准。"
+  },
+
+  stagesTitle: "把 7 条串成一条 4 步主线（展开：英文原句、技能与案例）",
+  stages: [
+    {
+      theme: "blue",
+      title: "① 先对齐：复述 + 反问 + 说人话",
+      subtitle: "对应第 1–3 条：确认目标、颗粒度与表达",
+      cards: [
+        { name: "复述目标 restate", desc: "让 AI 用自己的话讲：我认为你的目标是什么、正在解决什么问题。零散想法可先语音倒给它，再让它复述，立刻暴露遗漏的前提。" },
+        { name: "反向采访 interview", desc: "围绕怎么做决策、信息从哪来、怎么验收、何时该求助来提问，每次只问一个；把你没说出口的经验一轮轮问出来。" },
+        { name: "说人话 /bro", desc: "去掉黑话、逻辑讲顺，像人和人聊天一样简单简洁；多窗口切换时让它给执行摘要，只保留你能拍板所需的上下文。" }
+      ],
+      footer: {
+        type: "dashed",
+        title: "先确认，再动手",
+        lines: ["目标与前提没对齐，写得越快返工越多", "可对应 pstack 的 interrogate / figure-it-out 等流程技能"]
+      }
+    },
+    {
+      theme: "green",
+      title: "② 提更高要求：学词、大胆、做深",
+      subtitle: "对应第 4 条，并补充大胆目标与聚焦做深",
+      cards: [
+        { name: "缺词汇先学词 /reframe", desc: "“我缺乏描述想法的词汇”，让它先给 8–12 个按影响排序的领域术语、白话解释并与相近概念区分，再用新词重写需求。" },
+        { name: "目标大胆一点 delusional", desc: "让提示词“有点痴人说梦”：快 100 倍、删一半代码且不破坏功能、把每个修过的 bug 转成属性测试；敢要 120 分才可能逼出 99 分。" },
+        { name: "给目标而非步骤 /sharpen", desc: "别把做菜流程一步步喂给它，说清最终要的“苹果派”；/sharpen 把任务往深挖而不是摊大范围，一次聚焦一个核心模块。" }
+      ],
+      footer: { type: "text", text: "给 Goal 与验收标准，把过程规划交给它；但不要一次塞十个项目，上下文有限会顾头不顾尾。" }
+    },
+    {
+      theme: "orange",
+      title: "③ 要实证：跑起来、给数据、能对比",
+      subtitle: "对应第 5–7 条：证据、数据与多原型",
+      cards: [
+        { name: "撒一点 empirical", desc: "在提示词里加入 empirical(ly)，要求用实际运行结果证明方案有效，而不是理论推断或一句“应该修好了”。" },
+        { name: "录屏截图 + 性能基线", desc: "功能改动给操作录屏、截图、日志与前后性能对比；优化前先测基线，用同口径数据确认收益（如冷启动、打字延迟、p90）。" },
+        { name: "并行原型批量挑", desc: "拿不准时，在不破坏当前进展的前提下同时做几个原型，用可交互 demo 或录屏让你批量选择；关键流程可做状态机与形式化验证。" }
+      ],
+      footer: {
+        type: "dashed",
+        title: "证据三件套",
+        lines: ["可复现的运行路径与操作录屏", "前后截图、日志、性能对比数据", "可比较的基线与多个候选方案"]
+      }
+    },
+    {
+      theme: "purple",
+      title: "④ 砍规则：能变硬的别靠文字",
+      subtitle: "对应第 8 条：规则审计、可执行化与消融",
+      cards: [
+        { name: "审计 + 三分类", desc: "盘点 AGENTS.md、Skills、Cursor 规则、架构/需求文档：能执行的转成代码、类型、Lint、测试；仅信息类精简；无判断价值的删除。" },
+        { name: "硬约束进 CI，剩余做消融", desc: "可自动检查的落到 lint/CI/测试；剩下规则分组盲测打分（如中位数分差不足就淘汰），用实证证明哪些真值得占用上下文。" },
+        { name: "纠错走倒金字塔", desc: "架构/数据结构根除 ＞ 类型·Lint·测试·CI ＞ 实证验证 ＞ 纯文字规则 ＞ 人工评审；先裸跑观察失败模式，再决定补什么。" }
+      ],
+      footer: {
+        type: "dashed",
+        title: "start with nothing",
+        lines: ["别急着装插件、堆 AGENTS.md，先看 AI 反复在哪翻车", "同一类错误出现多次，优先变成会变红的检查"]
+      }
+    }
+  ],
+
+  ideasTitle: "四条底层原则",
+  ideas: [
+    { theme: "blue", title: "对齐优先于技巧", desc: "复述与反向采访解决“理解不一致”，比收藏更长的提示词更基础，也最容易被忽略。" },
+    { theme: "green", title: "目标与验收替代步骤", desc: "大胆目标、清晰验收、聚焦深度，把“具体怎么做到”交给 Agent，而不是用旧经验把它限制住。" },
+    { theme: "orange", title: "证据取代口头保证", desc: "可复现运行、录屏、基线数据和多原型，让“完成”可核对、可比较，而不是凭 AI 的自述。" },
+    { theme: "purple", title: "约束变硬、文档做减法", desc: "能被程序拦住的错误不写在自然语言里；文字规则靠评测留存，避免新旧规则互相打架占用上下文。" }
+  ],
+
+  focus: {
+    label: "今天就能用的最小闭环",
+    title: "下一个真实任务：复述目标 → 每次只问一个问题 → 要录屏/数据",
+    desc: "不必一次学全。先把这三步在一个真实小任务上跑顺；当同一类错误反复出现，再把它沉淀成类型、测试、Lint 或 CI，而不是继续往 AGENTS.md 里加字。"
+  },
+
+  summary: "把目标说清、把证据要到、把约束变硬——提示词的尽头不是更长的规则文档，而是可执行的验收。"
+};
+
+const COLOR = {
+  blue:  ["var(--blue-main)","var(--blue-soft)","var(--blue-border)","var(--blue-text)"],
+  green: ["var(--green-main)","var(--green-soft)","var(--green-border)","var(--green-text)"],
+  orange:["var(--orange-main)","var(--orange-soft)","var(--orange-border)","var(--orange-text)"],
+  purple:["var(--purple-main)","var(--purple-soft)","var(--purple-border)","var(--purple-text)"],
+  red:   ["var(--red-main)","var(--red-soft)","var(--red-border)","var(--red-text)"]
+};
+function cssVars(theme){const c=COLOR[theme]||COLOR.blue;return `--c-main:${c[0]};--c-soft:${c[1]};--c-border:${c[2]};--c-text:${c[3]};`;}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+function render(){
+  const d=DATA, cols=d.stages.length; let h="";
+  h+=`<h1 class="doc-title">${esc(d.title)}</h1>`;
+  if(d.subtitle)h+=`<div class="doc-sub">${esc(d.subtitle)}</div>`;
+  if(d.people&&d.people.length){
+    h+=`<div class="people ${d.people.length===1?"single":""}">`+d.people.map(p=>`
+      <div class="person" style="${cssVars(p.theme)}">
+        <h3>${esc(p.name)}</h3>
+        ${p.role?`<div class="role">${esc(p.role)}</div>`:""}
+        ${p.repo?`<div class="repo">${esc(p.repo)}</div>`:""}
+        ${p.core?`<div class="core">${esc(p.core)}</div>`:""}
+      </div>`).join("")+`</div>`;
+  }
+  if(d.prompts&&d.prompts.length){
+    h+=`<div class="prompts-title">${esc(d.promptsTitle||"7 条提示词")}</div>`;
+    if(d.promptsHint)h+=`<div class="prompts-hint">${esc(d.promptsHint)}</div>`;
+    h+=`<div class="prompt-grid">`+d.prompts.map((p,i)=>`
+      <div class="p-item" style="${cssVars(p.theme)}">
+        <div class="p-no">${i+1}</div>
+        <div class="p-body">
+          <div class="p-name">${esc(p.name)}</div>
+          <div class="p-copy">${esc(p.copy)}</div>
+          ${p.en?`<div class="p-en">${esc(p.en)}</div>`:""}
+        </div>
+      </div>`).join("")+`</div>`;
+    if(d.promptExtra){h+=`<div class="p-extra"><b>${esc(d.promptExtra.title)}</b> ${esc(d.promptExtra.text)}</div>`;}
+  }
+  if(d.stages&&d.stages.length){
+    if(d.stagesTitle)h+=`<div class="ideas-title">${esc(d.stagesTitle)}</div>`;
+    h+=`<div class="timeline" style="--cols:${cols}">`+d.stages.map(s=>`<div class="tl-cell" style="${cssVars(s.theme)}"><div class="dot"></div><div class="arrow"></div></div>`).join("")+`</div>`;
+    h+=`<div class="stages" style="--cols:${cols}">`+d.stages.map(s=>{
+      const cards=(s.cards||[]).map(c=>`<div class="card"><div class="name">${esc(c.name)}</div>${c.desc?`<div class="desc">${esc(c.desc)}</div>`:""}</div>`).join("");
+      let footer="";
+      if(s.footer){
+        if(s.footer.type==="dashed"){footer=`<div class="stage-footer"><div class="dashed" style="${cssVars(s.theme)}">${s.footer.title?`<div class="dashed-title">${esc(s.footer.title)}</div>`:""}${(s.footer.lines||[]).map(l=>`<div class="dashed-line">${esc(l)}</div>`).join("")}</div></div>`;}
+        else{footer=`<div class="stage-footer"><div class="note-text">${esc(s.footer.text||"")}</div></div>`;}
+      }
+      return `<section class="stage" style="${cssVars(s.theme)}"><div class="stage-head"><div class="stage-title">${esc(s.title)}</div>${s.subtitle?`<div class="stage-sub">${esc(s.subtitle)}</div>`:""}</div><div class="cards">${cards}</div>${footer}</section>`;
+    }).join("")+`</div>`;
+  }
+  if(d.ideas&&d.ideas.length){
+    h+=`<div class="ideas-title">${esc(d.ideasTitle||"核心思想")}</div><div class="ideas">`+d.ideas.map(i=>`<div class="idea" style="${cssVars(i.theme)}"><h4>${esc(i.title)}</h4><p>${esc(i.desc)}</p></div>`).join("")+`</div>`;
+  }
+  if(d.focus){h+=`<div class="focus">${d.focus.label?`<div class="f-label">${esc(d.focus.label)}</div>`:""}${d.focus.title?`<div class="f-title">${esc(d.focus.title)}</div>`:""}${d.focus.desc?`<div class="f-desc">${esc(d.focus.desc)}</div>`:""}</div>`;}
+  if(d.summary)h+=`<div class="summary">${esc(d.summary)}</div>`;
+  if(d.footer)h+=`<div class="footer">${esc(d.footer)}</div>`;
+  document.getElementById("canvas").innerHTML=h;
+}
+render();
+</script>
+</body>
+</html>

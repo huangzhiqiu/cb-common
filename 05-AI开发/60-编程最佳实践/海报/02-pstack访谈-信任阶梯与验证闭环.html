@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>从人肉代理到黑灯工厂 · pstack 访谈</title>
+<style>
+  :root{
+    --ink:#111827; --sub:#6b7280; --line:#e5e7eb;
+    --blue-main:#2563eb;  --blue-soft:#eef4ff;  --blue-border:#93c5fd; --blue-text:#1d4ed8;
+    --green-main:#16a34a; --green-soft:#f0fdf4; --green-border:#86efac; --green-text:#15803d;
+    --orange-main:#ea7a1e;--orange-soft:#fff7ed;--orange-border:#fdba74;--orange-text:#c2570a;
+    --purple-main:#7c3aed;--purple-soft:#f5f3ff;--purple-border:#c4b5fd;--purple-text:#6d28d9;
+    --red-main:#dc2626;   --red-soft:#fef2f2;   --red-border:#fca5a5;   --red-text:#b91c1c;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{background:#eef1f6;font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Source Han Sans SC",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;}
+  .toolbar{position:fixed;right:18px;top:18px;z-index:99;display:flex;gap:8px;}
+  .toolbar button{border:1px solid #d1d5db;background:#fff;color:#374151;border-radius:8px;padding:7px 14px;font-size:13px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.08);}
+  .canvas{width:1200px;max-width:96vw;margin:28px auto;background:#fff;border-radius:22px;padding:46px 50px 38px;box-shadow:0 10px 40px rgba(17,24,39,.08);}
+  .doc-title{text-align:center;font-size:38px;font-weight:800;letter-spacing:1px;margin:0;}
+  .doc-sub{text-align:center;color:var(--sub);font-size:16.5px;margin:14px 0 30px;line-height:1.6;}
+  .people{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:22px;}
+  .person{border:2px solid var(--c-border);background:var(--c-soft);border-radius:16px;padding:20px 24px;}
+  .person h3{margin:0 0 10px;font-size:23px;color:var(--c-text);font-weight:800;}
+  .person .role{color:#374151;font-size:14.5px;line-height:1.55;margin:4px 0;}
+  .person .repo{color:#4b5563;font-size:14px;line-height:1.55;margin:4px 0;word-break:break-all;}
+  .person .core{color:var(--c-text);font-size:14.5px;font-weight:700;line-height:1.55;margin-top:10px;}
+  .timeline{position:relative;display:grid;grid-template-columns:repeat(var(--cols,3),1fr);margin:26px 0 6px;}
+  .timeline::before{content:"";position:absolute;top:9px;left:16.666%;right:16.666%;height:2px;background:#d1d5db;}
+  .tl-cell{position:relative;display:flex;flex-direction:column;align-items:center;}
+  .dot{width:18px;height:18px;border-radius:50%;background:var(--c-main);border:3px solid #fff;box-shadow:0 0 0 2px var(--c-border);z-index:1;}
+  .arrow{width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-top:10px solid var(--c-main);margin-top:3px;}
+  .stages{display:grid;grid-template-columns:repeat(var(--cols,3),1fr);gap:20px;margin-top:14px;align-items:stretch;}
+  .stage{border:2px solid var(--c-border);background:var(--c-soft);border-radius:18px;padding:18px 18px 16px;display:flex;flex-direction:column;}
+  .stage-head{text-align:center;}
+  .stage-title{font-size:21px;font-weight:800;color:var(--c-text);}
+  .stage-sub{font-size:13px;color:var(--sub);margin-top:5px;}
+  .cards{display:flex;flex-direction:column;gap:12px;margin-top:16px;flex:1;}
+  .card{background:#fff;border:1.5px solid var(--c-border);border-radius:13px;padding:12px 15px;}
+  .card .name{color:var(--c-text);font-size:15.5px;font-weight:800;line-height:1.35;}
+  .card .desc{color:#4b5563;font-size:13.5px;line-height:1.55;margin-top:5px;}
+  .stage-footer{margin-top:14px;}
+  .note-text{text-align:center;color:#4b5563;font-size:13px;line-height:1.6;}
+  .dashed{border:1.5px dashed var(--c-main);border-radius:13px;background:rgba(255,255,255,.65);padding:13px 15px;text-align:center;}
+  .dashed-title{color:var(--c-text);font-weight:800;font-size:14px;margin-bottom:7px;}
+  .dashed-line{color:#4b5563;font-size:13px;line-height:1.65;}
+  .ideas-title{font-size:23px;font-weight:800;margin:34px 0 16px;}
+  .ideas{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:18px;}
+  .idea{border:2px solid var(--c-border);background:var(--c-soft);border-radius:15px;padding:17px 18px;}
+  .idea h4{margin:0 0 9px;font-size:16.5px;color:var(--c-text);font-weight:800;}
+  .idea p{margin:0;color:#4b5563;font-size:13.5px;line-height:1.65;}
+  .focus{margin-top:26px;border:2px solid var(--red-border);background:var(--red-soft);border-radius:15px;padding:18px 22px;}
+  .focus .f-label{color:var(--red-text);font-size:13px;font-weight:800;}
+  .focus .f-title{font-size:19px;font-weight:800;margin:7px 0 6px;}
+  .focus .f-desc{color:#4b5563;font-size:13.5px;line-height:1.65;}
+  .summary{text-align:center;font-size:22px;font-weight:800;margin:28px 0 10px;line-height:1.5;}
+  .footer{text-align:center;color:#9ca3af;font-size:12px;line-height:1.7;margin-top:14px;}
+  @media (max-width:900px){.stages{grid-template-columns:1fr;}.timeline{display:none;}}
+  @media print{body{background:#fff;}.toolbar{display:none;}.canvas{width:100%;max-width:none;box-shadow:none;margin:0;border-radius:0;}}
+</style>
+</head>
+<body>
+<div class="toolbar"><button onclick="window.print()">打印 / 另存 PDF</button></div>
+<div class="canvas" id="canvas"></div>
+<script>
+const DATA = {
+  title: "从“人肉代理”到“黑灯工厂”",
+  subtitle: "pstack 作者 Lauren Tan（poteto）× Matt Pocock：先让 Agent 能验证，再把经验固化成环境，接通外部上下文，最后才谈规模自治",
+  footer: "整理自 B 站访谈 BV1AjH66gETc（UP：山人自有GoodIdea，2026-10-04，约 65 分钟）及公开逐字稿/中文深度解读；匿名接口未取得官方字幕，本文为二手整理。“每月约 2500 PR”为作者自述且多为维护性小改、非新功能数，另有不同口径，引用需注明场合。整理日期 2026-12-28。",
+
+  people: [
+    {
+      theme: "blue",
+      name: "Lauren Tan（poteto）",
+      role: "前 Meta React 团队 · 访谈时在 Cursor（相关资料称 SpaceX AI），参与 Agent 窗口/Grokbot；pstack 作者",
+      repo: "关键词：Verification Skill · 内置 CLI · Dune 目录架构 · 内外循环 · recall",
+      core: "核心：别再当 Agent 与工具、结果、外部信息之间的“肉代理”，先把验证和环境做硬。"
+    },
+    {
+      theme: "orange",
+      name: "Matt Pocock",
+      role: "Total TypeScript 作者 · 本场对谈主持",
+      repo: "关键词：Skills · TDD · Grilling · sampling instead of blocking",
+      core: "核心：采样而非阻塞——重复出错时纠正环境与流程，而不是逐条纠正单个 Agent。"
+    }
+  ],
+
+  stages: [
+    {
+      theme: "blue",
+      title: "① 验证：先给 Agent 手和眼",
+      subtitle: "没有可观测结果，就没有真正的 loop",
+      cards: [
+        { name: "Verification Skill", desc: "让 Agent 启动应用、像用户一样点击，取 trace、快照与日志，自己找回归并修。" },
+        { name: "Hill Climbing", desc: "给一个可打分的目标，让它不断比较结果、逼近更好，而不是“写完即结束”。" },
+        { name: "缺验证 = 仍靠人", desc: "看不到改动效果就无法迭代；所谓 loop 缺了反馈环，实际还是人在 loop。" },
+        { name: "验证成为团队基建", desc: "每个应用都有一套自动维护的验证 skill，一个人打通，其他人的 Agent 直接继承。" }
+      ],
+      footer: {
+        type: "dashed",
+        title: "验证闭环",
+        lines: ["改代码 → 跑应用 → 看结果 → 比对目标 → 保留或再试", "全自治模式可派生多个 verifier Agent，token 成本可按数量下调"]
+      }
+    },
+    {
+      theme: "green",
+      title: "② 环境：把经验写成约束",
+      subtitle: "让“简单的做法”同时是“正确的做法”",
+      cards: [
+        { name: "机械步骤进 CLI", desc: "Playwright/CDP 胶水、环境启动、AST 迁移等确定性操作收进脚本；模型只做判断。" },
+        { name: "失败即规则", desc: "每次重复出错，就问能否变成 lint、类型或架构测试，让该错误在发生处被拦截。" },
+        { name: "Dune：一种做法", desc: "每功能独立目录 + 注册发现 + 严格 lint，替代 8 个万行 god file，架构选择被固化。" },
+        { name: "约束在当下生效", desc: "提示词靠人提醒，lint/类型在违规瞬间报错；新人也能低成本继承团队惯例。" }
+      ],
+      footer: { type: "text", text: "把“反复提醒的话”从对话里移到代码、测试与工具中。" }
+    },
+    {
+      theme: "orange",
+      title: "③ 上下文与规模：接上外循环",
+      subtitle: "人不再当信使，评审从逐条阻塞改为采样",
+      cards: [
+        { name: "内循环 × 外循环", desc: "内循环朝意图快照推进；订阅 Slack/Issue/告警，先复现、确认主干仍存在，再改代码。" },
+        { name: "Coordinator 聚合", desc: "协调者像主厨/幕僚长，不亲自写代码：拆任务、合并同类缺陷、委派子 Agent。" },
+        { name: "先记录，再聚合修复", desc: "sweep 只把坏模式写入文档，定期回看；20 条零散发现往往指向同一个根因。" },
+        { name: "采样而非阻塞", desc: "合并后晨读提交、抽样审查；多个 Agent 重复同一捷径时，去改 skill/lint/类型。" }
+      ],
+      footer: {
+        type: "dashed",
+        title: "黑灯工厂的边界",
+        lines: ["可验证 + 可逆：夜间自检、自修、自合并，早上看提交历史", "单向门 / 难验证领域（数据丢失、法律、医疗）保留人工与回滚预案"]
+      }
+    }
+  ],
+
+  ideasTitle: "这套系统的四条底层原则",
+  ideas: [
+    { theme: "blue", title: "验证先行", desc: "可观测的运行结果是反馈环的前提；先给 Agent 手和眼，再谈放权与并行。" },
+    { theme: "green", title: "失败即规则", desc: "对环境纠偏，而不是对单个 Agent 纠错；让正确路径成为最省力的路径。" },
+    { theme: "orange", title: "上下文自动流入", desc: "外循环把真实缺陷、新约束和需求变化接进内循环，人不再手工转述。" },
+    { theme: "purple", title: "采样与可验证放权", desc: "规模靠抽样和流程改进；信任来自自己的工具，只有可验证且可逆的决策才适合自动合并。" }
+  ],
+
+  focus: {
+    label: "当前聚焦 · 信任阶梯第 1 级：验证",
+    title: "从你最常替 Agent 中转的那个点开始",
+    desc: "问一句“我在哪里仍是瓶颈”：是手工看运行结果、反复提醒编码规范，还是在转述外部反馈？先把这一处做成可重复的 skill、CLI 或检查规则。"
+  },
+
+  summary: "先验证，再固化环境，接通上下文，最后才是规模自治——把人从每个中转点逐个移除。"
+};
+
+const COLOR = {
+  blue:  ["var(--blue-main)","var(--blue-soft)","var(--blue-border)","var(--blue-text)"],
+  green: ["var(--green-main)","var(--green-soft)","var(--green-border)","var(--green-text)"],
+  orange:["var(--orange-main)","var(--orange-soft)","var(--orange-border)","var(--orange-text)"],
+  purple:["var(--purple-main)","var(--purple-soft)","var(--purple-border)","var(--purple-text)"],
+  red:   ["var(--red-main)","var(--red-soft)","var(--red-border)","var(--red-text)"]
+};
+function cssVars(theme){const c=COLOR[theme]||COLOR.blue;return `--c-main:${c[0]};--c-soft:${c[1]};--c-border:${c[2]};--c-text:${c[3]};`;}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+function render(){
+  const d=DATA, cols=d.stages.length; let h="";
+  h+=`<h1 class="doc-title">${esc(d.title)}</h1>`;
+  if(d.subtitle)h+=`<div class="doc-sub">${esc(d.subtitle)}</div>`;
+  if(d.people&&d.people.length){h+=`<div class="people">`+d.people.map(p=>`
+    <div class="person" style="${cssVars(p.theme)}">
+      <h3>${esc(p.name)}</h3>
+      ${p.role?`<div class="role">${esc(p.role)}</div>`:""}
+      ${p.repo?`<div class="repo">${esc(p.repo)}</div>`:""}
+      ${p.core?`<div class="core">${esc(p.core)}</div>`:""}
+    </div>`).join("")+`</div>`;}
+  if(d.stages&&d.stages.length){
+    h+=`<div class="timeline" style="--cols:${cols}">`+d.stages.map(s=>`<div class="tl-cell" style="${cssVars(s.theme)}"><div class="dot"></div><div class="arrow"></div></div>`).join("")+`</div>`;
+    h+=`<div class="stages" style="--cols:${cols}">`+d.stages.map(s=>{
+      const cards=(s.cards||[]).map(c=>`<div class="card"><div class="name">${esc(c.name)}</div>${c.desc?`<div class="desc">${esc(c.desc)}</div>`:""}</div>`).join("");
+      let footer="";
+      if(s.footer){
+        if(s.footer.type==="dashed"){footer=`<div class="stage-footer"><div class="dashed" style="${cssVars(s.theme)}">${s.footer.title?`<div class="dashed-title">${esc(s.footer.title)}</div>`:""}${(s.footer.lines||[]).map(l=>`<div class="dashed-line">${esc(l)}</div>`).join("")}</div></div>`;}
+        else{footer=`<div class="stage-footer"><div class="note-text">${esc(s.footer.text||"")}</div></div>`;}
+      }
+      return `<section class="stage" style="${cssVars(s.theme)}"><div class="stage-head"><div class="stage-title">${esc(s.title)}</div>${s.subtitle?`<div class="stage-sub">${esc(s.subtitle)}</div>`:""}</div><div class="cards">${cards}</div>${footer}</section>`;
+    }).join("")+`</div>`;
+  }
+  if(d.ideas&&d.ideas.length){
+    h+=`<div class="ideas-title">${esc(d.ideasTitle||"核心思想")}</div><div class="ideas">`+d.ideas.map(i=>`<div class="idea" style="${cssVars(i.theme)}"><h4>${esc(i.title)}</h4><p>${esc(i.desc)}</p></div>`).join("")+`</div>`;
+  }
+  if(d.focus){h+=`<div class="focus">${d.focus.label?`<div class="f-label">${esc(d.focus.label)}</div>`:""}${d.focus.title?`<div class="f-title">${esc(d.focus.title)}</div>`:""}${d.focus.desc?`<div class="f-desc">${esc(d.focus.desc)}</div>`:""}</div>`;}
+  if(d.summary)h+=`<div class="summary">${esc(d.summary)}</div>`;
+  if(d.footer)h+=`<div class="footer">${esc(d.footer)}</div>`;
+  document.getElementById("canvas").innerHTML=h;
+}
+render();
+</script>
+</body>
+</html>
