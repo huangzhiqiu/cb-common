@@ -24,6 +24,8 @@
 >
 > 建议先把 A 路线走到 Lv3–Lv4，再按实际兴趣进入 B 路线。综合 AI 教程可看 [`../70-外部仓库参考/笔记/01-liyupi-ai-guide-知识库脉络.md`](../70-外部仓库参考/笔记/01-liyupi-ai-guide-知识库脉络.md)，但其中工具版本和模型动态时效性强，不能替代本库的 Java 工程规范。
 
+> 📖 **第一次接触、名词太多？** 先扫 [`AI编程入门概念表.md`](AI编程入门概念表.md)：按“模型基础 / 知识检索 / Agent 执行 / 协作资产 / 工程落地 / 安全合规”六层整理 70+ 术语，每条有一句话解释、关键区分、本库链接和按等级的优先级。
+
 > 本机参考（2026-12 实测，可能随升级变化）：JDK 为 Amazon Corretto 21.0.12；无全局 `mvn`，优先用项目自带 `mvnw.cmd`；opencode 为 scoop 安装的 V1 `1.19.3`；IDEA 为 Community 2025.2.6.3。以你机器实际 `java -version`、`opencode --version` 输出为准。
 
 ---
@@ -507,6 +509,7 @@ flowchart LR
 
 | 我想…… | 直接去 |
 |---|---|
+| 先扫一遍 AI 名词/概念 | [`AI编程入门概念表.md`](AI编程入门概念表.md)（六层术语地图 + 按等级优先级） |
 | 30 分钟先跑起来 | [`../31-AGENTS专题/README.md`](../31-AGENTS专题/README.md) 的“路径 A” |
 | 复制一份 Java AGENTS 模板 | [`../30-模板与落地/AGENTS-java-springboot-template.md`](../30-模板与落地/AGENTS-java-springboot-template.md) |
 | 看填好的样例 | [`../31-AGENTS专题/examples/README.md`](../31-AGENTS专题/examples/README.md) |
