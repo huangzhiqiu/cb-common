@@ -117,6 +117,8 @@ HELP.md
 05-AI开发/70-外部仓库参考/openai-openai-cookbook/
 05-AI开发/70-外部仓库参考/dair-ai-prompt-engineering-guide/
 05-AI开发/70-外部仓库参考/e2b-dev-awesome-ai-agents/
+# 2026-12-29：AI Guide 批量克隆运行日志（仅本地，不提交）
+05-AI开发/70-外部仓库参考/clone-logs/
 
 # ---- 43-Skills：第三方技能集 git 克隆（含嵌套 .git，仅离线参考，不入库）----
 05-AI开发/43-Skills技能体系/参考资料/pstack-skills-main/
