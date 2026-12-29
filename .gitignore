@@ -103,8 +103,36 @@ HELP.md
 05-AI开发/03-VSCode/vscode-spring-boot-dashboard/
 05-AI开发/04-IDEA/IntelliJ-IDEA-Tutorial/
 
-# ---- 70-外部仓库参考：通用学习/指南/资源类整仓克隆（每个仓库一条，原创 README/笔记不忽略）----
+# ---- 70-外部仓库参考：通用学习/指南/资源类整仓克隆（每个仓库一条，原创 README/笔记/脚本不忽略）----
 05-AI开发/70-外部仓库参考/liyupi-ai-guide/
+# 2026-12-29：AI Guide 批量浅克隆（编号 02-11、13；12 awesome-copilot 已在 01 区不重复）
+05-AI开发/70-外部仓库参考/microsoft-generative-ai-for-beginners/
+05-AI开发/70-外部仓库参考/microsoft-ai-agents-for-beginners/
+05-AI开发/70-外部仓库参考/mlabonne-llm-course/
+05-AI开发/70-外部仓库参考/datawhalechina-llm-cookbook/
+05-AI开发/70-外部仓库参考/datawhalechina-self-llm/
+05-AI开发/70-外部仓库参考/datawhalechina-llm-universe/
+05-AI开发/70-外部仓库参考/huggingface-agents-course/
+05-AI开发/70-外部仓库参考/anthropics-claude-cookbooks/
+05-AI开发/70-外部仓库参考/openai-openai-cookbook/
+05-AI开发/70-外部仓库参考/dair-ai-prompt-engineering-guide/
+05-AI开发/70-外部仓库参考/e2b-dev-awesome-ai-agents/
 
 # ---- 43-Skills：第三方技能集 git 克隆（含嵌套 .git，仅离线参考，不入库）----
 05-AI开发/43-Skills技能体系/参考资料/pstack-skills-main/
+# 2026-12-29：团队截图公开技能获取分组；仅忽略各克隆/下载子目录，分组根 README.md 等原创文档仍可入库
+05-AI开发/43-Skills技能体系/参考资料/团队技能获取-20261229/*/
+
+# ---- 版权/保密风险内容（仅本地留存，不入库）----
+# 2026-12-29 合规排查后隔离：
+# 1) 公司内部团队实践与会议纪要截图（含内网地址、内部项目/人员信息）
+05-AI开发/团队内部实践（仅本地留存）/
+# 2) 第三方付费/版权文章原文存档、全文翻译与原文配图（AI Hero，Matt Pocock）
+05-AI开发/40-HomeRepo家仓库模式/参考资料/AIHero官方原文链接
+05-AI开发/40-HomeRepo家仓库模式/参考资料/AIHero官方原文链接
+05-AI开发/40-HomeRepo家仓库模式/参考资料/images/
+# 3) 微信公众号文章全文 PDF（未获授权）
+02-参考资料/02-spring-boot-starter/SpringBoot的Starter工作原理.pdf
+# 4) 外部视频原始信息图与基于原图的复刻图（未确认授权）
+05-AI开发/60-编程最佳实践/参考资料/01-外网AI高手Skills拆解-信息图.png
+05-AI开发/60-编程最佳实践/参考资料/02-外网AI高手Skills-HTML复刻版.png
