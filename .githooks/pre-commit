@@ -23,14 +23,18 @@ while IFS= read -r -d '' f; do
   esac
 done < <(git diff --cached --name-only -z --diff-filter=ACMR)
 
-# 3) 新增内容命中内部敏感关键词时阻止（忽略本规则文件自身）
-if [ "$fail" -eq 0 ]; then
-  hits=$(git diff --cached -U0 --diff-filter=ACMR -- . ':(exclude)AGENTS.md' ':(exclude).githooks/*' \
-    | grep -inE '^\+.*(internal-domain|internal-git|hx\.global|internal-service)' || true)
-  if [ -n "$hits" ]; then
-    echo "  [BLOCK] 新增内容命中内部敏感关键词："
-    printf '%s\n' "$hits" | head -n 20
-    fail=1
+# 3) 新增内容命中本机扩展敏感关键词时阻止（可选本地文件，已加入 .gitignore）
+local_pattern_file="$(git rev-parse --show-toplevel)/.githooks/sensitive-patterns.local"
+if [ "$fail" -eq 0 ] && [ -f "$local_pattern_file" ]; then
+  pattern=$(grep -v '^[[:space:]]*#' "$local_pattern_file" | grep -v '^[[:space:]]*$' | paste -sd'|' -)
+  if [ -n "${pattern:-}" ]; then
+    hits=$(git diff --cached -U0 --diff-filter=ACMR -- . ':(exclude)AGENTS.md' ':(exclude).githooks/*' \
+      | grep -inE "^\+.*(${pattern})" || true)
+    if [ -n "$hits" ]; then
+      echo "  [BLOCK] 新增内容命中内部敏感关键词："
+      printf '%s\n' "$hits" | head -n 20
+      fail=1
+    fi
   fi
 fi
 
