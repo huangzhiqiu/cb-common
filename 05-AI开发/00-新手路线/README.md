@@ -2,7 +2,7 @@
 
 > 这是一条**从“会打开 AI 对话框”到“能把 AI 接入团队工程化流程”**的游戏化升级路线，配合本库 `01–06` 已沉淀的规范、模板、脚本和教程使用，不重复造轮子。
 >
-> - 建立日期：2026-12-26。工具行为变化快，版本类结论以 [`../31-AGENTS专题/术语表.md`](../31-AGENTS专题/术语表.md) 的核实表为准。
+> - 建立日期：2026-12-26；最近整理：2026-12-29。工具行为变化快，版本类结论以 [`../31-AGENTS专题/术语表.md`](../31-AGENTS专题/术语表.md) 的核实表为准。
 > - 配图是统一风格的**氛围插画**，用来建立阶段感；精确的操作步骤、命令和路径以正文链接的文档与你本机实测为准（插画不是软件截图，不代表真实界面）。
 
 ![AI 编程升级地图](images/00-map.png)
@@ -16,6 +16,13 @@
 - 如果你**连 JDK / IDE / Maven / Git 环境都还没装好**：没关系，[Lv1](#lv1-新手村--会对话能验证) 的“第 0 步”就是环境就绪检查，按链接的工具 README 装好即可。
 - 如果你**已经是资深 Java、只是想补齐 AI 协作体系**：可以直接从 [Lv3](#lv3-组队--项目级上下文与小步闭环) 开始，把 Lv1–2 当自检清单。
 - 如果你是**完全零基础、还没写过 Java**：建议先补 Java 语法与面向对象基础（本库 [`../01-通用规范/Java编码规范/`](../01-通用规范/Java编码规范/) 有风格与手册），AI 路线可以同步看，但 Boss 任务先从“读懂并修改几行代码”起步，不要直接上多模块工程。
+
+> **先分清两条学习路线。**
+>
+> - **A. 用 AI 辅助写代码**：让 AI 更可靠地完成 Java 编码、测试、排错、重构、评审与提交，这是本路线的主线。
+> - **B. 开发 AI 应用 / Agent 系统**：自己实现 RAG、Agent、MCP、评测和可观测平台；它是 Lv6 的可选延伸，不是新手第一课。
+>
+> 建议先把 A 路线走到 Lv3–Lv4，再按实际兴趣进入 B 路线。综合 AI 教程可看 [`../70-外部仓库参考/笔记/01-liyupi-ai-guide-知识库脉络.md`](../70-外部仓库参考/笔记/01-liyupi-ai-guide-知识库脉络.md)，但其中工具版本和模型动态时效性强，不能替代本库的 Java 工程规范。
 
 > 本机参考（2026-12 实测，可能随升级变化）：JDK 为 Amazon Corretto 21.0.12；无全局 `mvn`，优先用项目自带 `mvnw.cmd`；opencode 为 scoop 安装的 V1 `1.19.3`；IDEA 为 Community 2025.2.6.3。以你机器实际 `java -version`、`opencode --version` 输出为准。
 
@@ -42,6 +49,19 @@ flowchart LR
 | [Lv6 架构师](#lv6-架构师--自动化与平台化) | 把重复流程做成自动化/多智能体/平台能力 | 交付一个可复用命令、技能、脚本或最小多 Agent 流程 | 持续进阶 |
 
 > 不必严格线性：Lv3 的 `AGENTS.md` 可以很早就建个简版，随 Lv4–5 逐步补全。**每一级的核心不是“学会某个工具按钮”，而是形成可验证的工作习惯。**
+
+### 1.1 进阶专题什么时候解锁
+
+不必按目录编号从头读。每个专题只在当前阶段遇到对应痛点时进入：
+
+| 当前阶段 | 遇到的痛点 | 优先资料 | 不建议提前做的事 |
+|---|---|---|---|
+| Lv1–Lv2 | 不知道怎么问、怎么验证、怎么把 AI 结果变成测试 | [`../60-编程最佳实践/04-土豆姐提示词四阶路线.md`](../60-编程最佳实践/04-土豆姐提示词四阶路线.md)、[`../团队内部实践（仅本地留存）/Prompt模板合集.md`](../团队内部实践（仅本地留存）/Prompt模板合集.md) | 不要先安装一堆 Skill、MCP 或 Agent 框架 |
+| Lv3 | 需求复杂、跨模块、计划容易跑偏 | [`../31-AGENTS专题/README.md`](../31-AGENTS专题/README.md)、[`../30-模板与落地/AGENTS-java-springboot-template.md`](../30-模板与落地/AGENTS-java-springboot-template.md)、[`../团队内部实践（仅本地留存）/02-Plan模式与Autopilot自主巡航.md`](../团队内部实践（仅本地留存）/02-Plan模式与Autopilot自主巡航.md) | 不要给每个小修改都套 Spec Kit 或重型流程 |
+| Lv3 选学 | 陌生大仓、调用链和影响面看不清 | [`../41-Graphify代码图谱/README.md`](../41-Graphify代码图谱/README.md)、[Java/Spring 实战](../41-Graphify代码图谱/03-Java-Spring多模块实战.md) | 不要把图谱结论当编译器事实，更不能据此直接删代码 |
+| Lv4 | 同一流程反复输入、多工具规则漂移、想并行任务 | [`../43-Skills技能体系/README.md`](../43-Skills技能体系/README.md)、[`../42-GitWorktree并行开发/README.md`](../42-GitWorktree并行开发/README.md)、[`../团队内部实践（仅本地留存）/04-Subagent独立代码评审.md`](../团队内部实践（仅本地留存）/04-Subagent独立代码评审.md) | 不要未审计就安装第三方 Skill/Hook；不要以为 worktree 隔离了密钥、端口和数据库 |
+| Lv5 | 多仓、跨仓公共基座、CI/权限/团队推广 | [`../40-HomeRepo家仓库模式/README.md`](../40-HomeRepo家仓库模式/README.md)、[`../30-模板与落地/三工具共享AGENTS.md方案.md`](../30-模板与落地/三工具共享AGENTS.md方案.md)、[`../31-AGENTS专题/scripts/check-agents.ps1`](../31-AGENTS专题/scripts/check-agents.ps1) | 不要把每个业务仓的专属命令复制到 HomeRepo 中枢 |
+| Lv6 | 流程平台化、多 Agent、评估集、内部接入包 | [`../43-Skills技能体系/编写自定义Skill.md`](../43-Skills技能体系/编写自定义Skill.md)、[`../40-HomeRepo家仓库模式/README.md`](../40-HomeRepo家仓库模式/README.md)、[`../60-编程最佳实践/README.md`](../60-编程最佳实践/README.md) | 不要为了“多 Agent”而多 Agent；先确认有重复流程、可验证结果和人工审批点 |
 
 ---
 
@@ -178,6 +198,17 @@ git --version
 - “只修改 `XxxService`，不要动 Controller 和依赖版本。”
 - “给出验证命令和成功标志；跑不了的测试要明确说明，不能声称通过。”
 
+#### 实证验收：口头说“修好了”不算完成
+
+外部调研（见 [`参考资料/外部精选与优化建议-2026-12.md`](参考资料/外部精选与优化建议-2026-12.md)）提到，AI 提升了代码生成速度，但审查、测试、返工和验证耗时可能同步增加。因此本关的证据不是“AI 说完成”，而是：
+
+- 真实构建、测试命令和通过数量；
+- 失败用例 → 修复 → 转绿的记录；
+- 关键路径的日志、截图、录屏或性能基线；
+- 对不确定调用关系的人工/IDE 复核。
+
+如果同一类错误反复出现，优先判断能否转成测试、类型检查、Lint、ArchUnit 或 CI 规则；纯文字规则只保留自动化拦不住的判断、审批和业务边界。
+
 #### Boss 战
 
 为一个现有类补齐单元测试并真实运行，过程中发现至少一个边界问题（空值、并发、异常吞没、金额/时间处理等），形成“失败用例 → 修复 → 测试转绿”的完整记录。
@@ -211,7 +242,7 @@ git --version
 3. **跑内容体检**（占位符、断链、缺章节）：
 
    ```powershell
-   $ai  = "C:\Users\Administrator\Desktop\项目基础包建设\AI开发"
+   $ai  = "C:\Users\Administrator\Desktop\项目基础包建设\05-AI开发"
    $app = "C:\path\to\your-practice-app"   # 改成练习工程根目录
    powershell -NoProfile -ExecutionPolicy Bypass `
      -File "$ai\31-AGENTS专题\scripts\check-agents.ps1" -ProjectRoot $app
@@ -234,6 +265,19 @@ flowchart LR
     D -->|"是"| F["review diff"]
     F --> G["精确 git add 并提交"]
 ```
+
+#### Plan → 确认 → 新会话实现
+
+复杂任务建议分成两个阶段：
+
+1. **Plan 会话只读调研**：输出目标、非目标、影响文件、模块依赖、测试方案、风险、兼容/迁移/回滚方案；
+2. **人工批准后，可新开实现会话**：把已确认计划作为上下文，按小步任务实现并逐项验证。
+
+这样可避免规划阶段的大量探索日志污染实现上下文。计划有误时，实现会话应停止扩大范围并说明差异，而不是自行改方案。可直接使用 [`../团队内部实践（仅本地留存）/Prompt模板合集.md`](../团队内部实践（仅本地留存）/Prompt模板合集.md) 中的 Plan 与 Autopilot 模板。
+
+若任务涉及陌生大仓或公共方法影响面，可在 Plan 阶段选学 Graphify：先建小模块图谱，再随机抽查 3 条边并回到源码确认。Spring 注入、AOP、MyBatis、WebSocket、反射和 SPI 等关系可能是 `INFERRED` 或 `AMBIGUOUS`，不能直接当作确定事实。
+
+跨会话、多人协作的复杂需求还可评估 Spec Kit 的 `Specify → Plan → Tasks → Implement → Converge` 流程；但它是可选重型流程，不用于每个小 bugfix。
 
 #### Boss 战
 
@@ -279,7 +323,7 @@ flowchart LR
 2. **生成多工具入口并校验漂移**：
 
    ```powershell
-   $ai  = "C:\Users\Administrator\Desktop\项目基础包建设\AI开发"
+   $ai  = "C:\Users\Administrator\Desktop\项目基础包建设\05-AI开发"
    $app = "C:\path\to\your-app"
    # 首次：需要 Cursor / 旧版 Junie 入口时加开关
    powershell -NoProfile -ExecutionPolicy Bypass `
@@ -306,6 +350,22 @@ flowchart LR
 - 在 Copilot、Junie、Cursor、`CLAUDE.md` 里各改一份，规则很快不一致。
 - 直接手改带 `AUTO-GENERATED` 标记的生成文件（下次同步被覆盖）。
 - 把工具专属能力（`.mdc` frontmatter、`applyTo`、MCP、hook）硬塞进 AGENTS 正文——它们需要各自的配置格式。
+
+#### 五类扩展先分工，不要一上来都装
+
+| 能力 | 解决什么 | 本库入口 |
+|---|---|---|
+| AGENTS / 规则 | 每次都需要的项目背景、命令、边界和红线 | [`../31-AGENTS专题/README.md`](../31-AGENTS专题/README.md) |
+| Skill / Command | 按需加载的重复流程、脚本、模板和检查清单 | [`../43-Skills技能体系/README.md`](../43-Skills技能体系/README.md) |
+| Hook / CI | 必须确定性执行的格式化、测试、漂移校验和危险命令拦截 | [`../30-模板与落地/三工具共享AGENTS.md方案.md`](../30-模板与落地/三工具共享AGENTS.md方案.md) |
+| Subagent | 独立上下文的探索、测试、评审或并行 worker | [`../团队内部实践（仅本地留存）/04-Subagent独立代码评审.md`](../团队内部实践（仅本地留存）/04-Subagent独立代码评审.md) |
+| MCP | 连接数据库、工单、CI、监控等外部系统 | 按具体工具官方文档接入，遵守最小权限 |
+
+并行处理多个独立任务时，可使用 Git Worktree 给每个 Agent 独立工作区；但 worktree 不隔离端口、数据库、Redis、密钥、全局 Git stash、共享 hook 和本地忽略配置。创建脚本见 [`../42-GitWorktree并行开发/scripts/New-AiWorktree.ps1`](../42-GitWorktree并行开发/scripts/New-AiWorktree.ps1)。
+
+功能完成后，可启动一个**只读、未参与实现的 Subagent** 评审当前 diff。评审意见按 Blocker / Major / Minor / Question 分级；修复后必要时复审。AI Reviewer 是第一道筛子，不替代人工 Code Review、CI 和测试。
+
+安装第三方 Skill 前必须审计来源、脚本、权限、许可证和网络行为；不要在含生产凭据的仓库直接运行来源不明的 `npx`、`uvx` 或安装脚本。
 
 #### 配套资料
 
@@ -348,6 +408,17 @@ flowchart LR
 - 规则只增不减，根文件膨胀、模型注意力被稀释；按“错误复发两次以上才固化”的原则补充。
 - 没有升级预案就让 AI 顺手升 Spring Boot/JDK，造成大面积不兼容。
 
+#### 门禁失败演练与多仓中枢
+
+接入 `check-agents.ps1` 与 `sync-ai-rules.ps1 -Check` 后，应故意制造一次断链、占位符或规则副本漂移，确认门禁确实失败；修复后再确认通过。没有被验证过的门禁，不能视为有效门禁。
+
+如果你同时维护 3 个以上代码仓、存在跨仓公共基座改造或规则/技能复制，再引入 HomeRepo：
+
+- 用 [`../40-HomeRepo家仓库模式/scripts/inventory-repos.ps1`](../40-HomeRepo家仓库模式/scripts/inventory-repos.ps1) 盘点仓库；
+- HomeRepo 只放跨仓共享的规则、技能、术语、ADR 和仓库指针；
+- 每个业务仓的构建命令、模块边界和专属约定仍留在该仓 `AGENTS.md`；
+- 不要把 cb-common、聊天应用 等业务代码整体搬进中枢仓。
+
 #### 配套资料
 
 - Java 完整模板与发布红线：[`../30-模板与落地/AGENTS-java-springboot-template.md`](../30-模板与落地/AGENTS-java-springboot-template.md)
@@ -363,6 +434,8 @@ flowchart LR
 **通关目标**：把反复出现的流程沉淀为命令、技能、脚本或最小多 Agent 协作；探索知识库/MCP/评估集与内部平台化，形成可复用资产。这是持续进阶方向，不设“通关终点”。
 
 #### 可选进阶方向（按痛点选，不要为技术而技术）
+
+> 高级方向的判断标准不是“技术是否新潮”，而是是否满足：流程每周重复、有明确输入输出和验收、失败可回滚、危险动作有人工审批。能变成脚本/测试/CI 的先变硬约束；需要模型判断的再做成 Skill；需要独立上下文或并行隔离的才考虑 Subagent/Worktree。
 
 1. **流程自动化**：把“发版前检查、依赖升级清单、迁移脚本生成、CHANGELOG 整理、接口文档同步”做成 opencode command / skill / 独立脚本。
 2. **多 Agent 分工**：例如“方案 Agent → 实现 Agent → 测试 Agent → 评审 Agent”，用明确的输入输出与检查点串联；先在低风险任务验证，保留人工审批。
@@ -401,6 +474,8 @@ flowchart LR
 | 第 10–12 周 | Lv6（选做）：自动化/评估/平台化 | 一个被实际使用的复用资产 |
 
 节奏可按工作忙闲拉长，但**每一级的 Boss 战不要跳过**——“做出来并验证过”和“看过了”是两种完全不同的掌握程度。
+
+进阶专题不建议额外拉长周数，而是按真实痛点插入：Plan/Autopilot 与提示词实证放在第 4–5 周；Skill、Worktree、Subagent Review 放在第 6–7 周；门禁演练、Graphify、HomeRepo 放在第 8–9 周；自定义 Skill、评估集和团队推广放在第 10–12 周。
 
 ---
 
@@ -442,7 +517,14 @@ flowchart LR
 | 查官方来源与版本核实 | [`../31-AGENTS专题/参考资料/资料索引.md`](../31-AGENTS专题/参考资料/资料索引.md)、[`术语表.md`](../31-AGENTS专题/术语表.md) |
 | 看 2026-12 外部资料与优化建议 | [`参考资料/外部精选与优化建议-2026-12.md`](参考资料/外部精选与优化建议-2026-12.md)（DORA、上下文工程、Spec Kit、Skills/Hooks/Subagents） |
 | 看 GitHub 精选仓库（star/许可/克隆命令） | [`参考资料/GitHub精选仓库-2026-12.md`](参考资料/GitHub精选仓库-2026-12.md)（含已克隆去重、Java+OpenCode 专项、.gitignore 追加） |
+| 需求对齐、实证验收与规则瘦身 | [`../60-编程最佳实践/04-土豆姐提示词四阶路线.md`](../60-编程最佳实践/04-土豆姐提示词四阶路线.md) |
+| Plan、Autopilot、重构、Subagent Review 与 Prompt 模板 | [`../团队内部实践（仅本地留存）/README.md`](../团队内部实践（仅本地留存）/README.md) |
+| 多仓中枢与仓库盘点 | [`../40-HomeRepo家仓库模式/README.md`](../40-HomeRepo家仓库模式/README.md) |
+| 代码图谱、调用链与影响面 | [`../41-Graphify代码图谱/README.md`](../41-Graphify代码图谱/README.md) |
+| Git Worktree 并行开发 | [`../42-GitWorktree并行开发/README.md`](../42-GitWorktree并行开发/README.md) |
+| Agent、Skill、Command、MCP 与自定义技能 | [`../43-Skills技能体系/README.md`](../43-Skills技能体系/README.md) |
+| 外部 AI 开发知识库脉络 | [`../70-外部仓库参考/笔记/01-liyupi-ai-guide-知识库脉络.md`](../70-外部仓库参考/笔记/01-liyupi-ai-guide-知识库脉络.md) |
 
 ---
 
-> **提交说明**：本路线与配图均为本地原创学习材料。我没有替你执行 Git 提交；外层仓库若要提交，建议仅精确添加本目录与相关文档（如 `git add "AI开发/00-新手路线"`），不要 `git add -A`，确认后再由你或我按小步提交处理。
+> **提交说明**：本路线与配图均为本地原创学习材料。我没有替你执行 Git 提交；外层仓库若要提交，建议仅精确添加本目录与相关文档（如 `git add "05-AI开发/00-新手路线"`），不要 `git add -A`，确认后再由你或我按小步提交处理。
