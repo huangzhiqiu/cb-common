@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+# 提交前版权与保密风险检查（配合根目录 AGENTS.md 使用）
+# 初始化：git config core.hooksPath .githooks
+set -u
+
+fail=0
+
+echo "[pre-commit] 开始检查版权与保密风险（规则见 AGENTS.md）..."
+
+while IFS= read -r -d '' f; do
+  # 1) 暂存文件命中 .gitignore（风险资料/第三方克隆/构建产物）时阻止
+  if git check-ignore --no-index -q -- "$f"; then
+    echo "  [BLOCK] 文件命中 .gitignore（仅应本地留存）：$f"
+    fail=1
+  fi
+
+  # 2) 二进制/图片/PDF/归档文件提示人工确认授权
+  lower=$(printf '%s' "$f" | tr '[:upper:]' '[:lower:]')
+  case "$lower" in
+    *.pdf|*.zip|*.tgz|*.tar.gz|*.png|*.jpg|*.jpeg|*.webp|*.gif|*.mp4)
+      echo "  [CHECK] 图片/PDF/归档文件，请确认已获授权并保留 LICENSE/来源：$f"
+      ;;
+  esac
+done < <(git diff --cached --name-only -z --diff-filter=ACMR)
+
+# 3) 新增内容命中内部敏感关键词时阻止（忽略本规则文件自身）
+if [ "$fail" -eq 0 ]; then
+  hits=$(git diff --cached -U0 --diff-filter=ACMR -- . ':(exclude)AGENTS.md' ':(exclude).githooks/*' \
+    | grep -inE '^\+.*(internal-domain|internal-git|hx\.global|internal-service)' || true)
+  if [ -n "$hits" ]; then
+    echo "  [BLOCK] 新增内容命中内部敏感关键词："
+    printf '%s\n' "$hits" | head -n 20
+    fail=1
+  fi
+fi
+
+if [ "$fail" -ne 0 ]; then
+  echo "[pre-commit] 已阻止提交：请移除风险内容或撤回暂存后重试。"
+  exit 1
+fi
+
+echo "[pre-commit] 自动检查通过；仍需按 AGENTS.md 人工确认版权、授权与来源。"
+exit 0
