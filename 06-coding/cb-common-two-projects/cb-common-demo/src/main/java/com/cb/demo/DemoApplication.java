@@ -12,7 +12,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
  *
  * <p>启动后访问：</p>
  * <ul>
- *   <li>GET  http://localhost:8088/demo/hello?name=团队</li>
+ *   <li>GET  http://localhost:8088/demo/hello?name=demo</li>
  *   <li>POST http://localhost:8088/demo/echo</li>
  *   <li>WS   ws://localhost:8088/ws/demo</li>
  * </ul>

@@ -78,7 +78,7 @@ java -jar target/cb-common-demo-1.0.0-SNAPSHOT.jar
 
 | 方法 | 路径 | 说明 |
 |---|---|---|
-| GET | `/demo/hello?name=团队` | 不带 `X-Trace-Id` 时自动生成 32 位 traceId 并回写响应头；带该头则原样透传 |
+| GET | `/demo/hello?name=demo` | 不带 `X-Trace-Id` 时自动生成 32 位 traceId 并回写响应头；带该头则原样透传 |
 | POST | `/demo/echo` | 请求体 `{"message":"hi"}`，返回 `demo-echo:hi`，演示 Controller/Service 切面与访问日志 |
 | WebSocket | `ws://localhost:8088/ws/demo` | 原生 WebSocket，握手透传 traceId，发送任意文本回显 `demo received: <内容>` |
 

@@ -43,7 +43,7 @@ try {
     Write-Output "端口 $port 已监听，开始断言..."
 
     # 1) 无 X-Trace-Id：服务端自动生成 32 位 traceId 并回写响应头
-    $r1 = Invoke-WebRequest -UseBasicParsing -Uri "http://127.0.0.1:$port/demo/hello?name=团队" -Method Get
+    $r1 = Invoke-WebRequest -UseBasicParsing -Uri "http://127.0.0.1:$port/demo/hello?name=demo" -Method Get
     $tid1 = Get-HeaderValue $r1 'X-Trace-Id'
     Write-Output ("[HTTP1 自动生成] status=$($r1.StatusCode) X-Trace-Id=$tid1")
     Write-Output ("    body=" + $r1.Content)

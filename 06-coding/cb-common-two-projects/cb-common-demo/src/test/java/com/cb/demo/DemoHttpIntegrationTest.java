@@ -44,11 +44,11 @@ class DemoHttpIntegrationTest {
 
     @Test
     void helloShouldReturn200AndTraceHeader() throws Exception {
-        mockMvc.perform(get("/demo/hello").param("name", "团队"))
+        mockMvc.perform(get("/demo/hello").param("name", "demo"))
                 .andExpect(status().isOk())
                 .andExpect(header().exists("X-Trace-Id"))
                 .andExpect(jsonPath("$.code").value(0))
-                .andExpect(jsonPath("$.message").value(org.hamcrest.Matchers.containsString("团队")));
+                .andExpect(jsonPath("$.message").value(org.hamcrest.Matchers.containsString("demo")));
     }
 
     @Test
