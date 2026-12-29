@@ -119,6 +119,8 @@ flowchart LR
 
 > 注意：多 Agent 并行的隔离主要靠独立上下文与 worktree；**worktree 不隔离文件系统权限、网络和密钥**，权限仍需单独控制（见 [`42`](../42-GitWorktree并行开发/README.md)）。
 
+> 三者集中辨析（`AGENTS.md` 规则文件 / 主 Agent 运行时 / Subagent 派生执行体，含一次提交前合规的完整流转）见 [`31-AGENTS专题/07`](../31-AGENTS专题/07-AGENTS-Agent-Subagent关系.md)。
+
 ### 5.5 “业务状态机”不是 AI Agent
 
 在 聊天应用 等业务系统里，Spring StateMachine/COLA 状态机描述的是**业务流程的确定性状态流转**；它不是会自主决策、调用模型的 AI Agent。二者可以结合（AI 产出建议、状态机负责合法流转与审计），但不要因为都叫“状态/流程”就混为一谈。
