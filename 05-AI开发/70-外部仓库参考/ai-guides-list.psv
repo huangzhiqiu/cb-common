@@ -1,0 +1,13 @@
+id|dir|url|action|group|license|note
+02|microsoft-generative-ai-for-beginners|https://github.com/microsoft/generative-ai-for-beginners.git|clone|A系统入门|MIT(API)|21课生成式AI；GitHub size约7.0GB(含图片/视频)，depth1完整浅克隆
+03|microsoft-ai-agents-for-beginners|https://github.com/microsoft/ai-agents-for-beginners.git|clone|B-Agent应用|MIT(API)|18课AI Agent；约4.1GB
+04|mlabonne-llm-course|https://github.com/mlabonne/llm-course.git|clone|A学习路线|Apache-2.0(API)|LLM完整路线+Colab；约7.5MB
+05|datawhalechina-llm-cookbook|https://github.com/datawhalechina/llm-cookbook.git|clone|A中文教程|待核LICENSE(API未返回)|吴恩达大模型系列中文版；约231MB
+06|datawhalechina-self-llm|https://github.com/datawhalechina/self-llm.git|clone|A中文部署微调|Apache-2.0(API)|开源大模型食用指南；约215MB
+07|datawhalechina-llm-universe|https://github.com/datawhalechina/llm-universe.git|clone|B-RAG应用|待核LICENSE(API未返回)|中文大模型应用开发/RAG/知识库；约159MB
+08|huggingface-agents-course|https://github.com/huggingface/agents-course.git|clone|B-Agent应用|Apache-2.0(API)|HuggingFace Agent课程；约24MB
+09|anthropics-claude-cookbooks|https://github.com/anthropics/claude-cookbooks.git|clone|B-官方示例|MIT(API)|Anthropic官方Cookbook；原anthropics/anthropic-cookbook已迁移改名；约219MB
+10|openai-openai-cookbook|https://github.com/openai/openai-cookbook.git|clone|B-官方示例|MIT(API)|OpenAI官方API示例；约1.1GB
+11|dair-ai-prompt-engineering-guide|https://github.com/dair-ai/Prompt-Engineering-Guide.git|clone|C提示词|MIT(API)|提示词工程指南；约81MB
+12|github-awesome-copilot|https://github.com/github/awesome-copilot.git|existing|C指令技能模板|MIT(API)|本机已克隆于01-通用规范/AI协作规范/awesome-copilot(90清单编号5,约265MB,197 instructions/487 skills)；不重复下载，脉络直接引用
+13|e2b-dev-awesome-ai-agents|https://github.com/e2b-dev/awesome-ai-agents.git|clone|C资源导航|NOASSERTION(API)|AI自治Agent资源清单；约115MB，许可需逐仓核
