@@ -6,6 +6,7 @@
 > - 编写自己的技能：[`编写自定义Skill.md`](编写自定义Skill.md)
 > - **mattpocock 全部 47 个技能逐个说明**（用途、触发方式、选型速查、Java 落地建议）：[`mattpocock技能逐个说明.md`](mattpocock技能逐个说明.md)
 > - **Lauren Tan（poteto）pstack 34 个技能逐个说明**（14 个流程/查询技能 + 20 个原则叶技能，含选型速查、与 mattpocock 对照、Java/cb-common 落地）：[`pstack技能逐个说明.md`](pstack技能逐个说明.md)
+> - **Agent 与 Skill 的联系和区别**（运行时主体 vs 能力资产、Tool/MCP/子 Agent 辨析、选型决策树与本库映射）：[`Agent与Skill的关系.md`](Agent与Skill的关系.md)
 > - 资料来源与本次下载记录：[`参考资料/资料来源.md`](参考资料/资料来源.md)
 > - 离线快照（第三方 npm 打包，非官方 git 源）：[`参考资料/mattpocock-skills-1.3.0/`](参考资料/mattpocock-skills-1.3.0/)
 >
@@ -64,6 +65,8 @@ my-skill/
 | MCP Server | 工具调用时连接 | 外部工具/数据服务（协议） | 数据库、浏览器、GitHub、文件系统等工具接入 |
 
 > 一个 Skill 可以调用脚本（`scripts/`），但它本身不是 MCP 工具；MCP 解决“连接外部系统/提供新工具”，Skill 解决“告诉 Agent 在某类任务上按什么流程、用什么脚本和参考资料来做”。
+
+> 更系统的辨析（Agent 运行时 vs Skill 能力包、主 Agent 与子 Agent/编排、何时做成脚本/CI/Skill/子 Agent 的决策树，以及与 cb-common、聊天应用 状态机的边界）见 [`Agent与Skill的关系.md`](Agent与Skill的关系.md)。
 
 ---
 
