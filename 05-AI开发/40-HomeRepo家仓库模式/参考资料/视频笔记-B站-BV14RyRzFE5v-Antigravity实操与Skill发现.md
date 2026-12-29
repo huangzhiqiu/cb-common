@@ -277,7 +277,7 @@ UP 主在置顶评论中向观众提问：
 - 社区参考（多根工作区上下文隔离，第三方博客）：<https://antigravitylab.net/en/articles/editor/antigravity-multi-root-workspace-ai-context-separation>
 - 本库相关文档：
   - 上一篇视频笔记：[`视频笔记-B站-BV1BuWZ6REZ5-HomeRepo模式.md`](视频笔记-B站-BV1BuWZ6REZ5-HomeRepo模式.md)
-  - AIHero 中文翻译：[`AIHero官方原文链接`](AIHero官方原文链接)
+  - AIHero 官方原文：<https://www.aihero.dev/the-home-repo-pattern>（本库不转载原文/全文翻译）
   - AIHero 精读与搭建 Prompt：[`AIHero-HomeRepo精读与搭建Prompt.md`](AIHero-HomeRepo精读与搭建Prompt.md)
   - Skills 专题：[`../../43-Skills技能体系/README.md`](../../43-Skills技能体系/README.md)
   - Worktree 专题：[`../../42-GitWorktree并行开发/README.md`](../../42-GitWorktree并行开发/README.md)

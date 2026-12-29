@@ -11,7 +11,7 @@
 
 | 目录 | 收什么 | 与本目录的关系 |
 |---|---|---|
-| [`团队内部实践（仅本地留存）`](../团队内部实践（仅本地留存）/README.md) | **内部**团队分享、会议纪要、内部 Prompt | 60 收**外部**公开内容；内部会议不进 60 |
+| 团队内部实践资料（仅本地留存） | **内部**团队分享、会议记录、内部 Prompt | 仅本地留存、不随公开库分发；60 只收**外部**公开内容 |
 | [`43-Skills技能体系`](../43-Skills技能体系/README.md) | Skill 编写、安装、安全、CLI 与技能快照 | 60 只总结“某套技能/思想讲了什么”，可执行技能资产在 43 |
 | [`42-GitWorktree并行开发`](../42-GitWorktree并行开发/README.md) | 多 Agent 并行、worktree 隔离的操作与脚本 | 60 提炼“为什么要隔离/并行”，操作细节回链 42 |
 | [`40-HomeRepo家仓库模式`](../40-HomeRepo家仓库模式/README.md) | 多仓导航、Home 中枢、迁移 | 60 涉及多仓/上下文入口时回链 40 |
@@ -36,7 +36,7 @@
 
 | 编号 | 标题 | 来源 / 作者 | 类型 | 主题标签 | 主要关联 | 状态 |
 |---|---|---|---|---|---|---|
-| [01](01-盘点AI高手Skills-Matt与土豆姐.md) | 盘点外网 AI 高手的 Skills：Matt Pocock 与土豆姐（Lauren Tan）的驾驭 AI 思想 | B站 · 技术爬爬虾（2026-12-12，20:42） | 视频 | `Skills` `AI工作流` `验证` `多Agent编排` | [43](../43-Skills技能体系/README.md)、[42](../42-GitWorktree并行开发/README.md)、[50](../团队内部实践（仅本地留存）/README.md) | 已整理（无字幕，外部补充已标注） |
+| [01](01-盘点AI高手Skills-Matt与土豆姐.md) | 盘点外网 AI 高手的 Skills：Matt Pocock 与土豆姐（Lauren Tan）的驾驭 AI 思想 | B站 · 技术爬爬虾（2026-12-12，20:42） | 视频 | `Skills` `AI工作流` `验证` `多Agent编排` | [43](../43-Skills技能体系/README.md)、[42](../42-GitWorktree并行开发/README.md)、团队内部实践（仅本地留存） | 已整理（无字幕，外部补充已标注） |
 | [02](02-pstack访谈-从人肉代理到黑灯工厂.md) | pstack 作者 Lauren Tan × Matt Pocock 访谈：停止做人肉代理，按验证→环境→外循环→采样自治的信任阶梯规模化 | B站 · 山人自有GoodIdea（2026-10-04，65:36）；英文原直播 YouTube | 视频（访谈） | `验证` `Skill工程化` `内外循环` `多Agent编排` `采样评审` | [43](../43-Skills技能体系/README.md)、[42](../42-GitWorktree并行开发/README.md)、[40](../40-HomeRepo家仓库模式/README.md)、[31](../31-AGENTS专题/README.md) | 已整理（未取得官方字幕，第三方逐字稿交叉；PR 数字口径待核实） |
 | [03](03-信任曲线与GrokBot团队工作坊.md) | 信任曲线：从盯 1 个 Agent 到带十几个“数字员工”——control-glass/feature map、Benny 证据化复现、Dune 硬约束与园丁机制 | B站 · cc380 搬运（2026-10-29 上传，约 55 分钟；内容为 GrokBot 团队工作坊）；主讲 Lauren Tan | 视频（工作坊） | `信任曲线` `FeatureMap` `证据化复现` `架构约束` `外循环` `多Agent编排` | [43](../43-Skills技能体系/README.md)、[42](../42-GitWorktree并行开发/README.md)、[40](../40-HomeRepo家仓库模式/README.md)、[31](../31-AGENTS专题/README.md)、[30](../30-模板与落地/AGENTS-java-springboot-template.md) | 已整理（无官方字幕，工作坊图文+作者全集交叉；PR/Agent 数与角色编制口径已标注） |
 | [04](04-土豆姐提示词四阶路线.md) | 土豆姐的 7 条提示词：复述目标/反向采访/学术语/大胆目标/实证验收/规则瘦身的 4 阶路线（鱼皮拆解） | B站 · 程序员鱼皮（2026-12-10，7:15）；同名图文 2026-12-09 | 视频 | `提示词` `需求对齐` `实证验收` `规则瘦身` `pstack` | [43](../43-Skills技能体系/README.md)、[31](../31-AGENTS专题/README.md)、[30](../30-模板与落地/AGENTS-java-springboot-template.md) | 已整理（无官方字幕，鱼皮图文+B站专栏交叉；“7 条/8 条”口径与自述数据已标注） |

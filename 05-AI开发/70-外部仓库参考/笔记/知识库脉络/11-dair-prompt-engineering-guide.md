@@ -28,7 +28,7 @@
 |---|---|
 | 提示词方法/论文引用 | [`60-编程最佳实践`](../../../60-编程最佳实践/README.md)、[`01-liyupi 脉络`](../01-liyupi-ai-guide-知识库脉络.md) |
 | 上下文/指令/角色 | [`31-AGENTS`](../../../31-AGENTS专题/README.md)、[`43-Skills`](../../../43-Skills技能体系/README.md) |
-| 评测与回归 | [`50/04-Subagent评审`](../../../团队内部实践（仅本地留存）/04-Subagent独立代码评审.md)、[`09-claude-cookbooks`](./09-anthropics-claude-cookbooks.md) |
+| 评测与回归 | 50/04-Subagent评审（团队内部实践，仅本地留存）、[`09-claude-cookbooks`](./09-anthropics-claude-cookbooks.md) |
 
 ## 注意
 

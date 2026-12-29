@@ -99,7 +99,7 @@ flowchart TD
 
 - 第一层是**技术底座**：与具体业务无关，所有 CB 应用共享，本次先做；
 - 第二层是**业务域公共库**：在底座之上按应用域沉淀（如 chat-engine 专属的会话/引擎能力），范围 TBD；
-- 依赖方向只能从上到下：业务应用 → 业务域 业务 Starter → cb-common-starter，**禁止反向依赖**。
+- 依赖方向只能从上到下：业务应用 → 业务域业务 Starter → cb-common-starter，**禁止反向依赖**。
 
 ---
 
@@ -370,11 +370,11 @@ flowchart LR
 | # | 待确认问题 | 影响范围 | 建议默认值（供拍板） |
 |---|---|---|---|
 | 1 | 技术基线是否锁定 JDK21 + Spring Boot 4.1.x（jakarta）？是否需兼容 SB2/javax？ | 决定单基线还是 core + 多版本适配 | 是，单基线 SB4.1/4.2 + JDK21（SB2/3 OSS 均已 EOL） |
-| 2 | groupId / 版本号；`cb`、`biz` 两个前缀的准确全称；基础包是独立 Git 仓库还是 聊天应用 子模块？ | Maven 坐标、仓库与 CI 结构 | `com.cb` + 独立 Git 仓库（待 团队 确认全称） |
+| 2 | groupId / 版本号；`cb`、`biz` 两个前缀的准确全称；基础包是独立 Git 仓库还是 聊天应用子模块？ | Maven 坐标、仓库与 CI 结构 | `com.cb` + 独立 Git 仓库（待需求方确认全称） |
 | 3 | WebSocket 用 STOMP（`@MessageMapping`）还是原生 `WebSocketHandler`？是否用 SockJS？ | 决定 P5 实现路径（两种路径均已在导读给出） | 待确认；原生与 STOMP 各有一套挂载方案 |
 | 4 | 日志用文本 pattern 还是 JSON 结构化？脱敏字段范围？是否异步落盘 / 采集 ELK / 对接 SkyWalking？ | 日志格式、脱敏、存储与 APM 集成 | 默认文本 pattern（可切 JSON）；脱敏 password/token/手机号/身份证；落盘/ELK 按需 |
 | 5 | traceId 透传边界：是否含 Feign/RestTemplate、线程池/@Async、MQ（RabbitMQ/Kafka）？ | 决定 P2 范围 | 第一期含线程池/@Async + Feign；MQ 按实际使用再开 |
-| 6 | 第一期是否包含业务操作审计日志（`@OperationLog` + SpEL + 字段 DIFF）？ | 决定是否新增独立 starter | 第一期只做技术链路日志；审计放 P7 或 业务域 二期 |
+| 6 | 第一期是否包含业务操作审计日志（`@OperationLog` + SpEL + 字段 DIFF）？ | 决定是否新增独立 starter | 第一期只做技术链路日志；审计放 P7 或业务域二期 |
 
 > 这 6 项确认后即可进入 P0 工程骨架；其中第 1、3 项对结构影响最大，建议优先对齐。
 

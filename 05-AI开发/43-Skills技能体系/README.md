@@ -169,7 +169,7 @@ Skill 不只是 Markdown：它可以携带 `scripts/`、hooks、安装脚本，A
 ### 6.3 与本库 Java 工作流的结合点
 
 - `grill-with-docs` / `domain-modeling`：在大需求前对齐，并把领域术语沉淀到 `CONTEXT.md`/`GLOSSARY.md`/ADR，和本库 `40-HomeRepo` 的共享术语、`31-AGENTS` 规则互补。
-- `tdd`、`code-review`：对应本库 `团队内部实践（仅本地留存）` 的 TDD 反馈环与 Subagent 评审；Java 侧把测试命令替换为 `.\mvnw.cmd -pl <module> test`。
+- `tdd`、`code-review`：对应团队内部实践（仅本地留存）中的 TDD 反馈环与 Subagent 评审；Java 侧把测试命令替换为 `.\mvnw.cmd -pl <module> test`。
 - `implement` + `wayfinder`：适合跨多模块/多仓的大改造；配合 `42-GitWorktree` 一任务一 worktree、`40-HomeRepo` 跨仓指针。
 - `commit-and-push`、`resolving-merge-conflicts`：注意本库外层 Git 有大量无关脏改动，**不应让技能自动 `push` 或 `git add -A`**；需在 AGENTS.md/技能约束中限定只提交当前模块。
 

@@ -151,7 +151,7 @@ sequenceDiagram
 ```
 
 > **本库补充**：这条链路对应你已经在做的几件事——
-> - 需求对齐先用 `grill`/`to-spec` 类技能（见 43 与 `团队内部实践（仅本地留存）`），避免“没搞清需求就改”；
+> - 需求对齐先用 `grill`/`to-spec` 类技能（见 43 与团队内部实践，仅本地留存），避免“没搞清需求就改”；
 > - 多仓/多任务并行用 git worktree 隔离（[`../42-GitWorktree并行开发/README.md`(../../42-GitWorktree并行开发/README.md)）；
 > - 跨仓公共基座变更用 `cb-common-release-check` 技能做发版前自检（[`../43-Skills技能体系/examples/cb-common-release-check/`(../../43-Skills技能体系/examples/cb-common-release-check/SKILL.md)）；
 > - 沟通工具的 CLI 属于“外部系统接入”，本质更接近 MCP/带鉴权的脚本，**需要单独评估凭据与数据边界**，不要把消息读取权限默认开放给所有 Agent。
@@ -178,7 +178,7 @@ sequenceDiagram
 3. **出迁移计划**：确定 home 仓结构、指针字段、共享 vs 私有 skills 边界、配置分发方式、软链/复制/同步方案、灰度与回滚；计划经确认后再执行。
 4. **小步执行与验证**：先迁移一个仓/一类配置，验证 Agent 能从 home 正确跳转、技能能加载、测试与提交正常，再批量推广；保留旧文件一段时间，不急于删除。
 
-> 完整可粘贴 prompt、批准前只读、逐行报告、400 仓阈值、跨仓 issue、CI 沙箱等细节，见 [`AIHero-HomeRepo精读与搭建Prompt.md`](AIHero-HomeRepo精读与搭建Prompt.md)；英文原文与中文翻译见同目录 [`AIHero官方原文链接`](AIHero官方原文链接) 与 [`AIHero官方原文链接`](AIHero官方原文链接)。
+> 完整可粘贴 prompt、批准前只读、逐行报告、400 仓阈值、跨仓 issue、CI 沙箱等细节，见 [`AIHero-HomeRepo精读与搭建Prompt.md`](AIHero-HomeRepo精读与搭建Prompt.md)；官方原文：<https://www.aihero.dev/the-home-repo-pattern>（本库不转载原文/全文翻译）。
 
 ---
 
@@ -213,4 +213,4 @@ sequenceDiagram
 - YouTube 原视频：<https://www.youtube.com/watch?v=hWe-j78vNpc>
 - AIHero 配套文章：<https://www.aihero.dev/the-home-repo-pattern>
 - 作者推文：<https://x.com/mattpocockuk/status/2120847219788308872>
-- 本库同源文档：[`AIHero-HomeRepo精读与搭建Prompt.md`](AIHero-HomeRepo精读与搭建Prompt.md)、[`AIHero官方原文链接`](AIHero官方原文链接)
+- 本库同源文档：[`AIHero-HomeRepo精读与搭建Prompt.md`](AIHero-HomeRepo精读与搭建Prompt.md)；官方原文：<https://www.aihero.dev/the-home-repo-pattern>

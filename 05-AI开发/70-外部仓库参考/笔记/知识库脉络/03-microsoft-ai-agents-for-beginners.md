@@ -24,8 +24,8 @@
 
 | 主题 | 本库落点 |
 |---|---|
-| 上下文工程、规划、自主巡航 | [`50/01-AGENTS与Skills上下文工程`](../../../团队内部实践（仅本地留存）/01-AGENTS与Skills上下文工程.md)、[`50/02-Plan模式与Autopilot`](../../../团队内部实践（仅本地留存）/02-Plan模式与Autopilot自主巡航.md) |
-| 多 Agent / 独立评审 | [`50/04-Subagent独立代码评审`](../../../团队内部实践（仅本地留存）/04-Subagent独立代码评审.md)、[`43-Skills`](../../../43-Skills技能体系/README.md) |
+| 上下文工程、规划、自主巡航 | 50/01-AGENTS与Skills上下文工程（团队内部实践，仅本地留存）、50/02-Plan模式与Autopilot（团队内部实践，仅本地留存） |
+| 多 Agent / 独立评审 | 50/04-Subagent独立代码评审（团队内部实践，仅本地留存）、[`43-Skills`](../../../43-Skills技能体系/README.md) |
 | 工具调用 / 协议 / MCP | [`30-模板与落地`](../../../30-模板与落地/)、[`31-AGENTS专题`](../../../31-AGENTS专题/README.md)；协议以官方规范为准 |
 | 记忆、RAG、评测、生产化 | [`41-Graphify`](../../../41-Graphify代码图谱/README.md)、[`60-最佳实践`](../../../60-编程最佳实践/README.md)；生产可观测接入 cb-common 日志/trace |
 | Agent 与 Skill 的边界 | [`43/Agent与Skill的关系.md`](../../../43-Skills技能体系/Agent与Skill的关系.md) |

@@ -24,9 +24,9 @@
 
 | 官方主题 | 本库落点 |
 |---|---|
-| CLAUDE.md/指令/上下文 | [`31-AGENTS专题`](../../../31-AGENTS专题/README.md)、[`30-模板`](../../../30-模板与落地/)、[`50/01`](../../../团队内部实践（仅本地留存）/01-AGENTS与Skills上下文工程.md) |
-| 子代理/独立评审/Plan | [`50/04-Subagent评审`](../../../团队内部实践（仅本地留存）/04-Subagent独立代码评审.md)、[`50/02`](../../../团队内部实践（仅本地留存）/02-Plan模式与Autopilot自主巡航.md) |
-| Skills 生态 | [`43-Skills`](../../../43-Skills技能体系/README.md)、[`50/05-Skills清单`](../../../团队内部实践（仅本地留存）/05-团队Skills获取清单.md)、[`12-awesome-copilot`](./12-github-awesome-copilot.md) |
+| CLAUDE.md/指令/上下文 | [`31-AGENTS专题`](../../../31-AGENTS专题/README.md)、[`30-模板`](../../../30-模板与落地/)、50/01（团队内部实践，仅本地留存） |
+| 子代理/独立评审/Plan | 50/04-Subagent评审（团队内部实践，仅本地留存）、50/02（团队内部实践，仅本地留存） |
+| Skills 生态 | [`43-Skills`](../../../43-Skills技能体系/README.md)、50/05-Skills清单（团队内部实践，仅本地留存）、[`12-awesome-copilot`](./12-github-awesome-copilot.md) |
 | 评测/成本/可观测 | [`60-最佳实践`](../../../60-编程最佳实践/README.md)、cb-common 日志与 traceId、[`41-Graphify`](../../../41-Graphify代码图谱/README.md) |
 
 ## 注意

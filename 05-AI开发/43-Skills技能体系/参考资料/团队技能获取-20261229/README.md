@@ -1,6 +1,6 @@
 # 团队截图公开技能获取归档（2026-12-29）
 
-> 来源：`团队内部实践（仅本地留存）/05-团队Skills获取清单.md` 的 B 档“公开可获取”项。
+> 来源：团队内部获取清单（仅本地留存）的 B 档“公开可获取”项。
 > 用途：把本次能从公网核验并下载的技能**离线归档**，便于阅读、审计与后续安装；**不等于已安装，也不等于团队原始版本**。
 > 下载方式：`git clone --depth 1`（含 `.git` 版本锚点）。克隆子目录已被根 `.gitignore` 的 `团队技能获取-20261229/*/` 忽略，本 README 是原创索引、可入库。
 > 安全状态：**仅克隆与阅读，未执行任何脚本/hooks，未全局安装 CLI，未配置凭据。**
@@ -25,9 +25,9 @@
 2. **`karpathy-llm-wiki` 是模式的第三方实现，不是团队同名封装。** 公开实现众多（`AnalystTom/skillupgrade`、`Ar9av/obsidian-wiki`、`llm-wiki-compiler` 等），团队可能在其上加了内部目录规范或与本库知识库/`knowledge-poster` 对接。
 3. **`create-agents-md` 没有取得技能文件。** 即使重新找到，公开版也是生成 `AGENTS.md` 的 prompt；本库已有 [`31-AGENTS专题`](../../31-AGENTS专题/README.md) 与 `30` 相关模板可直接使用，不依赖该文件。
 4. 以下分类**不在本次下载范围**，因为公网无确定同名源或依赖内网：
-   - 🔒 内部/自定义 6 个：`internal-skill-flow-investigation`、`internal-skill-jvm-tuning`、`common-devops-sonarqube`、`common-devops-sonatypeiq`、`jira-confluence-tools`、`service-log`；
+   - 🔒 内部/自定义 6 个（名称已隐去，仅本地留存）；
    - ❓ 待确认 10 个：`code-comments-and-logging`、`http-exchange`、`java-test-pyramid`、`merge-risk`、`mongodb-tuning`、`production-issue-fix`、`redis-tuning`、`show-me`、`spring-integration-tests`、`spring-web-container-tuning`。
-   - 完整判断与索取话术见 [`../../团队内部实践（仅本地留存）/05-团队Skills获取清单.md`](../../团队内部实践（仅本地留存）/05-团队Skills获取清单.md)。
+   - 完整判断与索取话术见团队内部获取清单（仅本地留存）。
 
 ## 3. 安装与审计建议
 

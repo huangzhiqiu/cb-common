@@ -295,8 +295,7 @@ A：不会，职责不同。`sync-ai-rules.ps1` 解决“**同一个项目的 AG
 
 - Matt Pocock, *The Home Repo Pattern*, AI Hero（2026-11-12 更新）：<https://www.aihero.dev/the-home-repo-pattern>
   - 本库精读 + 可直接粘贴的四步搭建 Prompt（决策轮、批准前只读、逐行报告、400 仓阈值、跨仓 issue、CI 沙箱等原文增量）：[`参考资料/AIHero-HomeRepo精读与搭建Prompt.md`](参考资料/AIHero-HomeRepo精读与搭建Prompt.md)
-  - 原文离线存档（英文，抓取转 Markdown，已优化重复目录/分组格式）：[`参考资料/AIHero官方原文链接`](参考资料/AIHero官方原文链接)
-  - 中文翻译（学习用非官方译文，配置/命令保持英文原样）：[`参考资料/AIHero官方原文链接`](参考资料/AIHero官方原文链接)
+  - 版权说明：原文版权归 Matt Pocock 与 AI Hero 所有，本库不转载原文或全文翻译；请访问官方链接，本库仅保留原创精读与摘要。
 - B站视频笔记（Matt Pocock 讲解，UP：ChHsich，8分54秒；含 `settings.json` 分发、私有 skills 目录、wiki+自制 CLI、Discord→修 bug 跨仓演示、monorepo 取舍、自动 clone 与迁移四步，并标注本库补充）：[`参考资料/视频笔记-B站-BV1BuWZ6REZ5-HomeRepo模式.md`](参考资料/视频笔记-B站-BV1BuWZ6REZ5-HomeRepo模式.md)
   - 原视频：<https://www.bilibili.com/video/BV1BuWZ6REZ5/> ｜ YouTube：<https://www.youtube.com/watch?v=hWe-j78vNpc>
 - B站视频笔记（中文实操向，UP：五里墩茶社，9分38秒；含物理 monorepo／虚拟工作区／HomeRepo 三档适用边界、Antigravity 规则与 Skill 发现路径、“能力提供方仓→消费方仓→回源验证”跨仓实战，以及“能访问业务目录≠自动发现业务 Skill”的集中 vs 选择性引用决策，并标注本库补充与官方来源）：[`参考资料/视频笔记-B站-BV14RyRzFE5v-Antigravity实操与Skill发现.md`](参考资料/视频笔记-B站-BV14RyRzFE5v-Antigravity实操与Skill发现.md)

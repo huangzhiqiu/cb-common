@@ -56,10 +56,10 @@ flowchart LR
 
 | 当前阶段 | 遇到的痛点 | 优先资料 | 不建议提前做的事 |
 |---|---|---|---|
-| Lv1–Lv2 | 不知道怎么问、怎么验证、怎么把 AI 结果变成测试 | [`../60-编程最佳实践/04-土豆姐提示词四阶路线.md`](../60-编程最佳实践/04-土豆姐提示词四阶路线.md)、[`../团队内部实践（仅本地留存）/Prompt模板合集.md`](../团队内部实践（仅本地留存）/Prompt模板合集.md) | 不要先安装一堆 Skill、MCP 或 Agent 框架 |
-| Lv3 | 需求复杂、跨模块、计划容易跑偏 | [`../31-AGENTS专题/README.md`](../31-AGENTS专题/README.md)、[`../30-模板与落地/AGENTS-java-springboot-template.md`](../30-模板与落地/AGENTS-java-springboot-template.md)、[`../团队内部实践（仅本地留存）/02-Plan模式与Autopilot自主巡航.md`](../团队内部实践（仅本地留存）/02-Plan模式与Autopilot自主巡航.md) | 不要给每个小修改都套 Spec Kit 或重型流程 |
+| Lv1–Lv2 | 不知道怎么问、怎么验证、怎么把 AI 结果变成测试 | [`../60-编程最佳实践/04-土豆姐提示词四阶路线.md`](../60-编程最佳实践/04-土豆姐提示词四阶路线.md)、团队内部实践（仅本地留存） | 不要先安装一堆 Skill、MCP 或 Agent 框架 |
+| Lv3 | 需求复杂、跨模块、计划容易跑偏 | [`../31-AGENTS专题/README.md`](../31-AGENTS专题/README.md)、[`../30-模板与落地/AGENTS-java-springboot-template.md`](../30-模板与落地/AGENTS-java-springboot-template.md)、团队内部实践（仅本地留存） | 不要给每个小修改都套 Spec Kit 或重型流程 |
 | Lv3 选学 | 陌生大仓、调用链和影响面看不清 | [`../41-Graphify代码图谱/README.md`](../41-Graphify代码图谱/README.md)、[Java/Spring 实战](../41-Graphify代码图谱/03-Java-Spring多模块实战.md) | 不要把图谱结论当编译器事实，更不能据此直接删代码 |
-| Lv4 | 同一流程反复输入、多工具规则漂移、想并行任务 | [`../43-Skills技能体系/README.md`](../43-Skills技能体系/README.md)、[`../42-GitWorktree并行开发/README.md`](../42-GitWorktree并行开发/README.md)、[`../团队内部实践（仅本地留存）/04-Subagent独立代码评审.md`](../团队内部实践（仅本地留存）/04-Subagent独立代码评审.md) | 不要未审计就安装第三方 Skill/Hook；不要以为 worktree 隔离了密钥、端口和数据库 |
+| Lv4 | 同一流程反复输入、多工具规则漂移、想并行任务 | [`../43-Skills技能体系/README.md`](../43-Skills技能体系/README.md)、[`../42-GitWorktree并行开发/README.md`](../42-GitWorktree并行开发/README.md)、团队内部实践（仅本地留存） | 不要未审计就安装第三方 Skill/Hook；不要以为 worktree 隔离了密钥、端口和数据库 |
 | Lv5 | 多仓、跨仓公共基座、CI/权限/团队推广 | [`../40-HomeRepo家仓库模式/README.md`](../40-HomeRepo家仓库模式/README.md)、[`../30-模板与落地/三工具共享AGENTS.md方案.md`](../30-模板与落地/三工具共享AGENTS.md方案.md)、[`../31-AGENTS专题/scripts/check-agents.ps1`](../31-AGENTS专题/scripts/check-agents.ps1) | 不要把每个业务仓的专属命令复制到 HomeRepo 中枢 |
 | Lv6 | 流程平台化、多 Agent、评估集、内部接入包 | [`../43-Skills技能体系/编写自定义Skill.md`](../43-Skills技能体系/编写自定义Skill.md)、[`../40-HomeRepo家仓库模式/README.md`](../40-HomeRepo家仓库模式/README.md)、[`../60-编程最佳实践/README.md`](../60-编程最佳实践/README.md) | 不要为了“多 Agent”而多 Agent；先确认有重复流程、可验证结果和人工审批点 |
 
@@ -273,7 +273,7 @@ flowchart LR
 1. **Plan 会话只读调研**：输出目标、非目标、影响文件、模块依赖、测试方案、风险、兼容/迁移/回滚方案；
 2. **人工批准后，可新开实现会话**：把已确认计划作为上下文，按小步任务实现并逐项验证。
 
-这样可避免规划阶段的大量探索日志污染实现上下文。计划有误时，实现会话应停止扩大范围并说明差异，而不是自行改方案。可直接使用 [`../团队内部实践（仅本地留存）/Prompt模板合集.md`](../团队内部实践（仅本地留存）/Prompt模板合集.md) 中的 Plan 与 Autopilot 模板。
+这样可避免规划阶段的大量探索日志污染实现上下文。计划有误时，实现会话应停止扩大范围并说明差异，而不是自行改方案。可直接使用 团队内部实践（仅本地留存） 中的 Plan 与 Autopilot 模板。
 
 若任务涉及陌生大仓或公共方法影响面，可在 Plan 阶段选学 Graphify：先建小模块图谱，再随机抽查 3 条边并回到源码确认。Spring 注入、AOP、MyBatis、WebSocket、反射和 SPI 等关系可能是 `INFERRED` 或 `AMBIGUOUS`，不能直接当作确定事实。
 
@@ -358,7 +358,7 @@ flowchart LR
 | AGENTS / 规则 | 每次都需要的项目背景、命令、边界和红线 | [`../31-AGENTS专题/README.md`](../31-AGENTS专题/README.md) |
 | Skill / Command | 按需加载的重复流程、脚本、模板和检查清单 | [`../43-Skills技能体系/README.md`](../43-Skills技能体系/README.md) |
 | Hook / CI | 必须确定性执行的格式化、测试、漂移校验和危险命令拦截 | [`../30-模板与落地/三工具共享AGENTS.md方案.md`](../30-模板与落地/三工具共享AGENTS.md方案.md) |
-| Subagent | 独立上下文的探索、测试、评审或并行 worker | [`../团队内部实践（仅本地留存）/04-Subagent独立代码评审.md`](../团队内部实践（仅本地留存）/04-Subagent独立代码评审.md) |
+| Subagent | 独立上下文的探索、测试、评审或并行 worker | 团队内部实践（仅本地留存） |
 | MCP | 连接数据库、工单、CI、监控等外部系统 | 按具体工具官方文档接入，遵守最小权限 |
 
 并行处理多个独立任务时，可使用 Git Worktree 给每个 Agent 独立工作区；但 worktree 不隔离端口、数据库、Redis、密钥、全局 Git stash、共享 hook 和本地忽略配置。创建脚本见 [`../42-GitWorktree并行开发/scripts/New-AiWorktree.ps1`](../42-GitWorktree并行开发/scripts/New-AiWorktree.ps1)。
@@ -518,7 +518,7 @@ flowchart LR
 | 看 2026-12 外部资料与优化建议 | [`参考资料/外部精选与优化建议-2026-12.md`](参考资料/外部精选与优化建议-2026-12.md)（DORA、上下文工程、Spec Kit、Skills/Hooks/Subagents） |
 | 看 GitHub 精选仓库（star/许可/克隆命令） | [`参考资料/GitHub精选仓库-2026-12.md`](参考资料/GitHub精选仓库-2026-12.md)（含已克隆去重、Java+OpenCode 专项、.gitignore 追加） |
 | 需求对齐、实证验收与规则瘦身 | [`../60-编程最佳实践/04-土豆姐提示词四阶路线.md`](../60-编程最佳实践/04-土豆姐提示词四阶路线.md) |
-| Plan、Autopilot、重构、Subagent Review 与 Prompt 模板 | [`../团队内部实践（仅本地留存）/README.md`](../团队内部实践（仅本地留存）/README.md) |
+| Plan、Autopilot、重构、Subagent Review 与 Prompt 模板 | 团队内部实践（仅本地留存） |
 | 多仓中枢与仓库盘点 | [`../40-HomeRepo家仓库模式/README.md`](../40-HomeRepo家仓库模式/README.md) |
 | 代码图谱、调用链与影响面 | [`../41-Graphify代码图谱/README.md`](../41-Graphify代码图谱/README.md) |
 | Git Worktree 并行开发 | [`../42-GitWorktree并行开发/README.md`](../42-GitWorktree并行开发/README.md) |

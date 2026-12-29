@@ -18,7 +18,7 @@ one task  →  one agent  →  one branch (agent/<task>)  →  one worktree (../
 - 分支名建议统一前缀，例如 `agent/<task-slug>`、`feat/<task>`、`fix/<task>`，便于列表识别、批量清理和评审。
 - 不要让两个 Agent 共用一个 worktree，也不要让 Agent 在 worktree 里自行切到别人的分支——这正是 worktree 要避免的碰撞。
 
-> 注意：worktree 解决的是**文件与暂存区碰撞**，不保证 Agent 写的代码正确。独立 worktree 只是把“互相踩”变成“各自提交、统一评审”，AI 产出仍需按 PR 标准审查（参见 [`../团队内部实践（仅本地留存）/04-Subagent独立代码评审.md`](../团队内部实践（仅本地留存）/04-Subagent独立代码评审.md)）。
+> 注意：worktree 解决的是**文件与暂存区碰撞**，不保证 Agent 写的代码正确。独立 worktree 只是把“互相踩”变成“各自提交、统一评审”，AI 产出仍需按 PR 标准审查（参见团队内部实践（仅本地留存））。
 
 ---
 
@@ -146,7 +146,7 @@ worktree 只隔离磁盘上的工作文件，**不隔离**：
 
 为什么禁止 `git switch`：Git 会拒绝把已在别处检出的分支切到当前 worktree；但 Agent 可能尝试 `git checkout` 旧分支、`detached HEAD` 后忘记提交，导致改动随 worktree 删除而丢失。明确禁止可避免这类问题。
 
-> 相关的 Plan 模式、Autopilot 边界与子代理评审见 [`../团队内部实践（仅本地留存）/02-Plan模式与Autopilot自主巡航.md`](../团队内部实践（仅本地留存）/02-Plan模式与Autopilot自主巡航.md) 与 [`../团队内部实践（仅本地留存）/04-Subagent独立代码评审.md`](../团队内部实践（仅本地留存）/04-Subagent独立代码评审.md)。
+> 相关的 Plan 模式、Autopilot 边界与子代理评审见团队内部实践（仅本地留存） 与团队内部实践（仅本地留存）。
 
 ---
 

@@ -191,7 +191,7 @@ flowchart LR
 ```
 
 - **跨仓 vs 同仓并行**：HomeRepo（[`../40-HomeRepo家仓库模式/README.md`](../40-HomeRepo家仓库模式/README.md)）解决“一个中枢导航多个仓库”；worktree 解决“**同一个仓库**里多个任务/Agent 的工作区隔离”。跨仓的一次特性变更，通常是“每个相关仓各自一个分支/worktree”，并先合跨仓契约。
-- **AI 工作流**：先 Plan 对齐目标与文件边界，再让 Agent 在独立 worktree 自治执行；完成后用独立子代理做代码评审（[`../团队内部实践（仅本地留存）/README.md`](../团队内部实践（仅本地留存）/README.md)）。
+- **AI 工作流**：先 Plan 对齐目标与文件边界，再让 Agent 在独立 worktree 自治执行；完成后用独立子代理做代码评审（团队内部实践（仅本地留存））。
 - **规则落地**：worktree 里同样加载项目根 `AGENTS.md`（[`../31-AGENTS专题/README.md`](../31-AGENTS专题/README.md)）；建议在 AGENTS 中写明“禁止切换分支/删除 worktree、端口与数据库隔离、提交前跑测试”等约束。
 - **IDE**：VS Code 的 Agents 窗口 / Chat 会话可直接选 New Worktree；IDEA 有 Worktrees 工具窗口。详见 [`IDE操作指南-VSCode与IDEA.md`](IDE操作指南-VSCode与IDEA.md)。
 

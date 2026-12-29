@@ -8,7 +8,7 @@
 > 发布日期：2026-12-12；收录日期：2026-12-28
 > 时长：**20 分 42 秒**（接口实测 1242 秒，单 P）
 > 标签：`Skills` `AI工作流` `验证` `多Agent编排` `重构`
-> 关联专题：[`43-Skills技能体系`](../43-Skills技能体系/README.md)、[`42-GitWorktree并行开发`](../42-GitWorktree并行开发/README.md)、[`团队内部实践（仅本地留存）`](../团队内部实践（仅本地留存）/README.md)、[`31-AGENTS专题`](../31-AGENTS专题/README.md)
+> 关联专题：[`43-Skills技能体系`](../43-Skills技能体系/README.md)、[`42-GitWorktree并行开发`](../42-GitWorktree并行开发/README.md)、团队内部实践（仅本地留存）、[`31-AGENTS专题`](../31-AGENTS专题/README.md)
 > 状态：**已整理（无字幕）**——事实主要来自视频标题/简介、UP 主简介与公开二手资料交叉；具体演示命令、时间轴与逐字表述请以原视频为准。
 
 ---
@@ -141,7 +141,7 @@ sequenceDiagram
 
 > 【本库落地】
 > - 并行改动用一任务一 worktree，操作与 Windows 注意事项见 [`42-GitWorktree并行开发`](../42-GitWorktree并行开发/README.md)；
-> - 子代理做代码评审、对照 spec 把关，见 [`团队内部实践（仅本地留存）`](../团队内部实践（仅本地留存）/README.md)；
+> - 子代理做代码评审、对照 spec 把关，见团队内部实践（仅本地留存）；
 > - 多 worker 不等于可以直接合并：必须经过测试、评审与人工确认，且 worktree 不隔离凭据/网络权限，最小授权仍要做。
 
 ### 3.5 任务分级：不同任务用不同 Playbook
@@ -176,7 +176,7 @@ sequenceDiagram
 | Matt 的 Skills 工程流水线 | [`43-Skills技能体系`](../43-Skills技能体系/README.md)、[`mattpocock技能逐个说明`](../43-Skills技能体系/mattpocock技能逐个说明.md)、官方 main 快照 `参考资料/mattpocock-skills-main/` | 已系统整理；官方源码已离线下载 |
 | 土豆姐 `pstack` / `/poteto-mode` / playbook | 暂无专门目录；候选下载 `cursor/plugins` 的 `pstack/` | **待办**：可在 43 或 60 下载并逐技能拆解（见 §6） |
 | 纠错落到代码/测试/架构约束 | [`30-模板与落地`](../30-模板与落地/AGENTS-java-springboot-template.md)、[`31-AGENTS专题`](../31-AGENTS专题/README.md)、`cb-common-release-check` | 可进一步补 ArchUnit/Enforcer/Checkstyle 示例 |
-| 先深入、计划与规格先行 | [`团队内部实践（仅本地留存）`](../团队内部实践（仅本地留存）/README.md)（plan/Autopilot）、43 的 grill/to-spec | 已覆盖理念；可补 Java 版 spec 模板 |
+| 先深入、计划与规格先行 | 团队内部实践（仅本地留存）（plan/Autopilot）、43 的 grill/to-spec | 已覆盖理念；可补 Java 版 spec 模板 |
 | 多 worker/并行/隔离/评审 | [`42-GitWorktree并行开发`](../42-GitWorktree并行开发/README.md)、50 的子代理评审 | 已覆盖操作层；多模型编排可另立专题 |
 | 验证是瓶颈、测试优先 | 43 的 `tdd`/`code-review`、30 的测试命令 | 可结合 cb-common 补集成测试与覆盖率门禁 |
 | 跨仓/多项目协作 | [`40-HomeRepo家仓库模式`](../40-HomeRepo家仓库模式/README.md) | 已覆盖导航与中枢；pstack 若涉及多仓可回链 |
@@ -205,4 +205,4 @@ sequenceDiagram
 - pstack 工作流与安装说明（Cloudsail，2026-11）：<https://cloudsail.com/blog/pstack-workflows/>
 - 演讲数据报道（Sulat，2026-11-16）：<https://news.sulat.com/2026/11/16/lauren-tan-ai-engineer-talk/>
 - 社区移植包说明（含 pstack 机制概述，非官方）：<https://www.npmjs.com/package/pi-pstack-workflow-kit>
-- 本库关联：[`43-Skills技能体系`](../43-Skills技能体系/README.md)、[`42-GitWorktree并行开发`](../42-GitWorktree并行开发/README.md)、[`团队内部实践（仅本地留存）`](../团队内部实践（仅本地留存）/README.md)
+- 本库关联：[`43-Skills技能体系`](../43-Skills技能体系/README.md)、[`42-GitWorktree并行开发`](../42-GitWorktree并行开发/README.md)、团队内部实践（仅本地留存）

@@ -69,7 +69,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$ai\30-模板与落地\open
 | 让 AI 看懂中大型 Java 仓调用链 | [`41-Graphify代码图谱/README.md`](41-Graphify代码图谱/README.md)（CLI/skill/MCP + Spring 盲区说明） |
 | 多个 AI 并行改同一个仓、隔离工作区 | [`42-GitWorktree并行开发/README.md`](42-GitWorktree并行开发/README.md)（一任务一 worktree、AI 最佳实践、VS Code/IDEA 操作、PowerShell 建仓脚本） |
 | 把重复流程封装成可自动触发的技能 | [`43-Skills技能体系/README.md`](43-Skills技能体系/README.md)（SKILL.md 规范、skills CLI、mattpocock 技能集、Java 发版自检样例） |
-| 落地 Plan/Autopilot、重构、子代理评审 | [`团队内部实践（仅本地留存）/README.md`](团队内部实践（仅本地留存）/README.md) 与 [Prompt 合集](团队内部实践（仅本地留存）/Prompt模板合集.md) |
+| 落地 Plan/Autopilot、重构、子代理评审 | 团队内部实践资料仅本地留存、不随公开仓库分发；公开能力见 [`42`](42-GitWorktree并行开发/README.md)、[`43`](43-Skills技能体系/README.md) |
 | 看外部视频/文章的最佳实践总结 | [`60-编程最佳实践/README.md`](60-编程最佳实践/README.md)（外部内容持续提炼、统一模板与索引） |
 | 找综合 AI 学习路线/教程/资源整仓 | [`70-外部仓库参考/README.md`](70-外部仓库参考/README.md)（独立克隆索引，持续追加；首仓 liyupi/ai-guide） |
 | 深挖通用规范原文 | [`01-通用规范/README.md`](01-通用规范/README.md) |
@@ -105,7 +105,6 @@ flowchart LR
 ├── 41-Graphify代码图谱/     本地代码知识图谱：安装/命令/Java 实战/原理风险
 ├── 42-GitWorktree并行开发/   多 Agent 并行工作区隔离、AI 最佳实践、IDE 操作、建仓脚本
 ├── 43-Skills技能体系/       Agent Skill 编写/安装/安全、skills CLI、mattpocock 技能集快照与 Java 样例
-├── 团队内部实践（仅本地留存）/  团队 分享整理：Plan/Autopilot、重构、子代理评审、Prompt
 ├── 60-编程最佳实践/        外部视频/文章/演讲的结构化总结（编号索引 + 模板，持续追加）
 ├── 70-外部仓库参考/        通用学习/指南/资源类整仓克隆（独立索引 + 笔记，持续追加；首仓 liyupi-ai-guide）
 └── 90-维护与仓库清单/       20 仓清单、更新瘦身、Git 忽略说明、重组方案归档

@@ -372,7 +372,7 @@ java -jar target\cb-common-consumer-demo-1.0.0-SNAPSHOT.jar
 
 | 请求 | 结果 |
 |---|---|
-| `GET /consumer/hello?name=团队`（无 header） | 200，自动生成并回写 `X-Trace-Id=d2e121e17214444daa0878bfa66ad098` |
+| `GET /consumer/hello?name=demo`（无 header） | 200，自动生成并回写 `X-Trace-Id=d2e121e17214444daa0878bfa66ad098` |
 | `GET /consumer/hello?name=world`（带 `X-Trace-Id: consumer-fixed-001`） | 200，响应头原样回写 `consumer-fixed-001` |
 | `POST /consumer/echo` | 200，自动生成 traceId，返回 `{"data":"consumer-echo:hi","code":0}` |
 

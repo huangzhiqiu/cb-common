@@ -22,7 +22,7 @@
 | 排查疑难 bug、性能回退 | `diagnosing-bugs` | `research`（查资料） |
 | 设计模块边界/接口、找架构坏味道 | `codebase-design`、`improve-codebase-architecture` | `prototype` 先验证形态 |
 | 固化领域术语/统一语言/ADR | `domain-modeling` | `grill-with-docs`（边问边写） |
-| 对改动做双轴代码评审 | `code-review` | 并行子代理（见 `团队内部实践（仅本地留存）`） |
+| 对改动做双轴代码评审 | `code-review` | 并行子代理（见团队内部实践，仅本地留存） |
 | 提交并推送 | `commit-and-push` | `git-guardrails-claude-code` 防危险命令 |
 | 处理 merge/rebase 冲突 | `resolving-merge-conflicts` | — |
 | 调研某个技术问题并留档 | `research` | — |
@@ -175,7 +175,7 @@ flowchart LR
 
 1. **技能不含 Java 命令**：`tdd`、`implement`、`code-review` 只给流程，具体测试/构建命令要由项目 `AGENTS.md` 提供（如 `.\mvnw.cmd -pl <module> test`、`mvn validate`），否则 Agent 会按通用习惯猜测。
 2. **提交安全优先于自动化**：`commit-and-push` 会拉远端并 push，而外层 Git 仓有大量无关脏改动。应在 `AGENTS.md`/技能约束中明确“只精确暂存当前模块路径、禁止 `git add -A`、push 前需用户确认”；必要时用 `git-guardrails-claude-code` 加 hook（仅 Claude Code）。
-3. **`code-review` 正好对应你的评审诉求**：双轴中的 Standards 对照 cb-common 编码/BOM/Enforcer 规范，Spec 对照原始需求；可作为“spawn 子代理做 code review”的标准 prompt 模板（见 `团队内部实践（仅本地留存）`）。
+3. **`code-review` 正好对应你的评审诉求**：双轴中的 Standards 对照 cb-common 编码/BOM/Enforcer 规范，Spec 对照原始需求；可作为“spawn 子代理做 code review”的标准 prompt 模板（见团队内部实践，仅本地留存）。
 4. **领域沉淀**：cb-common 的模块术语、BOM/Starter/版本守卫等概念用 `domain-modeling` 维护到 `CONTEXT.md`/ADR，与 `40-HomeRepo` 的共享术语一致。
 5. **不必安装全部 47 个**：建议先装 `setup-matt-pocock-skills` + `grill-with-docs`、`to-spec`、`to-tickets`、`implement`、`tdd`、`code-review`、`commit-and-push`、`diagnosing-bugs`；前端/TS/写作/Obsidian/废弃类按需再开。安装方式与安全审查见 [`README.md`](README.md)。
 
