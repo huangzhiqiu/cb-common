@@ -185,7 +185,7 @@ powershell -NoProfile -ExecutionPolicy Bypass `
 flowchart LR
     H["40 HomeRepo<br/>跨仓导航/中枢"] -->|每个业务仓内部<br/>可再开多个 worktree| W["42 Git Worktree<br/>同仓多任务隔离"]
     W -->|独立分支提交/评审| T["30 模板与落地<br/>AGENTS 规则/sync 脚本"]
-    W -->|Plan 对齐后并行| P["50 团队 AI 实践<br/>Plan/Autopilot/Subagent Review"]
+    W -->|Plan 对齐后并行| P["团队内部实践<br/>Plan/Autopilot/Subagent Review"]
     W -->|Java 多模块构建/端口| J["30 Java 模板<br/>Maven/测试/提交规范"]
     W -->|大仓结构影响面| G["41 Graphify<br/>改动调用链核验"]
 ```

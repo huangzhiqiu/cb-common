@@ -98,7 +98,7 @@ flowchart TD
 | 失败→lint/类型/架构约束 | Enforcer/ArchUnit/SpotBugs；[`31`](../31-AGENTS专题/README.md) | 待补 ArchUnit 模块边界示例 |
 | 内/外循环、外部上下文接入 | [`40-HomeRepo`](../40-HomeRepo家仓库模式/README.md)、Issue 模板 | 待设计缺陷反馈→复现→修复的标准流程 |
 | coordinator、批量聚合、并行隔离 | [`42-GitWorktree`](../42-GitWorktree并行开发/README.md)、团队内部实践（仅本地留存） | 多 Agent 编排方案待沉淀 |
-| 采样评审、合并后纠偏 | 代码评审规范（待建）、`cb-common-release-check` | 可在 50 或 30 增加“采样+规则纠偏”流程 |
+| 采样评审、合并后纠偏 | 代码评审规范（待建）、`cb-common-release-check` | 可在 30 增加“采样+规则纠偏”流程 |
 | recall：历史会话→skill | [`43`](../43-Skills技能体系/README.md)、[`31`](../31-AGENTS专题/README.md) | 可做会话复盘→规则的模板 |
 | 单向门/可验证性/自动合并边界 | 发布检查、回滚与灰度 | 与发布流程/发布检查 skill 合并设计 |
 

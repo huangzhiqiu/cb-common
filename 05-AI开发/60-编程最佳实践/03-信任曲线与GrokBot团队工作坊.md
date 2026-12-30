@@ -92,7 +92,7 @@ flowchart LR
 | 架构/CI 硬约束 | Enforcer/ArchUnit/SpotBugs；31 AGENTS；30 | 待补模块边界与禁用 API 测试 |
 | 技能 eval/盲测 | 43、30；`cb-common-release-check` | 可建 skill 评测集与通过率记录 |
 | 园丁扫描/代码即记忆 | 31、60 外部实践；定期重构 | 可做只读坏模式扫描清单 |
-| 多 Agent 编排与隔离 | 42 worktree、50 团队实践、40 中枢 | 协调者/worker/验证角色待沉淀 |
+| 多 Agent 编排与隔离 | 42 worktree、团队内部实践、40 中枢 | 协调者/worker/验证角色待沉淀 |
 | 采样评审与自动合并边界 | 发布检查、回滚/灰度；02 篇 | 与发布流程合并设计 |
 
 ## 6. 边界、数据可信度与待核实

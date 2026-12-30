@@ -104,7 +104,7 @@ flowchart LR
     R -->|通过| H["人工确认 + CI"]
 ```
 
-评审 Subagent 应**默认只读、不直接改代码、不提交**，避免“自己写、自己批”的盲区；它的价值是独立上下文和不同关注点（正确性、安全、性能、可维护性、测试缺口）。本库实战见 [`50/04-Subagent独立代码评审.md`](../../50-团队AI实践-20261224/04-Subagent独立代码评审.md)。
+评审 Subagent 应**默认只读、不直接改代码、不提交**，避免“自己写、自己批”的盲区；它的价值是独立上下文和不同关注点（正确性、安全、性能、可维护性、测试缺口）。本库实战见团队内部实践：Subagent独立代码评审（仅本地留存）。
 
 ### 4.3 流水线（pipeline）与编排者/工作者
 
@@ -213,8 +213,8 @@ flowchart TD
 
 | 实践 | 位置 |
 |---|---|
-| 独立代码评审子代理流程与交接格式 | [`../../50-团队AI实践-20261224/04-Subagent独立代码评审.md`](../../50-团队AI实践-20261224/04-Subagent独立代码评审.md) |
-| Plan/Autopilot 的自主边界与人工卡点 | [`../../50-团队AI实践-20261224/02-Plan模式与Autopilot自主巡航.md`](../../50-团队AI实践-20261224/02-Plan模式与Autopilot自主巡航.md) |
+| 独立代码评审子代理流程与交接格式 | 团队内部实践：Subagent独立代码评审（仅本地留存） |
+| Plan/Autopilot 的自主边界与人工卡点 | 团队内部实践：Plan模式与Autopilot自主巡航（仅本地留存） |
 | 多 worktree 并行与隔离边界 | [`../../42-GitWorktree并行开发/README.md`](../../42-GitWorktree并行开发/README.md) |
 | 编排/worker/arena 等外部参考（只读快照） | [`../../43-Skills技能体系/`](../../43-Skills技能体系/README.md) 中 pstack、awesome-copilot 等 |
 | 何时用子代理 vs Skill/脚本/服务 | [`../../43-Skills技能体系/Agent与Skill的关系.md`](../../43-Skills技能体系/Agent与Skill的关系.md) §5.4、§6 |
@@ -250,4 +250,4 @@ flowchart TD
 ## 10. 参考与时效
 
 - 多智能体编排、上下文隔离、最小权限与可观测性为通用工程实践；各工具的 Subagent/Agent 定义目录、字段、并发与权限行为以官方文档和本机版本为准（[`../术语表.md`](../术语表.md)）。
-- 本库：[`07-AGENTS、Agent 与 Subagent 的关系`](../07-AGENTS-Agent-Subagent关系.md)、[`02-Agent运行时原理与最佳实践`](02-Agent运行时原理与最佳实践.md)、[`../../50-团队AI实践-20261224/04-Subagent独立代码评审.md`](../../50-团队AI实践-20261224/04-Subagent独立代码评审.md)。
+- 本库：[`07-AGENTS、Agent 与 Subagent 的关系`](../07-AGENTS-Agent-Subagent关系.md)、[`02-Agent运行时原理与最佳实践`](02-Agent运行时原理与最佳实践.md)、团队内部实践：Subagent独立代码评审（仅本地留存）。

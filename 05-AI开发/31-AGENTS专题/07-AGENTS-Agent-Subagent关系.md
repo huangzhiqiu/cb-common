@@ -131,7 +131,7 @@ flowchart TD
 
 这套判断与 [`43 · §6 决策树`](../43-Skills技能体系/Agent与Skill的关系.md) 一致；本库的实战样例：
 
-- 独立评审子代理流程：[`50-团队AI实践-20261224/04-Subagent独立代码评审.md`](../50-团队AI实践-20261224/04-Subagent独立代码评审.md)；
+- 独立评审子代理流程：团队内部实践：Subagent独立代码评审（仅本地留存）；
 - 主 Agent/子代理/编排的概念辨析：[`43 · §5.4`](../43-Skills技能体系/Agent与Skill的关系.md)；
 - Java 后端完整 AGENTS 条款：[`30-模板与落地/AGENTS-java-springboot-template.md`](../30-模板与落地/AGENTS-java-springboot-template.md)。
 
@@ -144,7 +144,7 @@ flowchart TD
 | 项目级规则文件 | 根 [`AGENTS.md`](../../AGENTS.md)、[`31/examples/`](examples/README.md) | 含提交前版权/保密确认与 `.gitignore` 红线 |
 | 规则怎么写/放哪/多工具同步 | [`31`](./README.md) 的 01–06 | 层级加载、写作裁剪、单一事实源、体检与练习 |
 | 主 Agent 运行时 | Claude Code / opencode / VS Code / IDEA 中的会话 | 具体能力与目录随工具版本变化 |
-| Subagent 编排 | [`50/04-Subagent独立代码评审`](../50-团队AI实践-20261224/04-Subagent独立代码评审.md)、[`43 · §5.4`](../43-Skills技能体系/Agent与Skill的关系.md) | 独立上下文评审；pstack coordinator/worker 等仅作参考快照 |
+| Subagent 编排 | 团队内部实践：Subagent独立代码评审（仅本地留存）、[`43 · §5.4`](../43-Skills技能体系/Agent与Skill的关系.md) | 独立上下文评审；pstack coordinator/worker 等仅作参考快照 |
 | Skill 能力包 | [`43-Skills技能体系`](../43-Skills技能体系/README.md) | 被 Agent/Subagent 按需加载的流程资产 |
 | 硬约束执行 | `.githooks/pre-commit`、CI、Maven Enforcer/ArchUnit、`.gitignore` | 能机器判定的规则优先变硬，不依赖模型自觉 |
 | 环境隔离 | [`42-GitWorktree并行开发`](../42-GitWorktree并行开发/README.md) | worktree 隔离工作区，但不自动隔离网络与密钥 |
@@ -161,5 +161,5 @@ flowchart TD
 
 - 本专题：[`01-从零认识AGENTS.md`](01-从零认识AGENTS.md.md)、[`02-文件放哪`](02-文件放哪-层级与加载机制.md)、[`03-怎么写好一份AGENTS.md`](03-怎么写好一份AGENTS.md.md)、[`04-多工具适配`](04-多工具适配与单一事实源.md)、[`术语表`](术语表.md)
 - 概念延伸：[`43/Agent与Skill的关系.md`](../43-Skills技能体系/Agent与Skill的关系.md)（§5.2 AGENTS.md vs Skill、§5.4 Agent vs Sub-agent、§6 决策树）
-- 实战：[`50/04-Subagent独立代码评审.md`](../50-团队AI实践-20261224/04-Subagent独立代码评审.md)
+- 实战：团队内部实践：Subagent独立代码评审（仅本地留存）
 - 官方：<https://agents.md/>

@@ -63,7 +63,7 @@ flowchart LR
 ### 3.3 提示词、指令与 Skill/Agent 模板
 
 - **11 Prompt Engineering Guide**：系统方法与论文；与本库 60-04、31 AGENTS、43 Skills 互相印证。
-- **12 awesome-copilot（复用）**：直接检索 `skills/`、`agents/`、`instructions/`，是 43 技能体系与 50 团队实践的外部来源；新增技能仍需按 43 §5 审计。
+- **12 awesome-copilot（复用）**：直接检索 `skills/`、`agents/`、`instructions/`，是 43 技能体系与团队内部实践的外部来源；新增技能仍需按 43 §5 审计。
 - **13 awesome-ai-agents**：当“找还有哪些 Agent 项目/框架”的导航页，不适合作为教程精读。
 
 ---
@@ -118,5 +118,5 @@ flowchart LR
 ## 7. 待办
 
 - [ ] 复核 `datawhalechina/llm-universe` 的准确许可（仓库主页/作者声明），并在 70 总表与 90 清单补登。
-- [x] 02–13 已拆单仓脉络（2026-12-29，见 §6）；后续逐篇精读时，把可执行结论回链 30/31/43/50/60。
+- [x] 02–13 已拆单仓脉络（2026-12-29，见 §6）；后续逐篇精读时，把可执行结论回链 30/31/43/60。
 - [ ] 12 awesome-copilot 已在 01 区；如在 70 区需要独立入口，可在 70 README 做相对链接，不做第二份克隆。

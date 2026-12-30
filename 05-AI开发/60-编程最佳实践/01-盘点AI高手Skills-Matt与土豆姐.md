@@ -160,8 +160,8 @@ sequenceDiagram
 
 1. **先给高频纠错建“可执行检查”清单**：列出最近被纠正最多的 5 类问题，逐类判断能否变成测试、ArchUnit/Enforcer、formatter、CI 门禁或提交钩子；不能自动化的再写进 `AGENTS.md`。
 2. **每个跨模块改动带验证命令**：在任务说明/技能里写清 `mvnw test`、依赖收敛、BOM 校验、发版自检等命令与通过标准；参考 [`cb-common-release-check`](../43-Skills技能体系/examples/cb-common-release-check/SKILL.md)。
-3. **大需求先规格与拆票**：用 plan/规格模式对齐目标、验收与边界，再拆成可独立验证的小工单（对应 50 的 plan/autopilot 与 43 的 `to-spec`/`to-tickets`）。
-4. **并行任务一律 worktree 隔离**：一个任务一个 worktree，完成后跑测试与子代理评审，人工确认后再合入；不自动 `push`、不 `git add -A`（见 42/50）。
+3. **大需求先规格与拆票**：用 plan/规格模式对齐目标、验收与边界，再拆成可独立验证的小工单（对应团队内部实践中的 plan/autopilot 与 43 的 `to-spec`/`to-tickets`）。
+4. **并行任务一律 worktree 隔离**：一个任务一个 worktree，完成后跑测试与子代理评审，人工确认后再合入；不自动 `push`、不 `git add -A`（见 42）。
 5. **建立“技能/Playbook 索引”**：把团队反复做的发版、重构、修 bug、跨仓改动沉淀为 Skill，而不是散落在聊天记录；新增技能按 43 的编写规范与安全审查流程入库。
 6. **度量验证投入**：记录缺陷是否在 CI/测试阶段被拦截、回滚率、评审轮次等，用数据判断“哪些规则值得自动化”，而不是凭感觉加文档。
 

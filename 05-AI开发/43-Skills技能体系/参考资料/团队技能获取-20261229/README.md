@@ -43,4 +43,4 @@
 1. 网络恢复后重新定位 `create-agentsmd`（在 `github/awesome-copilot` 仓库内搜索 `create-agentsmd`，或用 `npx skills find create-agents`），并把文件放入 `create-agents-md/`；该目录已被忽略，第三方原文不入库。
 2. 向分享者索取团队原始技能包（尤其 `agent-browser`、`karpathy-llm-wiki` 与 C/D 档），拿到后在本分组新建 `team-<name>/` 或 `43/参考资料/团队技能/` 并逐技能写说明。
 3. 若确认 `show-me` 即 pstack 的 `show-me-your-work`，直接复用 `pstack-skills-main` 快照，无需另下载。
-4. 本次改动（`.gitignore`、`资料来源.md`、`50/05` 清单、本 README）均**未提交 git**；需要提交时按既有习惯先核对 `git status` 与 `git diff`，再经确认分组 commit。
+4. 本次改动（`.gitignore`、`资料来源.md`、`团队内部实践文档（仅本地留存）` 清单、本 README）均**未提交 git**；需要提交时按既有习惯先核对 `git status` 与 `git diff`，再经确认分组 commit。

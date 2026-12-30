@@ -104,17 +104,17 @@ flowchart TD
 | 主题 | 仓库内路径（相对 `liyupi-ai-guide/`） | 为什么读 / 本库映射 |
 |---|---|---|
 | 心法与对话 | `Vibe Coding 零基础教程/30 经验技巧/01 Vibe Coding 五大核心心法.md`、`02 Vibe Coding 对话工程技巧.md` | 提示词/上下文基础；对应 60-04、31 AGENTS |
-| 上下文与幻觉 | `.../30 经验技巧/03 Vibe Coding 上下文管理技巧.md`、`04 Vibe Coding 幻觉和死循环处理.md` | 与 50 团队实践的计划/授权/验证循环、60“把规则变硬”互证 |
+| 上下文与幻觉 | `.../30 经验技巧/03 Vibe Coding 上下文管理技巧.md`、`04 Vibe Coding 幻觉和死循环处理.md` | 与团队内部实践的计划/授权/验证循环、60“把规则变硬”互证 |
 | 质量与重构 | `.../30 经验技巧/06 Vibe Coding 代码质量保障.md`、`07 Vibe Coding 代码重构技巧.md`、`08 性能优化技巧.md`、`09 安全防护技巧.md` | 对应 cb-common 的测试/日志/CI 质量门禁与 43 评审类技能 |
-| 团队协作 | `.../30 经验技巧/11 Vibe Coding 团队协作技巧.md`；`30 经验技巧/大厂 AI 编程经验/`（Anthropic 大规模迁移、人机协作、提示词精简） | 对应 50 团队 AI 实践、Subagent 独立评审、AGENTS 规范 |
+| 团队协作 | `.../30 经验技巧/11 Vibe Coding 团队协作技巧.md`；`30 经验技巧/大厂 AI 编程经验/`（Anthropic 大规模迁移、人机协作、提示词精简） | 对应团队内部实践、Subagent 独立评审、AGENTS 规范 |
 | 需求澄清技能 | `.../30 经验技巧/用 grill-me 让 AI 拷问你的需求.md` | 本库 43 已归档 `grill-me`/`grilling` 源码，可对照原文 |
-| Harness/Loop | `.../30 经验技巧/Harness Engineering 保姆级教程.md`、`Loop Engineering 保姆级教程.md` | 与 50 Plan 模式/Autopilot、43 技能体系相关，概念需结合本库落地 |
+| Harness/Loop | `.../30 经验技巧/Harness Engineering 保姆级教程.md`、`Loop Engineering 保姆级教程.md` | 与团队内部实践中的 Plan 模式/Autopilot、43 技能体系相关，概念需结合本库落地 |
 | 编程进阶 | `Vibe Coding 零基础教程/40 编程学习/MCP 服务开发.md`、`AI 编程技术栈速查.md`、`团队研发规范.md`、`04 AI 编程技术.md` | MCP/技术栈/团队规范；与 30/31/41 关联 |
-| Claude Code 配置 | `Vibe Coding 零基础教程/10 编程工具/Claude Code/用好 CLAUDE.md 让 AI 编程效率翻倍.md`、`Claude Code 配置哲学：七种指令方式全解析.md`、`Claude Code 验证循环实战教程.md` | 31 AGENTS、30 模板、50-01 上下文工程 |
-| 通用技能库 | `.../10 编程工具/工具实战/Agent Skills：通用 AI 技能库.md`、`Matt Pocock Skills：真实工程技能库.md`、`Superpowers：核心技能库.md`、`i-have-adhd：精简 AI 输出的技能.md` | 43 技能体系（mattpocock、pstack、团队清单 50/05） |
+| Claude Code 配置 | `Vibe Coding 零基础教程/10 编程工具/Claude Code/用好 CLAUDE.md 让 AI 编程效率翻倍.md`、`Claude Code 配置哲学：七种指令方式全解析.md`、`Claude Code 验证循环实战教程.md` | 31 AGENTS、30 模板、团队内部实践：上下文工程（仅本地留存） |
+| 通用技能库 | `.../10 编程工具/工具实战/Agent Skills：通用 AI 技能库.md`、`Matt Pocock Skills：真实工程技能库.md`、`Superpowers：核心技能库.md`、`i-have-adhd：精简 AI 输出的技能.md` | 43 技能体系（mattpocock、pstack、团队 Skills 获取清单（仅本地留存）） |
 | 规范驱动开发 | `.../工具实战/OpenSpec：轻量规范开发框架.md`、`Spec-kit：规范驱动开发框架.md` | 与 AGENTS/规约先行、计划-执行流程相关；评估是否引入 |
 | 开源 CLI/IDE | `.../工具实战/OpenCode：开源免费的 AI 命令行工具实测.md`、`在 IDEA 中使用 AI 编程.md`、`VSCode + GitHub Copilot：微软全家桶的 AI 编程实战.md` | 用户当前 Java/IDEA 工作流；注意版本与许可 |
-| Agent 平台 | `OpenClaw 保姆级教程/10 OpenClaw Skills 技能系统.md`、`12 OpenClaw 多 Agent 协作.md`、`13 OpenClaw 记忆管理与成本控制.md`、`14 OpenClaw 安全指南.md` | 43/50/31；外部平台实践，内网落地以公司方案为准 |
+| Agent 平台 | `OpenClaw 保姆级教程/10 OpenClaw Skills 技能系统.md`、`12 OpenClaw 多 Agent 协作.md`、`13 OpenClaw 记忆管理与成本控制.md`、`14 OpenClaw 安全指南.md` | 43/31；外部平台实践，内网落地以公司方案为准 |
 | 概念体系 | `Vibe Coding 零基础教程/70 AI 编程概念大全/AI Agent 进化史详解.md`、`Personal Agent 详解.md`、`Super-agent 详解.md`、`AI 动态工作流详解.md` | 建立术语共识；与 43《Agent 与 Skill 的关系》互补 |
 | 学习路线 | `Vibe Coding 零基础教程/02 AI 编程学习路线.md`、`40 编程学习/01 编程学习路线.md` | 00 新手路线的外部补充；按 Java 后端裁剪 |
 
@@ -127,7 +127,7 @@ flowchart TD
 | 鱼皮仓库的主题 | 本库已有位置 | 关系 / 待办 |
 |---|---|---|
 | 提示词、对话、上下文、幻觉 | [`60-编程最佳实践`](../../60-编程最佳实践/README.md)、团队内部实践（仅本地留存）、[`31-AGENTS专题`](../../31-AGENTS专题/README.md) | 60-04 已提炼土豆姐；可继续把 30 经验技巧逐篇对照，**只提炼与 Java 工程相关的硬规则** |
-| Skills / Agent 技能库 | [`43-Skills技能体系`](../../43-Skills技能体系/README.md)、50/05-团队Skills获取清单（团队内部实践，仅本地留存） | 已归档 mattpocock、pstack、graphify 等；鱼皮文中的 `Agent Skills`/`Superpowers`/`i-have-adhd` 可作为**新候选来源**，需按 43 §5 审计后再克隆 |
+| Skills / Agent 技能库 | [`43-Skills技能体系`](../../43-Skills技能体系/README.md)、团队内部实践：团队Skills获取清单（仅本地留存） | 已归档 mattpocock、pstack、graphify 等；鱼皮文中的 `Agent Skills`/`Superpowers`/`i-have-adhd` 可作为**新候选来源**，需按 43 §5 审计后再克隆 |
 | AGENTS.md / CLAUDE.md / 指令方式 | [`31-AGENTS专题`](../../31-AGENTS专题/README.md)、[`30-模板与落地`](../../30-模板与落地/) | 用鱼皮的七种指令方式/验证循环反查本库模板是否覆盖；不直接照搬其工具特定语法到多工具通用模板 |
 | MCP / Spring AI / 后端技术栈 | [`41-Graphify代码图谱`](../../41-Graphify代码图谱/README.md)、cb-common 工程（02 参考资料/03 starter） | MCP 与 Spring AI 版本时效性强，引用注明采集日；优先官方文档与公司 BOM |
 | 代码质量、测试、重构、安全 | 60 最佳实践、cb-common 的 CI/测试/日志切面 | 鱼皮是通用建议，落地仍以本库“可执行约束（CI/测试/Enforcer）+ 技能流程”为准 |
@@ -135,7 +135,7 @@ flowchart TD
 | 产品变现 / SEO / 出海 | 无（与主业弱相关） | 仅在用户做独立产品时单开专题；本次不展开 |
 | 行业资讯 / 模型动态 | 无长期沉淀 | 按月归档在原仓即可；需要结论时用知识海报/60 流程单独总结并标日期 |
 
-**反向贡献建议**：若精读后形成可执行结论，应更新到对应专题（30/31/43/50/60），而不是把长篇原文复制进本库——原仓已在本地且被 `.gitignore` 忽略，本库存“索引 + 提炼 + 可执行资产”。
+**反向贡献建议**：若精读后形成可执行结论，应更新到对应专题（30/31/43/60），而不是把长篇原文复制进本库——原仓已在本地且被 `.gitignore` 忽略，本库存“索引 + 提炼 + 可执行资产”。
 
 ---
 
@@ -149,7 +149,7 @@ flowchart TD
    git -C "<同上>" log -1 --format="%h %ci"
    ```
    更新后若目录结构/文章量明显变化，修订第 2 节数字与第 4 节篇目，并在文件头更新版本锚点与整理日期。
-4. **许可**：衍生笔记同样受 CC BY-NC-SA 影响，**不得商用、不得公开分发原文或大段翻译**；本库仅个人学习，且推送公开 GitHub 前按 `50/README.md` 的保密口径审查（本文件不含公司内网信息）。
+4. **许可**：衍生笔记同样受 CC BY-NC-SA 影响，**不得商用、不得公开分发原文或大段翻译**；本库仅个人学习，且推送公开 GitHub 前按 `团队内部实践说明（仅本地留存）` 的保密口径审查（本文件不含公司内网信息）。
 
 ---
 
@@ -166,6 +166,6 @@ flowchart TD
 
 ## 8. 待办（可选）
 
-- [ ] 精读 `30 经验技巧/02-04、06-07、11` 与 `10 工具实战/Agent Skills、Matt Pocock Skills、Superpowers`，把可执行条目回链到 43/50/60。
+- [ ] 精读 `30 经验技巧/02-04、06-07、11` 与 `10 工具实战/Agent Skills、Matt Pocock Skills、Superpowers`，把可执行条目回链到 43/60。
 - [ ] 评估 `OpenSpec`/`Spec-kit` 与本库“计划-执行-评审”流程的差异，必要时在 31 或 50 新增一篇对比。
 - [ ] 若实际使用 OpenClaw，再单独建一份安装/配置笔记（含内网与安全边界），不与本脉络混写。

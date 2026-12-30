@@ -3,7 +3,7 @@
 > 仓库：<https://github.com/github/awesome-copilot>
 > **本机位置（复用）**：[`../../../01-通用规范/AI协作规范/awesome-copilot/`](../../../01-通用规范/AI协作规范/awesome-copilot/)（90 第三方清单编号 5，2026-12-25 克隆，约 265 MB）
 > 许可：MIT（GitHub API）｜形态：GitHub 官方社区的 instructions、agents、**skills**、prompts 与配置合集。
-> 关联：[`43-Skills技能体系`](../../../43-Skills技能体系/README.md)、[`31-AGENTS专题`](../../../31-AGENTS专题/README.md)、50/05-团队Skills获取清单（团队内部实践，仅本地留存）
+> 关联：[`43-Skills技能体系`](../../../43-Skills技能体系/README.md)、[`31-AGENTS专题`](../../../31-AGENTS专题/README.md)、团队内部实践：团队Skills获取清单（仅本地留存）
 
 ## 一句话定位
 
@@ -28,8 +28,8 @@
 |---|---|
 | instructions / AGENTS 规则 | [`31-AGENTS专题`](../../../31-AGENTS专题/README.md)、[`30-模板与落地`](../../../30-模板与落地/) |
 | skills 目录与脚本 | [`43-Skills`](../../../43-Skills技能体系/README.md)、`43/参考资料`（mattpocock、pstack、graphify 等） |
-| agents / 子代理 | 50/04-Subagent评审（团队内部实践，仅本地留存） |
-| 团队技能获取 | 50/05-Skills获取清单（团队内部实践，仅本地留存） |
+| agents / 子代理 | 团队内部实践：Subagent评审（仅本地留存） |
+| 团队技能获取 | 团队内部实践：Skills获取清单（仅本地留存） |
 
 ## 注意
 

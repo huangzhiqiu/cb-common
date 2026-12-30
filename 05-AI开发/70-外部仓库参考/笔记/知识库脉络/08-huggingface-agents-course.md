@@ -24,7 +24,7 @@
 
 | 主题 | 落点 |
 |---|---|
-| Agent 概念/术语 | [`43/Agent与Skill的关系`](../../../43-Skills技能体系/Agent与Skill的关系.md)、50/01-上下文工程（团队内部实践，仅本地留存） |
+| Agent 概念/术语 | [`43/Agent与Skill的关系`](../../../43-Skills技能体系/Agent与Skill的关系.md)、团队内部实践：上下文工程（仅本地留存） |
 | 工具调用/记忆/规划 | [`03-ai-agents`](./03-microsoft-ai-agents-for-beginners.md)、[`09-claude-cookbooks`](./09-anthropics-claude-cookbooks.md) |
 | 团队培训/测验 | 团队内部实践（仅本地留存） |
 
